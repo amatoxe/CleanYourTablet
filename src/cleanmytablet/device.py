@@ -102,6 +102,30 @@ def _sdk(info: DeviceInfo) -> int:
         return 0
 
 
+def format_oneui(raw: str) -> str:
+    text = (raw or "").strip()
+    if not text:
+        return "One UI"
+    if text.isdigit() and len(text) >= 5:
+        major = int(text) // 10000
+        minor = (int(text) % 10000) // 100
+        return f"{major}.{minor}" if minor else f"{major}.0"
+    return text
+
+
+def format_skin_version(skin: str, info: DeviceInfo) -> str:
+    if skin == "zui":
+        version = (info.zui or "").strip()
+        return version or "ZUI"
+    if skin == "oneui":
+        return format_oneui(info.oneui)
+    if skin == "hyperos":
+        return (info.hyperos or info.miui or "HyperOS").strip()
+    if skin == "fireos":
+        return (info.fireos or info.android or "Fire OS").strip()
+    return (info.android or "").strip()
+
+
 def _hyperos_major(info: DeviceInfo) -> int:
     raw = (info.hyperos or info.miui or "").strip().upper()
     if raw.startswith("OS"):
@@ -165,13 +189,13 @@ def detect(info: DeviceInfo, catalog: list[dict] | None = None) -> DetectedDevic
 
     if hyperos:
         oem, skin = "xiaomi", "hyperos"
-        skin_version = info.hyperos or info.miui or "HyperOS"
+        skin_version = format_skin_version("hyperos", info)
     elif samsung:
         oem, skin = "samsung", "oneui"
-        skin_version = info.oneui or "One UI"
+        skin_version = format_skin_version("oneui", info)
     elif lenovo:
         oem, skin = "lenovo", "zui"
-        skin_version = "ZUI"
+        skin_version = format_skin_version("zui", info)
     else:
         oem, skin = "aosp", "aosp"
         skin_version = info.android

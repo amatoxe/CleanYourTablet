@@ -107,7 +107,7 @@ def test_xiaomi_appliance_plan_keeps_security_center():
         "com.moonshot.kimichat": "enabled",
         "com.android.settings": "enabled",
     }
-    plan = plan_appliance(installed, profile, oem="xiaomi", method="uninstall-fallback")
+    plan = plan_appliance(installed, profile, oem="xiaomi", method="uninstall-fallback", include_advanced=True)
     assert "com.miui.analytics" in plan.disable_ids()
     assert "com.miui.securitycenter" not in plan.disable_ids()
     assert "com.miui.home" not in plan.disable_ids()
@@ -115,7 +115,7 @@ def test_xiaomi_appliance_plan_keeps_security_center():
 
 def test_every_model_list_parses():
     for path in sorted(lists_dir().glob("*.json")):
-        if path.stem in {"floor", "devices"}:
+        if path.stem in {"floor", "devices", "keep-groups"}:
             continue
         model = load_list(path)
         assert model.packages

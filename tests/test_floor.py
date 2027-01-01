@@ -41,7 +41,8 @@ def test_standard_plan_never_disables_floor():
 
 def test_appliance_plan_never_disables_floor_or_kept_apps():
     profile = load_profile(profiles_dir() / "kimi-appliance.json")
-    plan = plan_appliance(_installed(), profile)
+    model = load_list(lists_dir() / "lenovo-idea-tab.json")
+    plan = plan_appliance(_installed(), profile, model)
     floor = build_floor(profile=profile, installed=set(_installed()))
     for package in plan.disable_ids():
         assert not floor.is_protected(package)
@@ -65,7 +66,7 @@ def test_profile_cannot_force_a_floor_package_off():
     )
     installed = _installed()
     installed["com.example.app"] = "enabled"
-    plan = plan_appliance(installed, profile)
+    plan = plan_appliance(installed, profile, include_advanced=True)
     for package in FLOOR_SAMPLES:
         assert package not in plan.disable_ids()
     floor = build_floor(profile=profile, installed=set(installed))

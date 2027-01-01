@@ -20,6 +20,7 @@
   "contains": [
     "overlay",
     ".rro",
+    "_rro",
     "inputmethod"
   ],
   "groups": {
