@@ -1,0 +1,19 @@
+{
+  "name": "default",
+  "theme": "dark",
+  "show_status": true,
+  "show_wallpaper": false,
+  "reduced_motion": false,
+  "pinned": [
+    "com.android.chrome",
+    "com.google.android.apps.nbu.files",
+    "com.android.settings"
+  ],
+  "dock": [],
+  "labels": {
+    "com.android.chrome": "Chrome",
+    "com.google.android.apps.nbu.files": "Files",
+    "com.android.settings": "Settings"
+  },
+  "status": []
+}

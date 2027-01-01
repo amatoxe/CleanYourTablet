@@ -2,7 +2,9 @@ package com.cleanyourtablet.home;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.BroadcastReceiver;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -63,6 +65,13 @@ public class HomeActivity extends Activity {
     private boolean movingDock;
     private int insetTop;
     private int insetBottom;
+    private boolean packagesRegistered;
+    private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(android.content.Context context, Intent intent) {
+            reload();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -111,16 +120,19 @@ public class HomeActivity extends Activity {
         }
         handler.removeCallbacks(tick);
         handler.post(tick);
+        registerPackageReceiver();
     }
 
     @Override
     protected void onPause() {
         handler.removeCallbacks(tick);
+        unregisterPackageReceiver();
         super.onPause();
     }
 
     @Override
     protected void onDestroy() {
+        unregisterPackageReceiver();
         Status.setShizukuChangedListener(null);
         super.onDestroy();
     }
@@ -298,26 +310,48 @@ public class HomeActivity extends Activity {
 
     private void bindStatus() {
         statusRow.removeAllViews();
-        if (!config.showStatus) {
+        if (config == null || !config.showStatus) {
             statusRow.setVisibility(View.GONE);
             return;
         }
-        statusRow.setVisibility(View.VISIBLE);
-        boolean vpn = Status.vpnUp(this);
-        boolean shizuku = Status.shizukuRunning(this, config.shizukuPackage);
-        boolean claw = Status.kimiClawEnabled(this, config.kimiClawPackage);
-        statusRow.addView(chip(
-                vpn ? getString(R.string.tailscale_up) : getString(R.string.tailscale_down),
-                vpn,
-                config.tailscalePackage));
-        statusRow.addView(chip(
-                shizuku ? getString(R.string.shizuku_up) : getString(R.string.shizuku_down),
-                shizuku,
-                config.shizukuPackage));
-        statusRow.addView(chip(
-                claw ? getString(R.string.claw_up) : getString(R.string.claw_down),
-                claw,
-                config.kimiClawPackage));
+        int shown = 0;
+        for (LauncherConfig.StatusChip item : config.statusChips) {
+            if (!Apps.available(this, item.packageName)) {
+                continue;
+            }
+            boolean up = Status.chipUp(this, item);
+            statusRow.addView(chip(Status.chipText(item, up), up, item.packageName));
+            shown++;
+        }
+        statusRow.setVisibility(shown == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    private void registerPackageReceiver() {
+        if (packagesRegistered) {
+            return;
+        }
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_PACKAGE_ADDED);
+        filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
+        filter.addDataScheme("package");
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(packageReceiver, filter, android.content.Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(packageReceiver, filter);
+        }
+        packagesRegistered = true;
+    }
+
+    private void unregisterPackageReceiver() {
+        if (!packagesRegistered) {
+            return;
+        }
+        try {
+            unregisterReceiver(packageReceiver);
+        } catch (RuntimeException ignored) {
+        }
+        packagesRegistered = false;
     }
 
     private void bindGrid() {

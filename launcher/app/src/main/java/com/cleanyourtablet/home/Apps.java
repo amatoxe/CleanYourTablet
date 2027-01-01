@@ -39,6 +39,34 @@ final class Apps {
         }
     }
 
+    /** Installed and not disabled. Missing or disabled packages are skipped. */
+    static boolean available(Context context, String packageName) {
+        if (packageName == null || packageName.isEmpty()) {
+            return false;
+        }
+        PackageManager pm = context.getPackageManager();
+        try {
+            pm.getPackageInfo(packageName, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        } catch (RuntimeException e) {
+            return false;
+        }
+        try {
+            int setting = pm.getApplicationEnabledSetting(packageName);
+            if (setting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    || setting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+                    || setting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED) {
+                return false;
+            }
+            return pm.getApplicationInfo(packageName, 0).enabled;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     static Intent launchIntent(Context context, String packageName) {
         PackageManager pm = context.getPackageManager();
         Intent launch = pm.getLaunchIntentForPackage(packageName);
@@ -78,7 +106,7 @@ final class Apps {
     }
 
     static Entry resolve(Context context, String packageName, LauncherConfig config) {
-        if (!installed(context, packageName) || launchIntent(context, packageName) == null) {
+        if (!available(context, packageName) || launchIntent(context, packageName) == null) {
             return null;
         }
         PackageManager pm = context.getPackageManager();

@@ -235,6 +235,7 @@ def cmd_push_config(adb: Adb, config_path: Path | None, yes: bool) -> int:
     for package in visible.pinned:
         print(f"  - {package}")
     skipped = [package for package in config.pinned + config.dock if package not in installed]
+    skipped.extend(chip.package for chip in config.status if chip.package not in installed)
     if skipped:
         print("Skipped, not installed:")
         for package in skipped:
@@ -242,6 +243,11 @@ def cmd_push_config(adb: Adb, config_path: Path | None, yes: bool) -> int:
     print("Dock:")
     for package in visible.dock:
         print(f"  - {package}")
+    print("Status chips (missing packages skipped):")
+    if not visible.status:
+        print("  (none; the strip stays hidden)")
+    for chip in visible.status:
+        print(f"  - {chip.label} ({chip.kind}) {chip.package}")
     print(f"Would write {CONFIG_URI}")
     if not yes:
         print("\nDry-run. Re-run with --yes to push the config.")
