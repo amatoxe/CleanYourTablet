@@ -412,7 +412,7 @@
       "confidence": "high",
       "confidence_source": "Read-only `pm list packages` dump of Lenovo Idea Tab Pro TB373FU, Android 16, ZUI 17.5, build TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908.",
       "description": "Cross-device connection to a PC or phone.",
-      "notes": "On TB373FU this is an enabled notification listener (Smart Connect). Appliance mode keeps currently enabled notification listeners."
+      "notes": "On TB373FU this is an enabled notification listener (Smart Connect). Appliance mode still disables it because UAD-NG rates it Recommended. The plan notes that it was an active listener."
     },
     {
       "id": "com.motorola.mobiledesktop.core",

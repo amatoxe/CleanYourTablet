@@ -191,7 +191,7 @@ def test_appliance_skips_live_roles_persistent_system_uid_and_apex():
         roles=_roles(),
     )
     disabled = set(plan.disable_ids())
-    assert "com.motorola.mobiledesktop" not in disabled
+    assert "com.motorola.mobiledesktop" in disabled
     assert "com.zui.desktoplauncher" not in disabled
     assert "com.zui.launcher" not in disabled
     assert "com.example.a11yhelper" not in disabled

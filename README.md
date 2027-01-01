@@ -67,10 +67,14 @@ dialogs). Unsafe packages are never disabled. Advanced, Expert, and unrated
 packages stay unless you pass `--include-advanced`. Persistent packages, system
 shared UIDs, APEX / Mainline modules, resource overlays, and packages that
 currently provide HOME, the default browser, assistant, dialer, SMS, IME, TTS,
-an enabled accessibility service, notification listener, device admin, or VPN
-also stay. User-installed third-party apps that are not kept are disabled and
-listed in their own plan section. `cyt plan --explain` prints every kept
-package with the reason it stayed.
+an enabled accessibility service, device admin, or VPN also stay. An enabled
+notification listener stays only when it is on the keep list or another keep
+role, or when it has no list entry or its list safety is not `recommended`.
+A recommended listener such as Smart Connect is disabled, and the plan notes
+that it was an active notification listener. Stock ZUI launchers stay so Home
+can be restored. User-installed third-party apps that are not kept are disabled
+and listed in their own plan section. `cyt plan --explain` prints every kept
+package with the reason it stayed, and the disable reasons.
 
 `./cyt plan` defaults to standard mode. Passing `--profile` implies appliance
 mode.
@@ -83,6 +87,10 @@ mode.
 
 The example profile is the owner's tablet: **Kimi**, **Kimi Claw**, and
 **Tailscale**. See [`profiles/kimi-appliance.json`](profiles/kimi-appliance.json).
+
+**Referral link:** new to Kimi? You can sign up with [my Kimi invite link](https://www.kimi.ai/activities/en/invite/share?scenario=subscribe&from=share_poster&invitation_code=W9ZDT8&sharetype=link). It's a referral link: if you subscribe through it, I may get Kimi membership credits. It costs you nothing extra, and the toolkit works the same without it.
+
+<a href="https://www.kimi.ai/activities/en/invite/share?scenario=subscribe&from=share_poster&invitation_code=W9ZDT8&sharetype=link"><img src="docs/images/kimi-invite.jpg" alt="Kimi invite poster (referral link)" width="260"></a>
 
 | App | Package | What the floor keeps for it |
 |---|---|---|
