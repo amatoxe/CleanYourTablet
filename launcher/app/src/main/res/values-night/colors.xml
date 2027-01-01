@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_bg">#FF101114</color>
+    <color name="home_fg">#FFF4F1EA</color>
+    <color name="home_muted">#FFB7B1A6</color>
+    <color name="tile_bg">#FF1C1E24</color>
+    <color name="dock_bg">#FF181A20</color>
+</resources>

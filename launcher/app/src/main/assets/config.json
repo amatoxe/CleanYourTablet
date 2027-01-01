@@ -1,0 +1,34 @@
+{
+  "name": "kimi-appliance",
+  "theme": "dark",
+  "show_status": true,
+  "show_wallpaper": false,
+  "reduced_motion": false,
+  "pinned": [
+    "com.moonshot.kimiclaw",
+    "com.moonshot.kimichat",
+    "com.android.chrome",
+    "com.zui.camera",
+    "com.google.android.apps.nbu.files",
+    "com.android.settings"
+  ],
+  "dock": [
+    "com.tailscale.ipn",
+    "moe.shizuku.privileged.api"
+  ],
+  "labels": {
+    "com.moonshot.kimiclaw": "Kimi Claw",
+    "com.moonshot.kimichat": "Kimi",
+    "com.android.chrome": "Chrome",
+    "com.zui.camera": "Camera",
+    "com.google.android.apps.nbu.files": "Files",
+    "com.android.settings": "Settings",
+    "com.tailscale.ipn": "Tailscale",
+    "moe.shizuku.privileged.api": "Shizuku"
+  },
+  "status": {
+    "tailscale": "com.tailscale.ipn",
+    "shizuku": "moe.shizuku.privileged.api",
+    "kimi_claw": "com.moonshot.kimiclaw"
+  }
+}

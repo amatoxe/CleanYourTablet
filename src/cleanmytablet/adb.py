@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 
 
 class AdbError(RuntimeError):
@@ -173,6 +174,30 @@ class Adb:
 
     def push(self, local: str, remote: str) -> str:
         return self.run(["push", local, remote], timeout=60)
+
+    def content_write(self, uri: str, local: str | Path) -> str:
+        """Write a local file through `adb shell content write`, as CleanYourTV themes do."""
+        path = Path(local)
+        cmd = self._base() + ["shell", f"content write --uri {uri}"]
+        try:
+            with path.open("rb") as handle:
+                proc = subprocess.run(
+                    cmd,
+                    check=False,
+                    stdin=handle,
+                    capture_output=True,
+                    timeout=60,
+                )
+        except FileNotFoundError as exc:
+            raise AdbError(
+                "adb is not installed. Install Android platform-tools and try again."
+            ) from exc
+        except subprocess.TimeoutExpired as exc:
+            raise AdbError(f"adb timed out: {' '.join(cmd)}") from exc
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or "").strip()
+            raise AdbError(err or f"adb exited {proc.returncode}: {' '.join(cmd)}")
+        return proc.stdout
 
     def pull(self, remote: str, local: str) -> str:
         return self.run(["pull", remote, local], timeout=60)

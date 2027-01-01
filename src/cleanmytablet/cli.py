@@ -12,6 +12,7 @@ from cleanmytablet.adb import Adb, AdbError
 from cleanmytablet.backup import latest_backup, load_record, update_actions, write_backup
 from cleanmytablet.device import DetectedDevice, detect, require_supported
 from cleanmytablet.floor import assert_plan_respects_floor, build_floor
+from cleanmytablet.launcher import LauncherError, cmd_launcher, refuse_disable_stock_while_cyt_home
 from cleanmytablet.live import collect_live_roles, collect_package_facts
 from cleanmytablet.paths import backup_dir, repo_root
 from cleanmytablet.plan import format_plan, plan_appliance, plan_standard
@@ -294,8 +295,9 @@ def cmd_apply(args: argparse.Namespace) -> int:
             print(f"refused  {item.package}  (safety floor)")
             continue
         try:
+            refuse_disable_stock_while_cyt_home(adb, item.package)
             action, out = _change_package(adb, item.package, detected.method)
-        except AdbError as exc:
+        except (AdbError, SchemaError) as exc:
             failed.append(item.package)
             print(f"failed   {item.package}  {exc}")
             continue
@@ -506,6 +508,38 @@ def build_parser() -> argparse.ArgumentParser:
     shizuku_push.add_argument("--yes", action="store_true", help="Actually push the files")
     shizuku_push.set_defaults(func=cmd_shizuku)
 
+    launcher = sub.add_parser("launcher", help="Build, install, and configure the tablet home launcher")
+    launcher_sub = launcher.add_subparsers(dest="launcher_command", required=True)
+    launcher_build = launcher_sub.add_parser(
+        "build",
+        help="Build the launcher APK with Gradle. Dry-run unless --yes.",
+    )
+    launcher_build.add_argument("--yes", action="store_true", help="Actually run the Gradle build")
+    launcher_build.set_defaults(func=cmd_launcher)
+    launcher_install = launcher_sub.add_parser(
+        "install",
+        help="Install the launcher and set it as the default home. Dry-run unless --yes.",
+    )
+    launcher_install.add_argument("--yes", action="store_true", help="Actually install and set the default home")
+    launcher_install.set_defaults(func=cmd_launcher)
+    launcher_restore = launcher_sub.add_parser(
+        "restore-home",
+        help="Set the previous home activity back. Dry-run unless --yes.",
+    )
+    launcher_restore.add_argument("--yes", action="store_true", help="Actually restore the previous home")
+    launcher_restore.set_defaults(func=cmd_launcher)
+    launcher_push = launcher_sub.add_parser(
+        "push-config",
+        help="Push a launcher config.json to the tablet. Dry-run unless --yes.",
+    )
+    launcher_push.add_argument(
+        "--config",
+        default=None,
+        help="Path to config.json. Defaults to launcher/configs/kimi-appliance/config.json.",
+    )
+    launcher_push.add_argument("--yes", action="store_true", help="Actually push the config")
+    launcher_push.set_defaults(func=cmd_launcher)
+
     return parser
 
 
@@ -519,7 +553,7 @@ def main(argv: list[str] | None = None) -> int:
         args.mode = "appliance" if args.profile_passed else "standard"
     try:
         return args.func(args)
-    except (AdbError, SchemaError, FileNotFoundError, ShizukuError, SignerMismatch) as exc:
+    except (AdbError, SchemaError, FileNotFoundError, ShizukuError, SignerMismatch, LauncherError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
