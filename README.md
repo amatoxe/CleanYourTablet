@@ -336,6 +336,8 @@ the real check.
 example `com.zui.launcher/.Launcher`. It never disables ZUI Home or the other
 stock launchers. `restore-home` puts that saved component back.
 
+On Lenovo ZUI tablets, turn the Lenovo taskbar off after switching Home. With another home set, long-pressing a taskbar icon crashes ZUI's launcher. See [docs/launcher.md](docs/launcher.md#lenovo-zui-taskbar).
+
 Credit: the launcher idea, the small Java APK, and the pushed `config.json`
 come from [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT).
 

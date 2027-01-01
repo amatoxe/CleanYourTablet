@@ -91,6 +91,22 @@ The stock launcher stays installed and enabled. `install` re-enables it if it
 was disabled, and refuses to continue if the fallback is missing. `cyt apply`
 will not disable the stock launcher while CleanYourTablet is the default home.
 
+### Lenovo ZUI taskbar
+
+On ZUI 17 (seen on the Idea Tab Pro, Android 16), the Lenovo taskbar lives in
+ZUI Home. When another app is the default home, long-pressing a taskbar icon
+crashes it with "System Launcher has stopped". It restarts on its own, but
+the bar is unreliable. Turn the taskbar off under Settings → General settings
+→ Taskbar, or over ADB:
+
+```bash
+adb shell settings put secure open_taskbar 0
+```
+
+The CleanYourTablet dock replaces it, and the back, home, and recents buttons
+stay. `restore-home` does not turn the taskbar back on. Use the same setting
+with `1`, or the Settings switch.
+
 `push-config` writes `config.json` through the launcher's content provider,
 the same pattern CleanYourTV uses for themes. The adb shell holds
 `WRITE_SECURE_SETTINGS`; ordinary apps do not.
