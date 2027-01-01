@@ -178,8 +178,41 @@ def shell(data: dict, command: str) -> str:
         return "".join(f"VPN package {item}\n" for item in vpns)
     if command.startswith("cmd package resolve-activity"):
         holders = (data.get("roles") or {}).get("android.app.role.HOME") or []
+        component = data.get("home_component")
+        if not component and holders:
+            holder = holders[0]
+            component = holder if "/" in holder else f"{holder}/.Launcher"
+        if "--brief" in command:
+            if component:
+                return (
+                    "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\n"
+                    f"{component}\n"
+                )
+            return ""
         if holders:
-            return f"packageName={holders[0]}\n"
+            extra = f"{component}\n" if component else ""
+            return extra + f"packageName={holders[0]}\n"
+        if component:
+            package = component.split("/", 1)[0]
+            return f"{component}\npackageName={package}\n"
+        return ""
+    if command.startswith("cmd package set-home-activity"):
+        component = command.split()[-1]
+        data["home_component"] = component
+        package = component.split("/", 1)[0]
+        roles = data.setdefault("roles", {})
+        roles["android.app.role.HOME"] = [package]
+        save(data)
+        return ""
+    if command.startswith("content write"):
+        uri = command.split("--uri", 1)[-1].strip()
+        payload = sys.stdin.read()
+        files = data.setdefault("files", {})
+        files[uri] = payload
+        data.setdefault("adb_log", []).append(f"content write {uri}")
+        save(data)
+        return ""
+    if command.startswith("am force-stop"):
         return ""
     if command.startswith("pm disable-user"):
         package = command.split()[-1]
@@ -252,11 +285,17 @@ def main(argv: list[str]) -> int:
         apk = args[-1]
         data.setdefault("adb_log", []).append("install")
         data.setdefault("packages", [])
-        if "moe.shizuku.privileged.api" not in data["packages"]:
-            data["packages"].append("moe.shizuku.privileged.api")
-        shizuku = data.setdefault("shizuku", {})
-        shizuku["installed"] = True
-        shizuku["apk"] = apk
+        lowered = apk.lower()
+        if "shizuku" in lowered:
+            if "moe.shizuku.privileged.api" not in data["packages"]:
+                data["packages"].append("moe.shizuku.privileged.api")
+            shizuku = data.setdefault("shizuku", {})
+            shizuku["installed"] = True
+            shizuku["apk"] = apk
+        elif "launcher" in lowered or "cleanyourtablet" in lowered or lowered.endswith("app-release.apk") or lowered.endswith("app-debug.apk"):
+            if "com.cleanyourtablet.home" not in data["packages"]:
+                data["packages"].append("com.cleanyourtablet.home")
+            data["launcher_apk"] = apk
         save(data)
         sys.stdout.write("Success\n")
         return 0
