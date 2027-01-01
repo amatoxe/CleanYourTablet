@@ -1,0 +1,833 @@
+{
+  "model": "lenovo-idea-tab",
+  "product": "Lenovo Idea Tab",
+  "model_numbers": [
+    "TB336FU",
+    "TB336ZU"
+  ],
+  "machine_types": [
+    "ZAFR",
+    "ZAFM"
+  ],
+  "example_sku": "ZAFR0912US",
+  "soc": "MediaTek Dimensity 6300 (MT6835 family)",
+  "gpu": "Arm Mali-G57 MC2",
+  "android": "Android 15 or later, Lenovo ZUI 17. Some units have later builds.",
+  "product_page": "https://www.lenovo.com/us/en/p/tablets/android-tablets/idea-tab-series/lenovo-idea-tab/len103l0028",
+  "notes": "Built without the tablet in hand. High confidence means a TB336FU write-up named the package. Medium means the same package was seen on a recent Lenovo ZUI 17 tablet or named as an app on the Idea Tab PSREF. Low means UAD-NG or a typical Lenovo package, not confirmed on this model. Run `cmt discover` on the real tablet before the first apply. Standard mode disables only entries with standard=true and safety=recommended or unlisted. UAD-NG Unsafe and Expert packages are never applied by standard mode.",
+  "sources": [
+    {
+      "name": "Lenovo US product page",
+      "url": "https://www.lenovo.com/us/en/p/tablets/android-tablets/idea-tab-series/lenovo-idea-tab/len103l0028"
+    },
+    {
+      "name": "Lenovo PSREF ZAFR0912US / Idea Tab TB336FU",
+      "url": "https://psref.lenovo.com/Detail/Idea_Tab?M=ZAFR0912US"
+    },
+    {
+      "name": "Lenovo PSREF Idea Tab spec and preinstalled software",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html"
+    },
+    {
+      "name": "Idea Tab TB336FU debloat notes",
+      "url": "https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/"
+    },
+    {
+      "name": "Lenovo Tab M11 TB330FU package list, ZUI 17",
+      "url": "https://github.com/LarzVader/lenovo-tab-m11-debloater"
+    },
+    {
+      "name": "Bayton dump, Lenovo TB352FU Android 15",
+      "url": "https://sysapps.bayton.org/devices/334"
+    },
+    {
+      "name": "UAD-NG package list",
+      "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
+    }
+  ],
+  "packages": [
+    {
+      "id": "com.lenovo.rt",
+      "name": "Tabtop Picks",
+      "category": "ads",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Treated as ads from the M11 list.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); also Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Lenovo advertising module. Suggests apps and can show promotional notifications."
+    },
+    {
+      "id": "com.aura.oobe.lenovo",
+      "name": "AppServices (Aura)",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.aura.oobe.lenovo removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); UAD-NG lists the package. Confirm on TB336FU with discover.",
+      "description": "Aura partner-app offers during and after setup."
+    },
+    {
+      "id": "android.autoinstalls.config.Lenovo.tablet",
+      "name": "Play Auto Installs",
+      "category": "ads",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. PAI config package named on the M11 list.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Partner apps Google Play installs after setup."
+    },
+    {
+      "id": "com.opera.preinstall",
+      "name": "Opera Preinstall Data",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.opera.preinstall removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "Partner tracking data for Opera. Opera itself may not be installed."
+    },
+    {
+      "id": "com.tblenovo.tabpushout",
+      "name": "Lenovo push",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Named Device Service Support on the M11 list.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Receives push messages from Lenovo servers."
+    },
+    {
+      "id": "com.tblenovo.lenovowhatsnew",
+      "name": "Lenovo What's New",
+      "category": "promo",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Idea Tab guide names Lenovo What's New; package id from sibling tablets.",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names the app; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) and LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater) give this package id.",
+      "description": "Tips and what's-new notes."
+    },
+    {
+      "id": "com.tblenovo.lenovotips",
+      "name": "Lenovo Tips",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.tblenovo.lenovotips removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this Lenovo tips package. Not confirmed on TB336FU.",
+      "description": "Lenovo tips client, if this firmware uses this package name."
+    },
+    {
+      "id": "com.lenovo.tbengine",
+      "name": "UDS real time engine",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. M11 list says it downloads Lenovo apps in the background.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Background service for tips, push, and silent Lenovo app installs."
+    },
+    {
+      "id": "com.motorola.demo",
+      "name": "Retail demo mode",
+      "category": "promo",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Shop demo package on the M11 list.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Demo mode for display units in shops."
+    },
+    {
+      "id": "com.lenovo.dsa",
+      "name": "OCZ Deploy Service",
+      "category": "promo",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Named on the M11 list as a deployment tool.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Lenovo deployment helper for shops, schools, or fleets."
+    },
+    {
+      "id": "com.lenovo.ocpl",
+      "name": "OCZ Client Downloader",
+      "category": "promo",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Named on the M11 list as a deployment tool.",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Downloads Lenovo customizations and apps in the background."
+    },
+    {
+      "id": "com.facebook.system",
+      "name": "Facebook App Installer",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.facebook.system removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Facebook services were removed on TB336FU. Package id from UAD-NG.",
+      "description": "Empty stub that pushes the Facebook app."
+    },
+    {
+      "id": "com.facebook.appmanager",
+      "name": "Facebook App Manager",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.facebook.appmanager removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Facebook services on TB336FU. Package id from UAD-NG.",
+      "description": "Handles Facebook app updates."
+    },
+    {
+      "id": "com.facebook.services",
+      "name": "Facebook Services",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.facebook.services removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Facebook services on TB336FU. Package id from UAD-NG.",
+      "description": "Facebook background services."
+    },
+    {
+      "id": "com.zui.tassistent",
+      "name": "ZUI assistant / tablet assistant",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.tassistent removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this ZUI package. Not confirmed on TB336FU.",
+      "description": "Lenovo assistant that UAD-NG describes as tracking and logs."
+    },
+    {
+      "id": "com.zui.xlog",
+      "name": "ZUI xlog",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.xlog removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this ZUI package. Not confirmed on TB336FU.",
+      "description": "Lenovo logging service."
+    },
+    {
+      "id": "com.zui.bugtogo",
+      "name": "ZUI bug reporter",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.bugtogo removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this ZUI package. Not confirmed on TB336FU.",
+      "description": "Lenovo bug-report helper."
+    },
+    {
+      "id": "com.zui.deviceidservice",
+      "name": "ZUI device ID service",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.deviceidservice removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this ZUI package. Not confirmed on TB336FU.",
+      "description": "Lenovo device identifier service."
+    },
+    {
+      "id": "com.zui.userexperience",
+      "name": "ZUI User Experience",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.userexperience removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this ZUI package. TB336FU is more likely to ship com.lenovo.ue.device.",
+      "description": "ZUI usage statistics."
+    },
+    {
+      "id": "com.lenovo.lsf.user",
+      "name": "Lenovo user service",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.lenovo.lsf.user removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this package. Distinct from Lenovo ID (com.lenovo.lsf), which the floor keeps.",
+      "description": "Lenovo user-facing LSF component rated Recommended by UAD-NG."
+    },
+    {
+      "id": "udc.lenovo.com.udclient",
+      "name": "Lenovo UDC client",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: udc.lenovo.com.udclient removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists this Lenovo package. Not confirmed on TB336FU.",
+      "description": "Lenovo device-care / UDC client."
+    },
+    {
+      "id": "com.google.android.apps.mediahome.launcher",
+      "name": "Entertainment Space",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.mediahome.launcher removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Entertainment Space; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) and LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater) give this package id.",
+      "description": "Google recommendations page for videos, games, and books."
+    },
+    {
+      "id": "com.google.android.videos",
+      "name": "Google TV",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.videos removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Google TV; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says it was removed on TB336FU.",
+      "description": "Google TV / Play Movies. Runs in the background even if unused."
+    },
+    {
+      "id": "com.google.android.feedback",
+      "name": "Market Feedback Agent",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.feedback removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Google Feedback on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Play Store crash-feedback agent."
+    },
+    {
+      "id": "com.google.android.adservices.api",
+      "name": "Ad privacy / AdServices",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.adservices.api removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Privacy Sandbox ad APIs."
+    },
+    {
+      "id": "com.google.android.gms.location.history",
+      "name": "Google Location History",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.gms.location.history removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Location History stub."
+    },
+    {
+      "id": "com.android.hotwordenrollment.okgoogle",
+      "name": "OK Google hotword",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.android.hotwordenrollment.okgoogle removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334); LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "Hotword enrollment for OK Google."
+    },
+    {
+      "id": "com.android.hotwordenrollment.xgoogle",
+      "name": "Hey Google hotword",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.android.hotwordenrollment.xgoogle removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334); LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "Hotword enrollment for Hey Google."
+    },
+    {
+      "id": "com.google.android.apps.googleassistant",
+      "name": "Google Assistant",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.googleassistant removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Assistant; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Assistant was disabled on TB336FU.",
+      "description": "Google Assistant app."
+    },
+    {
+      "id": "com.google.android.apps.youtube.kids",
+      "name": "YouTube Kids",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.youtube.kids removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists YouTube Kids.",
+      "description": "YouTube Kids."
+    },
+    {
+      "id": "com.google.android.apps.kids.home",
+      "name": "Kids Space",
+      "category": "promo",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Kids Space; package id from Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) and LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334); LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "Google kids mode."
+    },
+    {
+      "id": "com.google.android.apps.youtube.music.setupwizard",
+      "name": "YouTube Music setup wizard",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.youtube.music.setupwizard removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334); LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "YouTube Music trial / setup wizard."
+    },
+    {
+      "id": "com.google.android.apps.magazines",
+      "name": "Google News",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.magazines removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists News.",
+      "description": "Google News."
+    },
+    {
+      "id": "com.google.android.play.games",
+      "name": "Play Games",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.play.games removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Play Games.",
+      "description": "Google Play Games."
+    },
+    {
+      "id": "com.google.android.apps.subscriptions.red",
+      "name": "Google One",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.subscriptions.red removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Google One.",
+      "description": "Google One storage subscription app."
+    },
+    {
+      "id": "com.google.android.apps.books",
+      "name": "Play Books",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.books removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Play Books.",
+      "description": "Google Play Books."
+    },
+    {
+      "id": "com.google.ar.core",
+      "name": "Play Services for AR",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.ar.core removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "ARCore. Can be installed again from Play if an app needs it."
+    },
+    {
+      "id": "com.google.android.apps.restore",
+      "name": "Android Switch / restore",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.restore removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Google Restore on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Restore wizard used after a factory reset."
+    },
+    {
+      "id": "com.google.android.onetimeinitializer",
+      "name": "Google One Time Init",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.onetimeinitializer removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "First-time Google setup leftover."
+    },
+    {
+      "id": "com.google.android.as",
+      "name": "Android System Intelligence",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.as removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "On-device Google intelligence service. Runs in the background."
+    },
+    {
+      "id": "com.google.ambient.streaming",
+      "name": "Cross-device services",
+      "category": "promo",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.ambient.streaming removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334); LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater).",
+      "description": "Stream tablet apps to a Chromebook."
+    },
+    {
+      "id": "com.google.android.apps.youtube.music",
+      "name": "YouTube Music",
+      "category": "google-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.youtube.music removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists YouTube Music; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says it was removed on TB336FU.",
+      "description": "YouTube Music. Standard mode removes it as a Google extra; music.youtube.com still works in Chrome."
+    },
+    {
+      "id": "com.google.android.apps.tachyon",
+      "name": "Google Meet",
+      "category": "google-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.tachyon removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Meet; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Meet was disabled on TB336FU.",
+      "description": "Google Meet."
+    },
+    {
+      "id": "com.tblenovo.center",
+      "name": "Lenovo Tablet Center / Vantage",
+      "category": "oem-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.tblenovo.center removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Lenovo Vantage; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Lenovo Tablet Center; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Lenovo help, hardware tests, feedback, and shop. System updates stay with com.lenovo.ota."
+    },
+    {
+      "id": "com.motorola.mobiledesktop",
+      "name": "Smart Connect",
+      "category": "oem-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.motorola.mobiledesktop removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Smart Connect; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Motorola Ready For; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Cross-device connection to a PC or phone."
+    },
+    {
+      "id": "com.motorola.mobiledesktop.core",
+      "name": "Smart Connect Engine",
+      "category": "oem-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.motorola.mobiledesktop.core removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater); Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
+      "description": "Background engine for Smart Connect."
+    },
+    {
+      "id": "com.fitbit.FitbitMobile",
+      "name": "Fitbit",
+      "category": "partner",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.fitbit.FitbitMobile removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Fitbit. Package id from UAD-NG / Play.",
+      "description": "Fitbit. Safe to disable if you do not use a Fitbit account."
+    },
+    {
+      "id": "com.android.traceur",
+      "name": "System Tracing",
+      "category": "developer",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.android.traceur removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Traceur on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Developer system tracing UI."
+    },
+    {
+      "id": "com.google.android.apps.chromecast.app",
+      "name": "Google Home",
+      "category": "google-extra",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.chromecast.app removal=Recommended",
+      "confidence": "low",
+      "confidence_source": "UAD-NG lists Google Home. Not named on the Idea Tab PSREF list.",
+      "description": "Google Home / Chromecast setup, if preloaded."
+    },
+    {
+      "id": "com.lenovo.ue.device",
+      "name": "Lenovo User Experience",
+      "category": "telemetry",
+      "standard": false,
+      "safety": "unsafe",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.lenovo.ue.device removal=Unsafe",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says User Experience was disabled on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id. UAD-NG rates it Unsafe.",
+      "description": "Lenovo usage statistics and a nag after reboot.",
+      "notes": "Left enabled in standard mode because UAD-NG rates it Unsafe. Appliance mode still disables it unless it is on the floor."
+    },
+    {
+      "id": "com.android.chrome",
+      "name": "Chrome",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.android.chrome removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Chrome; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Browser. Standard mode keeps it.",
+      "notes": "Web pages inside other apps use WebView, which the floor keeps when a kept app needs it."
+    },
+    {
+      "id": "com.google.android.gm",
+      "name": "Gmail",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.gm removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Gmail; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Gmail was removed on one TB336FU.",
+      "description": "Mail. Standard mode keeps it so the tablet stays a normal tablet."
+    },
+    {
+      "id": "com.google.android.apps.photos",
+      "name": "Google Photos",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.photos removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Photos.",
+      "description": "Gallery and photo backup. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.apps.maps",
+      "name": "Google Maps",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.maps removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Maps.",
+      "description": "Maps. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.calendar",
+      "name": "Google Calendar",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.calendar removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) does not list Calendar by that name; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) ships it.",
+      "description": "Calendar. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.youtube",
+      "name": "YouTube",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.youtube removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists YouTube; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "YouTube. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.apps.docs",
+      "name": "Google Drive",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.docs removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Drive.",
+      "description": "Drive. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.deskclock",
+      "name": "Clock",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.deskclock removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Clock; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) ships Google Clock.",
+      "description": "Alarms and timers. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.calculator",
+      "name": "Calculator",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.calculator removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Calculator.",
+      "description": "Calculator. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.apps.nbu.files",
+      "name": "Files by Google",
+      "category": "google-app",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.nbu.files removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Files.",
+      "description": "File manager. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.contacts",
+      "name": "Contacts",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.contacts removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Contacts.",
+      "description": "Contacts. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.apps.messaging",
+      "name": "Messages",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.messaging removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Messages.",
+      "description": "Messages. Standard mode keeps it."
+    },
+    {
+      "id": "com.google.android.googlequicksearchbox",
+      "name": "Google app",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.googlequicksearchbox removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Google; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Search was disabled on one TB336FU.",
+      "description": "Search widget and Discover. UAD-NG rates it Advanced, so standard mode leaves it."
+    },
+    {
+      "id": "com.google.android.apps.wellbeing",
+      "name": "Digital Wellbeing",
+      "category": "google-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.wellbeing removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Digital Wellbeing; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Screen-time tools. Advanced, so standard mode leaves it."
+    },
+    {
+      "id": "com.zui.notes",
+      "name": "Lenovo Notepad",
+      "category": "oem-app",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says to keep notes if a pen is used.",
+      "confidence": "high",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names com.zui.notes on TB336FU; Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Notepad.",
+      "description": "Lenovo notes. Standard mode keeps it."
+    },
+    {
+      "id": "com.zui.weather",
+      "name": "Lenovo Weather",
+      "category": "oem-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.weather removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Weather; Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names Lenovo Weather.",
+      "description": "Weather. Advanced, so standard mode leaves it."
+    },
+    {
+      "id": "com.zui.camera",
+      "name": "Lenovo Camera",
+      "category": "oem-app",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.zui.camera removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Camera; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives this package id.",
+      "description": "Camera. Standard mode keeps it."
+    },
+    {
+      "id": "com.myscript.nebo.lenovo",
+      "name": "Nebo",
+      "category": "partner",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says to keep Nebo if a pen is used.",
+      "confidence": "high",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names com.myscript.nebo.lenovo on TB336FU; Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Nebo.",
+      "description": "Handwriting notes. Standard mode keeps it."
+    },
+    {
+      "id": "cn.wps.moffice_eng",
+      "name": "WPS Office",
+      "category": "partner",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: cn.wps.moffice_eng removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists WPS Office.",
+      "description": "Office suite Lenovo preloads. Standard mode keeps it; disable it yourself if unused."
+    },
+    {
+      "id": "com.lenovo.penservice",
+      "name": "Lenovo Pen",
+      "category": "oem-app",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says to keep the pen service.",
+      "confidence": "high",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names com.lenovo.penservice on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives the same id.",
+      "description": "Pen service. Also on the safety floor."
+    },
+    {
+      "id": "com.lenovo.ota",
+      "name": "Lenovo system update",
+      "category": "oem-app",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says to leave the updater alone.",
+      "confidence": "high",
+      "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) names com.lenovo.ota on TB336FU; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) gives the same id.",
+      "description": "System updater. Also on the safety floor."
+    }
+  ]
+}

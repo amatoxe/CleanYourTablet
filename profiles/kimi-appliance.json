@@ -1,0 +1,47 @@
+{
+  "name": "kimi-appliance",
+  "description": "The tablet exists to run Kimi, Kimi Claw, and Tailscale. Everything else goes, except the safety floor and what those apps need.",
+  "keep": [
+    {
+      "package": "com.moonshot.kimichat",
+      "name": "Kimi",
+      "needs": ["webview", "play_services", "play_store", "documents", "network"],
+      "notes": "Official Google Play id from the Kimi Help Center: https://www.kimi.com/en/help/others/android-overseas-download and https://play.google.com/store/apps/details?id=com.moonshot.kimichat. Static analysis of the Play build shows WebView, Google Sign-In, Play Billing, Firebase Cloud Messaging, and Play Services."
+    },
+    {
+      "package": "com.moonshot.kimiclaw",
+      "name": "Kimi Claw",
+      "needs": ["webview", "play_services", "play_store", "accessibility", "kimi", "network"],
+      "notes": "Moonshot AI Android app that deploys OpenClaw on the device. Official guide: https://www.kimi.com/en/help/kimi-claw/android-user-guide. Package id com.moonshot.kimiclaw is reported by AppBrain, APKPure, and chrome-stats from the former Play listing. The Play listing was removed in July 2026; confirm the installed package with `cmt discover`. The app authorises through the Kimi app, uses Accessibility, and declares the advertising ID permission, so Play Services stays."
+    },
+    {
+      "package": "com.tailscale.ipn",
+      "name": "Tailscale",
+      "needs": ["vpn", "network", "play_store"],
+      "notes": "Tailscale Android package com.tailscale.ipn. Needs VPN consent dialogs and the network stack. Play Store stays so the app can be updated."
+    }
+  ],
+  "extra_keep": [],
+  "sources": [
+    {
+      "name": "Kimi Help Center, Android download outside mainland China",
+      "url": "https://www.kimi.com/en/help/others/android-overseas-download"
+    },
+    {
+      "name": "Kimi on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.moonshot.kimichat"
+    },
+    {
+      "name": "Kimi Claw Android user guide",
+      "url": "https://www.kimi.com/en/help/kimi-claw/android-user-guide"
+    },
+    {
+      "name": "Kimi Claw package listing",
+      "url": "https://www.appbrain.com/app/kimi-claw/com.moonshot.kimiclaw"
+    },
+    {
+      "name": "Tailscale Android",
+      "url": "https://play.google.com/store/apps/details?id=com.tailscale.ipn"
+    }
+  ]
+}
