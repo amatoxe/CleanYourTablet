@@ -7,8 +7,8 @@ import shutil
 import stat
 from pathlib import Path
 
-from cleanmytablet.cli import main
-from cleanmytablet.launcher import LAUNCHER_COMPONENT, parse_home_component
+from cleanyourtablet.cli import main
+from cleanyourtablet.launcher import LAUNCHER_COMPONENT, parse_home_component
 
 ROOT = Path(__file__).resolve().parents[1]
 MOCK = Path(__file__).resolve().parent / "mock_adb.py"
@@ -29,7 +29,7 @@ def _prepare(tmp_path: Path, monkeypatch) -> Path:
     monkeypatch.delenv("ANDROID_SERIAL", raising=False)
     apk = tmp_path / "cleanyourtablet-launcher.apk"
     apk.write_bytes(b"fake-launcher-apk")
-    monkeypatch.setattr("cleanmytablet.launcher.find_built_apk", lambda: apk)
+    monkeypatch.setattr("cleanyourtablet.launcher.find_built_apk", lambda: apk)
     return state
 
 

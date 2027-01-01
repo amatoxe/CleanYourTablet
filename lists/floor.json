@@ -1,5 +1,5 @@
 {
-  "notes": "Packages cleanmytablet will never disable. Groups listed in 'always' stay on in every mode. Other groups turn on when a kept app needs them.",
+  "notes": "Packages cleanyourtablet will never disable. Groups listed in 'always' stay on in every mode. Other groups turn on when a kept app needs them.",
   "always": [
     "boot",
     "adb",

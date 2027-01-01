@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from cleanmytablet.paths import lists_dir, profiles_dir
+from cleanyourtablet.paths import lists_dir, profiles_dir
 
 LIST_REQUIRED = (
     "id",

@@ -4,7 +4,7 @@ import shutil
 import stat
 from pathlib import Path
 
-from cleanmytablet.cli import main
+from cleanyourtablet.cli import main
 
 
 ROOT = Path(__file__).resolve().parents[1]

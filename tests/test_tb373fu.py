@@ -7,14 +7,14 @@ import shutil
 import stat
 from pathlib import Path
 
-from cleanmytablet.adb import DeviceInfo
-from cleanmytablet.cli import build_parser, main
-from cleanmytablet.device import detect
-from cleanmytablet.floor import build_floor
-from cleanmytablet.live import LiveRoles, PackageFacts, parse_component_packages
-from cleanmytablet.paths import lists_dir, profiles_dir
-from cleanmytablet.plan import plan_appliance, plan_standard
-from cleanmytablet.schema import load_list, load_profile
+from cleanyourtablet.adb import DeviceInfo
+from cleanyourtablet.cli import build_parser, main
+from cleanyourtablet.device import detect
+from cleanyourtablet.floor import build_floor
+from cleanyourtablet.live import LiveRoles, PackageFacts, parse_component_packages
+from cleanyourtablet.paths import lists_dir, profiles_dir
+from cleanyourtablet.plan import plan_appliance, plan_standard
+from cleanyourtablet.schema import load_list, load_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 MOCK = Path(__file__).resolve().parent / "mock_adb.py"
@@ -359,7 +359,7 @@ def test_discover_flags_missing_profile_apps_and_confidence_hints(tmp_path, monk
 
 
 def test_keep_groups_file_lists_common_opt_in_groups():
-    from cleanmytablet.schema import load_keep_groups
+    from cleanyourtablet.schema import load_keep_groups
 
     groups = load_keep_groups()
     for name in ("browser", "camera", "voice-typing", "files", "accessibility"):

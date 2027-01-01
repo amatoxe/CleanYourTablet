@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from cleanmytablet.cli import main
-from cleanmytablet.floor import build_floor
-from cleanmytablet.paths import lists_dir, profiles_dir
-from cleanmytablet.plan import plan_appliance, plan_standard
-from cleanmytablet.schema import load_list, load_profile
-from cleanmytablet.shizuku import (
+from cleanyourtablet.cli import main
+from cleanyourtablet.floor import build_floor
+from cleanyourtablet.paths import lists_dir, profiles_dir
+from cleanyourtablet.plan import plan_appliance, plan_standard
+from cleanyourtablet.schema import load_list, load_profile
+from cleanyourtablet.shizuku import (
     SHIZUKU_PACKAGE,
     SignerMismatch,
     assert_signer_compatible,
@@ -94,8 +94,8 @@ def test_install_refuses_other_shizuku_signer(tmp_path, monkeypatch, capsys):
             "signer_sha256": NEXT_SIGNER,
         }
 
-    monkeypatch.setattr("cleanmytablet.shizuku.fetch_latest_release", fake_fetch)
-    monkeypatch.setattr("cleanmytablet.shizuku.read_installed_signer", lambda adb: OTHER_SIGNER)
+    monkeypatch.setattr("cleanyourtablet.shizuku.fetch_latest_release", fake_fetch)
+    monkeypatch.setattr("cleanyourtablet.shizuku.read_installed_signer", lambda adb: OTHER_SIGNER)
     code = main(["shizuku", "install", "--yes"])
     captured = capsys.readouterr()
     text = captured.out + captured.err
@@ -122,8 +122,8 @@ def test_install_dry_run_does_not_install(tmp_path, monkeypatch, capsys):
             "signer_sha256": NEXT_SIGNER,
         }
 
-    monkeypatch.setattr("cleanmytablet.shizuku.fetch_latest_release", fake_fetch)
-    monkeypatch.setattr("cleanmytablet.shizuku.read_installed_signer", lambda adb: None)
+    monkeypatch.setattr("cleanyourtablet.shizuku.fetch_latest_release", fake_fetch)
+    monkeypatch.setattr("cleanyourtablet.shizuku.read_installed_signer", lambda adb: None)
     assert main(["shizuku", "install"]) == 0
     out = capsys.readouterr().out
     assert "v14.0.48-next" in out

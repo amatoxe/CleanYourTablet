@@ -11,8 +11,7 @@ can push without a rebuild. This launcher is redesigned for touch. There is no
 D-pad focus ring. Tiles are at least 96 dp, long-press opens a menu, and a
 swipe up opens the app drawer.
 
-The owner's Idea Tab Pro (TB373FU, 12.7 inch, 2944×1840) is the layout this
-was drawn for. It works in portrait and landscape.
+The Idea Tab Pro (TB373FU, 12.7 inch, 2944×1840) is the reference layout. It works in portrait and landscape.
 
 | Portrait preview | Landscape preview |
 |---|---|
@@ -47,8 +46,7 @@ row to add it to the dock or open App info.
 Missing or disabled packages in `config.json` are skipped, including pinned
 tiles, dock apps, and status chips. The APK ships the neutral profile
 [`launcher/configs/default/config.json`](../launcher/configs/default/config.json):
-Chrome, Files, and Settings, with no status chips. The owner's appliance
-profile is
+Chrome, Files, and Settings, with no status chips. An example Kimi appliance profile is
 [`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json):
 Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists),
 Files, and Settings on the grid; Tailscale and Shizuku in the dock; Tailscale,

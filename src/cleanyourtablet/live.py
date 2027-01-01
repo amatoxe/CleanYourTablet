@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from cleanmytablet.adb import Adb, AdbError
+from cleanyourtablet.adb import Adb, AdbError
 
 COMPONENT_SPLIT = re.compile(r"[:;]")
 SYSTEM_SHARED_UIDS = {

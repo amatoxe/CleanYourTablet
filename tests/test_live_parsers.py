@@ -1,6 +1,6 @@
 """Live role parsers must not treat unrelated dumpsys text as holders."""
 
-from cleanmytablet.live import (
+from cleanyourtablet.live import (
     parse_connectivity_vpn_owner,
     parse_device_admins,
     parse_enabled_admins_command,

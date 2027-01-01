@@ -85,7 +85,7 @@ mode.
 ./cyt apply --mode appliance --profile kimi-appliance --keep-group browser,files
 ```
 
-The example profile is the owner's tablet: **Kimi**, **Kimi Claw**, and
+The example profile is a Kimi appliance: **Kimi**, **Kimi Claw**, and
 **Tailscale**. See [`profiles/kimi-appliance.json`](profiles/kimi-appliance.json).
 
 **Referral link:** new to Kimi? You can sign up with [my Kimi invite link](https://www.kimi.ai/activities/en/invite/share?scenario=subscribe&from=share_poster&invitation_code=W9ZDT8&sharetype=link). It's a referral link: if you subscribe through it, I may get Kimi membership credits. It costs you nothing extra, and the toolkit works the same without it.
@@ -146,7 +146,7 @@ See [Shizuku Next](#shizuku-next).
 | `./cyt launcher restore-home` | Set the previous home activity back with `--yes`. |
 | `./cyt launcher push-config` | Push `launcher/configs/kimi-appliance/config.json` to the launcher with `--yes`. |
 
-`python3 -m cleanmytablet` works after `pip install -e .`. `tools/discover.py`
+`python3 -m cleanyourtablet` works after `pip install -e .`. `tools/discover.py`
 is the same dump as `cyt discover`.
 
 ## The Idea Tab Pro
@@ -303,7 +303,7 @@ long-press moves or removes, swipe up lists every app. Details are in
 
 The APK starts with a neutral profile: Chrome, Files, and Settings, and no
 status chips. Push [`launcher/configs/kimi-appliance/config.json`](launcher/configs/kimi-appliance/config.json)
-for the owner's Idea Tab Pro set: Kimi Claw, Kimi, Chrome, Camera
+for the kimi-appliance set for the Idea Tab Pro: Kimi Claw, Kimi, Chrome, Camera
 (`com.zui.camera` from the Lenovo lists), Files, and Settings, with Tailscale
 and Shizuku in the dock. Status chips are a list of `{package, label, kind}`.
 A chip shows only when that package is installed and enabled. If none do, the

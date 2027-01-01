@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from cleanmytablet.floor import Floor, assert_plan_respects_floor, build_floor
-from cleanmytablet.live import LiveRoles, PackageFacts, appliance_skip_reason, listener_keep_reason
-from cleanmytablet.schema import ModelList, Profile, load_keep_groups, resolve_keep_groups
+from cleanyourtablet.floor import Floor, assert_plan_respects_floor, build_floor
+from cleanyourtablet.live import LiveRoles, PackageFacts, appliance_skip_reason, listener_keep_reason
+from cleanyourtablet.schema import ModelList, Profile, load_keep_groups, resolve_keep_groups
 
 
 STANDARD_SAFE = {"recommended", "unlisted"}

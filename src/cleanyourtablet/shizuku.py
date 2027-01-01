@@ -24,9 +24,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from cleanmytablet.adb import Adb, AdbError
-from cleanmytablet.apkcert import ApkCertError, apk_signer_sha256
-from cleanmytablet.backup import latest_backup, load_record
+from cleanyourtablet.adb import Adb, AdbError
+from cleanyourtablet.apkcert import ApkCertError, apk_signer_sha256
+from cleanyourtablet.backup import latest_backup, load_record
 
 SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
 GITHUB_LATEST = "https://api.github.com/repos/rushiranpise/Shizuku-Next/releases/latest"

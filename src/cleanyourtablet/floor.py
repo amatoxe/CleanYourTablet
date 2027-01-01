@@ -11,8 +11,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from cleanmytablet.paths import lists_dir
-from cleanmytablet.schema import Profile, SchemaError
+from cleanyourtablet.paths import lists_dir
+from cleanyourtablet.schema import Profile, SchemaError
 
 # Prefixes and exact names that stay even when they are not in floor.json.
 ALWAYS_PREFIXES = (

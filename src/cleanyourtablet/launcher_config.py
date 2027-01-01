@@ -7,8 +7,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from cleanmytablet.paths import repo_root
-from cleanmytablet.schema import SchemaError
+from cleanyourtablet.paths import repo_root
+from cleanyourtablet.schema import SchemaError
 
 THEMES = {"dark", "light", "accent"}
 STATUS_KINDS = {"vpn", "shizuku", "accessibility"}

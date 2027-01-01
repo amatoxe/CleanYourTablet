@@ -7,11 +7,11 @@ import os
 import subprocess
 from pathlib import Path
 
-from cleanmytablet.adb import Adb, AdbError
-from cleanmytablet.floor import build_floor
-from cleanmytablet.launcher_config import default_config_path, launcher_dir, load_config
-from cleanmytablet.paths import backup_dir
-from cleanmytablet.schema import SchemaError
+from cleanyourtablet.adb import Adb, AdbError
+from cleanyourtablet.floor import build_floor
+from cleanyourtablet.launcher_config import default_config_path, launcher_dir, load_config
+from cleanyourtablet.paths import backup_dir
+from cleanyourtablet.schema import SchemaError
 
 LAUNCHER_PACKAGE = "com.cleanyourtablet.home"
 LAUNCHER_ACTIVITY = "com.cleanyourtablet.home.HomeActivity"

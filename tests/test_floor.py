@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from cleanmytablet.floor import assert_plan_respects_floor, build_floor
-from cleanmytablet.paths import lists_dir, profiles_dir
-from cleanmytablet.plan import plan_appliance, plan_standard
-from cleanmytablet.schema import KeepApp, Profile, SchemaError, load_list, load_profile
+from cleanyourtablet.floor import assert_plan_respects_floor, build_floor
+from cleanyourtablet.paths import lists_dir, profiles_dir
+from cleanyourtablet.plan import plan_appliance, plan_standard
+from cleanyourtablet.schema import KeepApp, Profile, SchemaError, load_list, load_profile
 
 
 FLOOR_SAMPLES = [

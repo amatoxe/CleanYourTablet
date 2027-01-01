@@ -4,14 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from cleanmytablet.launcher_config import (
+from cleanyourtablet.launcher_config import (
     columns_for,
     load_config,
     neutral_config_path,
     parse_config,
     visible_status_chips,
 )
-from cleanmytablet.schema import SchemaError
+from cleanyourtablet.schema import SchemaError
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / "launcher" / "configs" / "kimi-appliance" / "config.json"

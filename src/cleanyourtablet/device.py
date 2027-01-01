@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 
-from cleanmytablet.adb import DeviceInfo
-from cleanmytablet.paths import lists_dir
-from cleanmytablet.schema import SchemaError
+from cleanyourtablet.adb import DeviceInfo
+from cleanyourtablet.paths import lists_dir
+from cleanyourtablet.schema import SchemaError
 
 FIRE_REASON = (
     "Fire OS is not supported. Fire OS 8 can pair Wireless debugging, but the "

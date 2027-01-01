@@ -6,8 +6,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from cleanmytablet.adb import Adb, DeviceInfo
-from cleanmytablet.paths import backup_dir
+from cleanyourtablet.adb import Adb, DeviceInfo
+from cleanyourtablet.paths import backup_dir
 
 
 def new_backup_path(serial: str) -> Path:
@@ -52,7 +52,7 @@ def write_backup(
 
 
 def write_restore_script(path: Path, actions: dict[str, str]) -> None:
-    lines = ["#!/bin/sh", "# Restore packages that cleanmytablet changed."]
+    lines = ["#!/bin/sh", "# Restore packages that cleanyourtablet changed."]
     for package, action in actions.items():
         if action == "uninstall":
             lines.append(f"adb shell cmd package install-existing --user 0 {package}")

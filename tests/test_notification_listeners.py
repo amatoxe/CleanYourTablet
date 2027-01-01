@@ -1,9 +1,9 @@
 """Appliance mode keeps notification listeners only when they are not recommended."""
 
-from cleanmytablet.live import LiveRoles, PackageFacts
-from cleanmytablet.paths import lists_dir, profiles_dir
-from cleanmytablet.plan import format_plan, plan_appliance
-from cleanmytablet.schema import load_list, load_profile
+from cleanyourtablet.live import LiveRoles, PackageFacts
+from cleanyourtablet.paths import lists_dir, profiles_dir
+from cleanyourtablet.plan import format_plan, plan_appliance
+from cleanyourtablet.schema import load_list, load_profile
 
 
 def _plan(installed, roles, extra_keep=None, keep_groups=None):

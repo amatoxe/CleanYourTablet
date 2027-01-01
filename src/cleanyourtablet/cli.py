@@ -7,24 +7,24 @@ import json
 import sys
 from pathlib import Path
 
-from cleanmytablet import __version__
-from cleanmytablet.adb import Adb, AdbError
-from cleanmytablet.backup import latest_backup, load_record, update_actions, write_backup
-from cleanmytablet.device import DetectedDevice, detect, require_supported
-from cleanmytablet.floor import assert_plan_respects_floor, build_floor
-from cleanmytablet.launcher import LauncherError, cmd_launcher, refuse_disable_stock_while_cyt_home
-from cleanmytablet.live import collect_live_roles, collect_package_facts
-from cleanmytablet.paths import backup_dir, repo_root
-from cleanmytablet.plan import format_plan, plan_appliance, plan_standard
-from cleanmytablet.schema import SchemaError, find_list, find_profile, load_keep_groups, load_list, load_profile
-from cleanmytablet.shizuku import (
+from cleanyourtablet import __version__
+from cleanyourtablet.adb import Adb, AdbError
+from cleanyourtablet.backup import latest_backup, load_record, update_actions, write_backup
+from cleanyourtablet.device import DetectedDevice, detect, require_supported
+from cleanyourtablet.floor import assert_plan_respects_floor, build_floor
+from cleanyourtablet.launcher import LauncherError, cmd_launcher, refuse_disable_stock_while_cyt_home
+from cleanyourtablet.live import collect_live_roles, collect_package_facts
+from cleanyourtablet.paths import backup_dir, repo_root
+from cleanyourtablet.plan import format_plan, plan_appliance, plan_standard
+from cleanyourtablet.schema import SchemaError, find_list, find_profile, load_keep_groups, load_list, load_profile
+from cleanyourtablet.shizuku import (
     ShizukuError,
     SignerMismatch,
     cmd_push_reapply,
     cmd_start,
     cmd_status,
 )
-from cleanmytablet.shizuku import cmd_install as shizuku_install
+from cleanyourtablet.shizuku import cmd_install as shizuku_install
 
 
 def _adb(args: argparse.Namespace) -> Adb:

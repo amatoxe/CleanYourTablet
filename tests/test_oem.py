@@ -1,13 +1,13 @@
 import json
 from pathlib import Path
 
-from cleanmytablet.adb import DeviceInfo
-from cleanmytablet.device import detect
-from cleanmytablet.floor import build_floor
-from cleanmytablet.paths import lists_dir
-from cleanmytablet.plan import plan_appliance, plan_standard
-from cleanmytablet.schema import load_list
-from cleanmytablet.cli import main
+from cleanyourtablet.adb import DeviceInfo
+from cleanyourtablet.device import detect
+from cleanyourtablet.floor import build_floor
+from cleanyourtablet.paths import lists_dir
+from cleanyourtablet.plan import plan_appliance, plan_standard
+from cleanyourtablet.schema import load_list
+from cleanyourtablet.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 MOCK = Path(__file__).resolve().parent / "mock_adb.py"
@@ -96,8 +96,8 @@ def test_samsung_standard_plan_uses_one_ui_floor():
 
 
 def test_xiaomi_appliance_plan_keeps_security_center():
-    from cleanmytablet.paths import profiles_dir
-    from cleanmytablet.schema import load_profile
+    from cleanyourtablet.paths import profiles_dir
+    from cleanyourtablet.schema import load_profile
 
     profile = load_profile(profiles_dir() / "kimi-appliance.json")
     installed = {
