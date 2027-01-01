@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dump the real package list from a connected tablet.
 
-Same job as `cmt discover`. Kept here so a coding assistant can find it next to
+Same job as `cyt discover`. Kept here so a coding assistant can find it next to
 the other scripts.
 """
 

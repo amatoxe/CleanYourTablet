@@ -14,7 +14,7 @@
   "gpu": "Arm Mali-G57 MC2",
   "android": "Android 15 or later, Lenovo ZUI 17. Some units have later builds.",
   "product_page": "https://www.lenovo.com/us/en/p/tablets/android-tablets/idea-tab-series/lenovo-idea-tab/len103l0028",
-  "notes": "Built without the tablet in hand. High confidence means a TB336FU write-up named the package. Medium means the same package was seen on a recent Lenovo ZUI 17 tablet or named as an app on the Idea Tab PSREF. Low means UAD-NG or a typical Lenovo package, not confirmed on this model. Run `cmt discover` on the real tablet before the first apply. Standard mode disables only entries with standard=true and safety=recommended or unlisted. UAD-NG Unsafe and Expert packages are never applied by standard mode.",
+  "notes": "Built without the tablet in hand. High confidence means a TB336FU write-up named the package. Medium means the same package was seen on a recent Lenovo ZUI 17 tablet or named as an app on the Idea Tab PSREF. Low means UAD-NG or a typical Lenovo package, not confirmed on this model. Run `cyt discover` on the real tablet before the first apply. Standard mode disables only entries with standard=true and safety=recommended or unlisted. UAD-NG Unsafe and Expert packages are never applied by standard mode.",
   "sources": [
     {
       "name": "Lenovo US product page",

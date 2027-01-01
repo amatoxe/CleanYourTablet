@@ -1,4 +1,4 @@
-# cleanmytablet
+# CleanYourTablet
 
 Debloat an Android tablet over Wi-Fi. A small Python client talks to the tablet
 through ADB, including paired Wireless debugging. It disables vetted packages
@@ -23,10 +23,10 @@ Android platform-tools (`adb`).
 
 | Where | What to do |
 |---|---|
-| **1. On the tablet** | On Samsung and Lenovo: Settings → About tablet → tap **Build number** seven times. On Xiaomi / Redmi HyperOS: tap **OS version** seven times; Developer options is under **Additional settings**, and Build number does nothing. Then turn on **Wireless debugging** → **Pair device with pairing code**. Note the pairing IP:port, the six-digit code, and the separate IP:port on the Wireless debugging screen. `./cmt probe` prints the path for the connected tablet. |
+| **1. On the tablet** | On Samsung and Lenovo: Settings → About tablet → tap **Build number** seven times. On Xiaomi / Redmi HyperOS: tap **OS version** seven times; Developer options is under **Additional settings**, and Build number does nothing. Then turn on **Wireless debugging** → **Pair device with pairing code**. Note the pairing IP:port, the six-digit code, and the separate IP:port on the Wireless debugging screen. `./cyt probe` prints the path for the connected tablet. |
 | **2. Pair** | `adb pair 192.168.1.50:37123` then the code. Then `adb connect 192.168.1.50:41234` with the port from the main Wireless debugging screen. Accept the prompt on the tablet. |
-| **3. Look first** | `./cmt probe` and `./cmt discover --out discoveries/<model>.json`. Probe names the skin, the matched list, and whether apply is supported. The lists were built without the tablets in hand. Discover is how the real package names get checked. |
-| **4. Plan, then apply** | `./cmt apply --mode standard` prints the plan and changes nothing. `./cmt apply --mode standard --yes` applies it. |
+| **3. Look first** | `./cyt probe` and `./cyt discover --out discoveries/<model>.json`. Probe names the skin, the matched list, and whether apply is supported. The lists were built without the tablets in hand. Discover is how the real package names get checked. |
+| **4. Plan, then apply** | `./cyt apply --mode standard` prints the plan and changes nothing. `./cyt apply --mode standard --yes` applies it. |
 
 USB debugging works too: plug in, accept the prompt, skip pairing.
 
@@ -41,8 +41,8 @@ normal usable tablet: Settings, the keyboard, Chrome, Gmail, Photos, the
 camera, the pen, and the updater stay.
 
 ```bash
-./cmt apply --mode standard
-./cmt apply --mode standard --yes
+./cyt apply --mode standard
+./cyt apply --mode standard --yes
 ```
 
 `probe` picks the list from the model number. Pass `--list` to override it.
@@ -63,8 +63,8 @@ installer, the lock screen, the launcher, the updater, and whatever a kept app
 needs (WebView, Play Services, Play Store, the file picker, VPN dialogs).
 
 ```bash
-./cmt apply --mode appliance --profile kimi-appliance
-./cmt apply --mode appliance --profile kimi-appliance --yes
+./cyt apply --mode appliance --profile kimi-appliance
+./cyt apply --mode appliance --profile kimi-appliance --yes
 ```
 
 The example profile is the owner's tablet: **Kimi**, **Kimi Claw**, and
@@ -84,8 +84,8 @@ anything is touched.
 Keep the backup folder `apply --yes` writes under `backup/`.
 
 ```bash
-./cmt restore
-./cmt restore --yes
+./cyt restore
+./cyt restore --yes
 ```
 
 Restore re-enables packages this tool disabled, and reinstalls packages it
@@ -94,8 +94,8 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 ## After a firmware update
 
 ```bash
-./cmt check
-./cmt apply --mode standard --yes
+./cyt check
+./cyt apply --mode standard --yes
 ```
 
 `check` lists standard packages the update turned back on.
@@ -104,16 +104,16 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 
 | Command | What it does |
 |---|---|
-| `./cmt pair IP:PORT CODE --connect IP:PORT` | Pair Wireless debugging, then connect. |
-| `./cmt probe` | Model, skin, matched list, and whether apply is supported. Fire OS and HyperOS 4 exit non-zero. |
-| `./cmt discover` | Dump the real package list. |
-| `./cmt plan` | Dry-run plan. |
-| `./cmt apply` | Plan, and change packages only with `--yes`. |
-| `./cmt restore` | Undo from the latest backup, only with `--yes`. |
-| `./cmt check` | Compare the tablet with the standard list. |
+| `./cyt pair IP:PORT CODE --connect IP:PORT` | Pair Wireless debugging, then connect. |
+| `./cyt probe` | Model, skin, matched list, and whether apply is supported. Fire OS and HyperOS 4 exit non-zero. |
+| `./cyt discover` | Dump the real package list. |
+| `./cyt plan` | Dry-run plan. |
+| `./cyt apply` | Plan, and change packages only with `--yes`. |
+| `./cyt restore` | Undo from the latest backup, only with `--yes`. |
+| `./cyt check` | Compare the tablet with the standard list. |
 
 `python3 -m cleanmytablet` works after `pip install -e .`. `tools/discover.py`
-is the same dump as `cmt discover`.
+is the same dump as `cyt discover`.
 
 ## The Idea Tab
 
@@ -169,13 +169,13 @@ Fire HD 8 is the duplicate across the two years, so the set is ten models.
 
 ### Fire OS
 
-Fire HD 8 and Fire HD 10 are popular, and cleanmytablet does **not** support
+Fire HD 8 and Fire HD 10 are popular, and CleanYourTablet does **not** support
 them. Fire OS is not a Google tablet: the launcher, lock-screen offers, and
 several Amazon services refuse disable or are unsafe to remove, Play Services
 is absent, and Wireless debugging on Fire OS 8 is unreliable. The lists
 [`lists/amazon-fire-hd-8.json`](lists/amazon-fire-hd-8.json) and
 [`lists/amazon-fire-hd-10.json`](lists/amazon-fire-hd-10.json) exist only so
-probe can name the model. `./cmt probe` exits with an error instead of
+probe can name the model. `./cyt probe` exits with an error instead of
 printing a plan.
 
 ### Safety floor additions

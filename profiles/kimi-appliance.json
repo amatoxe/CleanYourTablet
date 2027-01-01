@@ -12,7 +12,7 @@
       "package": "com.moonshot.kimiclaw",
       "name": "Kimi Claw",
       "needs": ["webview", "play_services", "play_store", "accessibility", "kimi", "network"],
-      "notes": "Moonshot AI Android app that deploys OpenClaw on the device. Official guide: https://www.kimi.com/en/help/kimi-claw/android-user-guide. Package id com.moonshot.kimiclaw is reported by AppBrain, APKPure, and chrome-stats from the former Play listing. The Play listing was removed in July 2026; confirm the installed package with `cmt discover`. The app authorises through the Kimi app, uses Accessibility, and declares the advertising ID permission, so Play Services stays."
+      "notes": "Moonshot AI Android app that deploys OpenClaw on the device. Official guide: https://www.kimi.com/en/help/kimi-claw/android-user-guide. Package id com.moonshot.kimiclaw is reported by AppBrain, APKPure, and chrome-stats from the former Play listing. The Play listing was removed in July 2026; confirm the installed package with `cyt discover`. The app authorises through the Kimi app, uses Accessibility, and declares the advertising ID permission, so Play Services stays."
     },
     {
       "package": "com.tailscale.ipn",

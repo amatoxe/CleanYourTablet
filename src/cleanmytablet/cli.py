@@ -1,4 +1,4 @@
-"""Command-line interface for cleanmytablet."""
+"""Command-line interface for CleanYourTablet."""
 
 from __future__ import annotations
 
@@ -221,7 +221,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
         print(f"{action:<8} {item.package}  {out}")
     update_actions(path, actions)
     print("\nWait about 15 seconds before a reboot so Android can write package state.")
-    print(f"Undo with: cmt restore --backup {path} --yes")
+    print(f"Undo with: cyt restore --backup {path} --yes")
     return 1 if failed else 0
 
 
@@ -282,19 +282,19 @@ def cmd_check(args: argparse.Namespace) -> int:
     if missing:
         print(f"On the list but not installed: {len(missing)}")
     if args.fix and back:
-        print("Re-apply with: cmt apply --mode standard --yes")
+        print("Re-apply with: cyt apply --mode standard --yes")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="cmt",
+        prog="cyt",
         description=(
-            "Debloat an Android tablet over ADB. Dry-run by default. "
+            "CleanYourTablet: debloat an Android tablet over ADB. Dry-run by default. "
             "Disable where the skin allows it; HyperOS uses a restorable uninstall fallback."
         ),
     )
-    parser.add_argument("--version", action="version", version=f"cleanmytablet {__version__}")
+    parser.add_argument("--version", action="version", version=f"CleanYourTablet {__version__}")
     parser.add_argument("--serial", help="ADB serial, if more than one device is connected")
     sub = parser.add_subparsers(dest="command", required=True)
 
