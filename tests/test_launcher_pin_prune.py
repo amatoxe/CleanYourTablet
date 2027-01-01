@@ -2,7 +2,12 @@
 
 from pathlib import Path
 
-from cleanyourtablet.pin_prune import prune_user_pins, should_prune_user_pins, without_package
+from cleanyourtablet.pin_prune import (
+    prune_missing_user_pins,
+    prune_user_pins,
+    should_prune_user_pins,
+    without_package,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "launcher" / "app" / "src" / "main" / "java" / "com" / "cleanyourtablet" / "home" / "HomeActivity.java"
@@ -55,6 +60,30 @@ def test_replacing_keeps_user_pins():
     assert wrote is False
 
 
+def test_missed_uninstall_prunes_user_pins_but_keeps_disabled():
+    pinned, dock, wrote = prune_missing_user_pins(
+        ["com.android.chrome", "com.example.gone", "com.example.disabled"],
+        ["com.example.gone"],
+        installed={"com.android.chrome", "com.example.disabled"},
+        has_user_layout=True,
+    )
+    assert pinned == ["com.android.chrome", "com.example.disabled"]
+    assert dock == []
+    assert wrote is True
+
+
+def test_missed_uninstall_does_not_rewrite_config_pins():
+    pinned, dock, wrote = prune_missing_user_pins(
+        ["com.example.gone"],
+        ["com.tailscale.ipn"],
+        installed=set(),
+        has_user_layout=False,
+    )
+    assert pinned == ["com.example.gone"]
+    assert dock == ["com.tailscale.ipn"]
+    assert wrote is False
+
+
 def test_launcher_hides_unlaunchable_pins_and_uses_not_exported_receiver():
     home = HOME.read_text(encoding="utf-8")
     apps = APPS.read_text(encoding="utf-8")
@@ -62,6 +91,7 @@ def test_launcher_hides_unlaunchable_pins_and_uses_not_exported_receiver():
     assert "reload();" in home
     assert "EXTRA_REPLACING" in home
     assert "pruneUserPin" in home
+    assert "pruneMissingUserPins" in home
     assert "RECEIVER_NOT_EXPORTED" in home
     assert "addDataScheme(\"package\")" in home
     assert "launchIntent(context, packageName) == null" in apps

@@ -303,6 +303,7 @@ public class HomeActivity extends Activity {
     }
 
     private void reload() {
+        LauncherConfig.pruneMissingUserPins(this);
         config = LauncherConfig.load(this);
         seenRevision = LauncherConfig.revision(this);
         applyTheme();

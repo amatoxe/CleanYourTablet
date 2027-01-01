@@ -12,6 +12,21 @@ def should_prune_user_pins(replacing: bool) -> bool:
     return not replacing
 
 
+def prune_missing_user_pins(
+    pinned: list[str],
+    dock: list[str],
+    installed: set[str],
+    has_user_layout: bool,
+) -> tuple[list[str], list[str], bool]:
+    """Drop uninstalled user pins. Disabled packages stay if still installed."""
+    if not has_user_layout:
+        return list(pinned), list(dock), False
+    next_pinned = [package for package in pinned if package in installed]
+    next_dock = [package for package in dock if package in installed]
+    wrote = next_pinned != pinned or next_dock != dock
+    return next_pinned, next_dock, wrote
+
+
 def prune_user_pins(
     pinned: list[str],
     dock: list[str],
