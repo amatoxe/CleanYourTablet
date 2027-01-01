@@ -35,7 +35,7 @@ A coding assistant can do the same job from [`PROMPT.md`](PROMPT.md).
 
 ## Security notes
 
-- **Turn Wireless debugging off when you're done.** While it's on, anyone on the same network who gets through pairing has shell access to the tablet. Turn it back on only when you run `cyt` again.
+- Wireless debugging only lets in computers you've paired. Leaving it on is fine. If you're on a shared network and don't need it, you can switch it off between sessions.
 - `cyt` never needs root and never sends anything off your computer. It only talks to the tablet over ADB.
 - The launcher has no INTERNET permission. Its config provider only accepts writes from callers holding `WRITE_SECURE_SETTINGS`, which in practice means the ADB shell, and it only reads and writes `config.json` and `wallpaper.jpg`.
 - Shizuku is optional. The launcher uses it only to read status and never asks for a Shizuku grant. Grant Shizuku only to apps you trust, because a granted app gets ADB-level access.
