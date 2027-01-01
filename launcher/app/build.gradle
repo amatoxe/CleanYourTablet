@@ -26,6 +26,12 @@ android {
         }
     }
 
+    sourceSets {
+        main {
+            assets.srcDir layout.buildDirectory.dir('generated/licenseAssets').get().asFile
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -38,4 +44,19 @@ dependencies {
     // only to apps that declare moe.shizuku.manager.permission.API_V23.
     implementation 'dev.rikka.shizuku:api:13.1.5'
     implementation 'dev.rikka.shizuku:provider:13.1.5'
+}
+
+// Include the project and third-party licenses in the APK.
+def copyLicenseAssets = tasks.register('copyLicenseAssets', Copy) {
+    from(rootProject.file('../LICENSE'), rootProject.file('../NOTICE'),
+         rootProject.file('../THIRD_PARTY_LICENSES'))
+    into layout.buildDirectory.dir('generated/licenseAssets/licenses')
+}
+tasks.configureEach { task ->
+    if (task.name == 'preBuild' ||
+        (task.name.startsWith('merge') && task.name.endsWith('Assets')) ||
+        task.name.startsWith('package') ||
+        task.name.toLowerCase().contains('lint')) {
+        task.dependsOn copyLicenseAssets
+    }
 }

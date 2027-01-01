@@ -1,3 +1,5 @@
+// Adapted from CleanYourTV ThemeProvider (https://github.com/Gathin23/cleanyourtv).
+// MIT License, Copyright (c) 2026 Gathin. See THIRD_PARTY_LICENSES.
 package com.cleanyourtablet.home;
 
 import android.content.ContentProvider;

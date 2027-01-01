@@ -385,3 +385,4 @@ launcher described in [docs/launcher.md](docs/launcher.md).
 CleanYourTablet is under the [MIT license](LICENSE). CleanYourTV is the inspiration. The launcher
 borrows its theme-push pattern under MIT, with credit in [NOTICE](NOTICE). UAD-NG ratings are
 cited, and the UAD-NG database is not redistributed here.
+See [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) for the full third-party license texts.
