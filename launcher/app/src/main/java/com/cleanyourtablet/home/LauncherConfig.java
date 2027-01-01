@@ -229,6 +229,27 @@ final class LauncherConfig {
                 .apply();
     }
 
+    static boolean hasUserLayout(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return prefs.contains(KEY_PINNED) || prefs.contains(KEY_DOCK);
+    }
+
+    /**
+     * Remove an uninstalled package from the saved user pins only.
+     * The pushed config.json is left alone, so a config pin can show again
+     * after the app is reinstalled.
+     */
+    static void pruneUserPin(Context context, String packageName) {
+        if (packageName == null || packageName.isEmpty() || !hasUserLayout(context)) {
+            return;
+        }
+        LauncherConfig current = load(context);
+        current.saveUserLayout(
+                context,
+                PinLayout.withoutPackage(current.pinned, packageName),
+                PinLayout.withoutPackage(current.dock, packageName));
+    }
+
     static void clearUserLayout(Context context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()

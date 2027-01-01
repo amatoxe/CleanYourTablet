@@ -72,7 +72,7 @@ public class HomeActivity extends Activity {
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(android.content.Context context, Intent intent) {
-            reload();
+            onPackageBroadcast(intent);
         }
     };
 
@@ -116,13 +116,8 @@ public class HomeActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        long revision = LauncherConfig.revision(this);
-        if (config == null || revision != seenRevision) {
-            reload();
-        } else {
-            bindStatus();
-            bindClock();
-        }
+        // Always redraw. An uninstall while Home was paused must not leave a stale tile.
+        reload();
         handler.removeCallbacks(tick);
         handler.post(tick);
         registerPackageReceiver();
@@ -394,12 +389,28 @@ public class HomeActivity extends Activity {
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         filter.addDataScheme("package");
+        // Package broadcasts are system broadcasts. On API 33+ a context-registered
+        // receiver still needs a flag; NOT_EXPORTED is the right one here.
         if (android.os.Build.VERSION.SDK_INT >= 33) {
-            registerReceiver(packageReceiver, filter, android.content.Context.RECEIVER_EXPORTED);
+            registerReceiver(packageReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
         } else {
             registerReceiver(packageReceiver, filter);
         }
         packagesRegistered = true;
+    }
+
+    private void onPackageBroadcast(Intent intent) {
+        if (intent == null) {
+            reload();
+            return;
+        }
+        String action = intent.getAction();
+        if (Intent.ACTION_PACKAGE_REMOVED.equals(action)
+                && PinLayout.shouldPruneUserPins(intent.getBooleanExtra(Intent.EXTRA_REPLACING, false))) {
+            String packageName = intent.getData() != null ? intent.getData().getSchemeSpecificPart() : null;
+            LauncherConfig.pruneUserPin(this, packageName);
+        }
+        reload();
     }
 
     private void unregisterPackageReceiver() {
