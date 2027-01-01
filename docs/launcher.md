@@ -49,8 +49,10 @@ the top. In the drawer, unpinned apps show **Add to Home**. Pinned apps show
 The drawer lists every launchable app. **Add to Home** pins it. Long-press a
 row to add it to the dock or open App info.
 
-The launcher skips missing or disabled packages in `config.json`, including pinned tiles,
-dock apps, and status chips. The APK ships the neutral profile [`launcher/configs/default/config.json`](../launcher/configs/default/config.json): Chrome,
+The launcher skips missing, disabled, or unlaunchable packages, including pinned tiles,
+dock apps, and status chips. A real uninstall also drops that package from the saved
+user pins. Pins that come only from the pushed `config.json` are hidden, not rewritten,
+so they show again if the app is reinstalled. The APK ships the neutral profile [`launcher/configs/default/config.json`](../launcher/configs/default/config.json): Chrome,
 Files, and Settings, with no status chips. An example Kimi appliance profile is
 [`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json): Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists), Files, and
 Settings on the grid; Tailscale and Shizuku in the dock; Tailscale, Shizuku, and

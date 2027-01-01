@@ -229,6 +229,54 @@ final class LauncherConfig {
                 .apply();
     }
 
+    static boolean hasUserLayout(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        return prefs.contains(KEY_PINNED) || prefs.contains(KEY_DOCK);
+    }
+
+    /**
+     * Remove an uninstalled package from the saved user pins only.
+     * The pushed config.json is left alone, so a config pin can show again
+     * after the app is reinstalled.
+     */
+    static void pruneUserPin(Context context, String packageName) {
+        if (packageName == null || packageName.isEmpty() || !hasUserLayout(context)) {
+            return;
+        }
+        LauncherConfig current = load(context);
+        current.saveUserLayout(
+                context,
+                PinLayout.withoutPackage(current.pinned, packageName),
+                PinLayout.withoutPackage(current.dock, packageName));
+    }
+
+    /**
+     * Drop user pins whose package is gone. Covers uninstalls that happened
+     * while Home was paused or the launcher process was dead. Disabled apps
+     * stay in the saved list and are only hidden at render time.
+     */
+    static void pruneMissingUserPins(Context context) {
+        if (!hasUserLayout(context)) {
+            return;
+        }
+        LauncherConfig current = load(context);
+        List<String> pinned = new ArrayList<>();
+        List<String> dock = new ArrayList<>();
+        for (String packageName : current.pinned) {
+            if (Apps.installed(context, packageName)) {
+                pinned.add(packageName);
+            }
+        }
+        for (String packageName : current.dock) {
+            if (Apps.installed(context, packageName)) {
+                dock.add(packageName);
+            }
+        }
+        if (pinned.size() != current.pinned.size() || dock.size() != current.dock.size()) {
+            current.saveUserLayout(context, pinned, dock);
+        }
+    }
+
     static void clearUserLayout(Context context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()
