@@ -219,6 +219,7 @@ def _build_plan(args: argparse.Namespace, adb: Adb, detected: DetectedDevice):
     roles = collect_live_roles(adb)
     extra_keep = _split_csv(getattr(args, "keep", None))
     keep_groups = _split_csv(getattr(args, "keep_group", None))
+    user_packages = set(adb.list_packages("-3"))
     return (
         plan_appliance(
             state,
@@ -231,6 +232,7 @@ def _build_plan(args: argparse.Namespace, adb: Adb, detected: DetectedDevice):
             roles=roles,
             extra_keep=extra_keep,
             keep_groups=keep_groups,
+            user_packages=user_packages,
         ),
         model_list,
         profile,
@@ -256,7 +258,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
     detected = detect(adb.probe())
     require_supported(detected)
     plan, _, _ = _build_plan(args, adb, detected)
-    print(format_plan(plan))
+    print(format_plan(plan, explain=bool(getattr(args, "explain", False))))
     return 0
 
 
@@ -266,7 +268,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
     require_supported(detected)
     info = detected.info
     plan, _, _ = _build_plan(args, adb, detected)
-    print(format_plan(plan))
+    print(format_plan(plan, explain=bool(getattr(args, "explain", False))))
     if not args.yes:
         verb = "change" if detected.method == "uninstall-fallback" else "disable"
         print(f"\nDry-run. Re-run with --yes to {verb} the packages above.")
@@ -423,6 +425,11 @@ def build_parser() -> argparse.ArgumentParser:
             "--keep-group",
             default=None,
             help=f"Comma-separated opt-in keep groups for appliance mode. Known groups: {groups}.",
+        )
+        target.add_argument(
+            "--explain",
+            action="store_true",
+            help="Print every kept package with the reason it is kept.",
         )
 
     plan = sub.add_parser(
