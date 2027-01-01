@@ -176,7 +176,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.facebook.system removal=Recommended",
       "confidence": "medium",
       "confidence_source": "Dmitry Yarygin, Debloating the Lenovo Idea Tab TB336FU, July 2026 (https://yarygintech.com/articles/lenovo_idea_tab_debloat_guide/) says Facebook services were removed on TB336FU. Package id from UAD-NG.",
-      "description": "Empty stub that pushes the Facebook app."
+      "description": "Stub app that prompts users to install Facebook."
     },
     {
       "id": "com.facebook.appmanager",
@@ -286,7 +286,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.mediahome.launcher removal=Recommended",
       "confidence": "medium",
       "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Entertainment Space; Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334) and LarzVader Lenovo Tab M11 TB330FU debloat list, tested on ZUI 17 (https://github.com/LarzVader/lenovo-tab-m11-debloater) give this package id.",
-      "description": "Google recommendations page for videos, games, and books."
+      "description": "Google hub with suggested videos, games, and books."
     },
     {
       "id": "com.google.android.videos",
@@ -484,7 +484,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.as removal=Recommended",
       "confidence": "medium",
       "confidence_source": "Bayton system-app dump of Lenovo TB352FU, Android 15, ZUI 17 (https://sysapps.bayton.org/devices/334).",
-      "description": "On-device Google intelligence service. Runs in the background."
+      "description": "Google intelligence service with background processing on the device."
     },
     {
       "id": "com.google.ambient.streaming",
@@ -561,7 +561,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.fitbit.FitbitMobile removal=Recommended",
       "confidence": "medium",
       "confidence_source": "Lenovo PSREF Idea Tab preinstalled software list (https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Tablets/Idea_Tab/Idea_Tab_Spec.html) lists Fitbit. Package id from UAD-NG / Play.",
-      "description": "Fitbit. Safe to disable if you do not use a Fitbit account."
+      "description": "Fitbit. Disable it when you do not use Fitbit services."
     },
     {
       "id": "com.android.traceur",

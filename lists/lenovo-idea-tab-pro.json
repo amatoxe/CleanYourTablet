@@ -79,7 +79,7 @@
       "standard": true,
       "safety": "recommended",
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.debug.loggerui removal=Recommended",
-      "description": "MediaTek debug logger UI. Runs in the background on some builds.",
+      "description": "MediaTek debug logger UI. Some firmware versions start it in the background.",
       "confidence": "high",
       "confidence_source": "Read-only `pm list packages` dump of Lenovo Idea Tab Pro TB373FU, Android 16, ZUI 17.5, build TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908."
     },
@@ -136,7 +136,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.apps.mediahome.launcher removal=Recommended",
       "confidence": "high",
       "confidence_source": "Read-only `pm list packages` dump of Lenovo Idea Tab Pro TB373FU, Android 16, ZUI 17.5, build TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908.",
-      "description": "Google recommendations page for videos, games, and books."
+      "description": "Google hub with suggested videos, games, and books."
     },
     {
       "id": "com.google.android.apps.restore",
@@ -202,7 +202,7 @@
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.google.android.as removal=Recommended",
       "confidence": "high",
       "confidence_source": "Read-only `pm list packages` dump of Lenovo Idea Tab Pro TB373FU, Android 16, ZUI 17.5, build TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908.",
-      "description": "On-device Google intelligence service. Runs in the background."
+      "description": "Google intelligence service with background processing on the device."
     },
     {
       "id": "com.google.android.as.oss",
@@ -343,7 +343,7 @@
       "standard": true,
       "safety": "recommended",
       "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.mediatek.lbs.em2.ui removal=Recommended",
-      "description": "GPS engineering UI. GPS still works without it.",
+      "description": "MediaTek GPS engineering interface. Disabling it leaves GPS available.",
       "confidence": "high",
       "confidence_source": "Read-only `pm list packages` dump of Lenovo Idea Tab Pro TB373FU, Android 16, ZUI 17.5, build TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908."
     },
