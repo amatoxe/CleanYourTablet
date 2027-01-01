@@ -11,7 +11,14 @@ from cleanmytablet.paths import repo_root
 from cleanmytablet.schema import SchemaError
 
 THEMES = {"dark", "light", "accent"}
+STATUS_KINDS = {"vpn", "shizuku", "accessibility"}
 DEFAULT_PINNED = (
+    "com.android.chrome",
+    "com.google.android.apps.nbu.files",
+    "com.android.settings",
+)
+DEFAULT_DOCK: tuple[str, ...] = ()
+KIMI_PINNED = (
     "com.moonshot.kimiclaw",
     "com.moonshot.kimichat",
     "com.android.chrome",
@@ -19,9 +26,14 @@ DEFAULT_PINNED = (
     "com.google.android.apps.nbu.files",
     "com.android.settings",
 )
-DEFAULT_DOCK = (
+KIMI_DOCK = (
     "com.tailscale.ipn",
     "moe.shizuku.privileged.api",
+)
+KIMI_STATUS = (
+    {"package": "com.tailscale.ipn", "label": "Tailscale", "kind": "vpn"},
+    {"package": "moe.shizuku.privileged.api", "label": "Shizuku", "kind": "shizuku"},
+    {"package": "com.moonshot.kimiclaw", "label": "Claw", "kind": "accessibility"},
 )
 DEFAULT_LABELS = {
     "com.moonshot.kimiclaw": "Kimi Claw",
@@ -36,6 +48,13 @@ DEFAULT_LABELS = {
 
 
 @dataclass
+class StatusChip:
+    package: str
+    label: str
+    kind: str
+
+
+@dataclass
 class LauncherConfig:
     name: str
     theme: str
@@ -45,9 +64,7 @@ class LauncherConfig:
     pinned: list[str]
     dock: list[str]
     labels: dict[str, str] = field(default_factory=dict)
-    tailscale: str = "com.tailscale.ipn"
-    shizuku: str = "moe.shizuku.privileged.api"
-    kimi_claw: str = "com.moonshot.kimiclaw"
+    status: list[StatusChip] = field(default_factory=list)
     path: Path | None = None
 
     def present(self, installed: set[str]) -> "LauncherConfig":
@@ -61,9 +78,7 @@ class LauncherConfig:
             pinned=[pkg for pkg in self.pinned if pkg in installed],
             dock=[pkg for pkg in self.dock if pkg in installed],
             labels=dict(self.labels),
-            tailscale=self.tailscale,
-            shizuku=self.shizuku,
-            kimi_claw=self.kimi_claw,
+            status=[chip for chip in self.status if chip.package in installed],
             path=self.path,
         )
 
@@ -76,23 +91,28 @@ def default_config_path() -> Path:
     return launcher_dir() / "configs" / "kimi-appliance" / "config.json"
 
 
+def neutral_config_path() -> Path:
+    return launcher_dir() / "configs" / "default" / "config.json"
+
+
 def parse_config(data: Any, path: Path | None = None) -> LauncherConfig:
     if not isinstance(data, dict):
         raise SchemaError("Launcher config must be a JSON object")
     theme = str(data.get("theme", "dark")).strip().lower() or "dark"
     if theme not in THEMES:
         raise SchemaError(f"Unknown launcher theme '{theme}'. Use dark, light, or accent.")
-    pinned = _package_list(data.get("pinned"), DEFAULT_PINNED, "pinned")
-    dock = _package_list(data.get("dock"), DEFAULT_DOCK, "dock")
+    name = str(data.get("name") or "default")
+    pinned_default = KIMI_PINNED if name == "kimi-appliance" else DEFAULT_PINNED
+    dock_default = KIMI_DOCK if name == "kimi-appliance" else DEFAULT_DOCK
+    pinned = _package_list(data.get("pinned"), pinned_default, "pinned")
+    dock = _package_list(data.get("dock"), dock_default, "dock")
     labels_raw = data.get("labels") or {}
     if not isinstance(labels_raw, dict):
         raise SchemaError("labels must be an object of package names to titles")
     labels = {str(key): str(value) for key, value in labels_raw.items()}
-    status = data.get("status") or {}
-    if status and not isinstance(status, dict):
-        raise SchemaError("status must be an object")
+    status = _status_chips(data.get("status"), name)
     return LauncherConfig(
-        name=str(data.get("name") or "kimi-appliance"),
+        name=name,
         theme=theme,
         show_status=_bool(data.get("show_status"), True, "show_status"),
         show_wallpaper=_bool(data.get("show_wallpaper"), False, "show_wallpaper"),
@@ -100,9 +120,7 @@ def parse_config(data: Any, path: Path | None = None) -> LauncherConfig:
         pinned=pinned,
         dock=dock,
         labels=labels,
-        tailscale=str(status.get("tailscale") or "com.tailscale.ipn"),
-        shizuku=str(status.get("shizuku") or "moe.shizuku.privileged.api"),
-        kimi_claw=str(status.get("kimi_claw") or "com.moonshot.kimiclaw"),
+        status=status,
         path=path,
     )
 
@@ -124,6 +142,54 @@ def columns_for(width_dp: int, landscape: bool) -> int:
     if width_dp < 840:
         return 5 if landscape else 4
     return 6 if landscape else 4
+
+
+def visible_status_chips(
+    chips: list[StatusChip],
+    installed: set[str],
+    enabled: set[str] | None = None,
+) -> list[StatusChip]:
+    """Chips whose package is installed and, when known, enabled."""
+    allowed = installed if enabled is None else installed & enabled
+    return [chip for chip in chips if chip.package in allowed]
+
+
+def _status_chips(raw: Any, name: str) -> list[StatusChip]:
+    if raw is None:
+        if name == "kimi-appliance":
+            return [StatusChip(**item) for item in KIMI_STATUS]
+        return []
+    if isinstance(raw, dict):
+        chips: list[StatusChip] = []
+        legacy = (
+            ("tailscale", "Tailscale", "vpn"),
+            ("shizuku", "Shizuku", "shizuku"),
+            ("kimi_claw", "Claw", "accessibility"),
+        )
+        for key, label, kind in legacy:
+            package = str(raw.get(key) or "").strip()
+            if package:
+                chips.append(StatusChip(package=package, label=label, kind=kind))
+        return chips
+    if not isinstance(raw, list):
+        raise SchemaError("status must be a list of {package, label, kind} objects")
+    chips = []
+    seen: set[str] = set()
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise SchemaError(f"status[{index}] must be an object")
+        package = str(item.get("package") or "").strip()
+        label = str(item.get("label") or package).strip()
+        kind = str(item.get("kind") or "").strip()
+        if not package:
+            raise SchemaError(f"status[{index}] is missing package")
+        if kind not in STATUS_KINDS:
+            raise SchemaError(f"status[{index}] has unknown kind '{kind}'")
+        if package in seen:
+            continue
+        seen.add(package)
+        chips.append(StatusChip(package=package, label=label or package, kind=kind))
+    return chips
 
 
 def _package_list(raw: Any, default: tuple[str, ...], field_name: str) -> list[str]:

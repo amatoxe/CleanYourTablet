@@ -44,9 +44,19 @@ final class LauncherConfig {
     final List<String> pinned;
     final List<String> dock;
     final Map<String, String> labels;
-    final String tailscalePackage;
-    final String shizukuPackage;
-    final String kimiClawPackage;
+    final List<StatusChip> statusChips;
+
+    static final class StatusChip {
+        final String packageName;
+        final String label;
+        final String kind;
+
+        StatusChip(String packageName, String label, String kind) {
+            this.packageName = packageName;
+            this.label = label;
+            this.kind = kind;
+        }
+    }
 
     private LauncherConfig(
             String name,
@@ -57,9 +67,7 @@ final class LauncherConfig {
             List<String> pinned,
             List<String> dock,
             Map<String, String> labels,
-            String tailscalePackage,
-            String shizukuPackage,
-            String kimiClawPackage) {
+            List<StatusChip> statusChips) {
         this.name = name;
         this.theme = theme;
         this.showStatus = showStatus;
@@ -68,9 +76,7 @@ final class LauncherConfig {
         this.pinned = pinned;
         this.dock = dock;
         this.labels = labels;
-        this.tailscalePackage = tailscalePackage;
-        this.shizukuPackage = shizukuPackage;
-        this.kimiClawPackage = kimiClawPackage;
+        this.statusChips = statusChips;
     }
 
     static File dir(Context context) {
@@ -114,16 +120,14 @@ final class LauncherConfig {
                 pinned != null ? pinned : parsed.pinned,
                 dock != null ? dock : parsed.dock,
                 parsed.labels,
-                parsed.tailscalePackage,
-                parsed.shizukuPackage,
-                parsed.kimiClawPackage);
+                parsed.statusChips);
     }
 
     static LauncherConfig parse(JSONObject json) {
         if (json == null) {
             json = new JSONObject();
         }
-        String name = json.optString("name", "kimi-appliance");
+        String name = json.optString("name", "default");
         String theme = json.optString("theme", "dark");
         if (!theme.equals("dark") && !theme.equals("light") && !theme.equals("accent")) {
             theme = "dark";
@@ -133,10 +137,10 @@ final class LauncherConfig {
         boolean reducedMotion = json.optBoolean("reduced_motion", false);
         List<String> pinned = stringList(json.optJSONArray("pinned"));
         List<String> dock = stringList(json.optJSONArray("dock"));
-        if (pinned.isEmpty()) {
+        if (pinned.isEmpty() && !json.has("pinned")) {
             pinned = defaultsPinned();
         }
-        if (dock.isEmpty()) {
+        if (dock.isEmpty() && !json.has("dock")) {
             dock = defaultsDock();
         }
         Map<String, String> labels = new LinkedHashMap<>();
@@ -148,15 +152,56 @@ final class LauncherConfig {
                 labels.put(key, labelObj.optString(key, key));
             }
         }
-        JSONObject status = json.optJSONObject("status");
-        String tailscale = status != null ? status.optString("tailscale", "com.tailscale.ipn") : "com.tailscale.ipn";
-        String shizuku = status != null
-                ? status.optString("shizuku", "moe.shizuku.privileged.api")
-                : "moe.shizuku.privileged.api";
-        String claw = status != null ? status.optString("kimi_claw", "com.moonshot.kimiclaw") : "com.moonshot.kimiclaw";
+        List<StatusChip> chips = parseStatus(json, name);
         return new LauncherConfig(
                 name, theme, showStatus, showWallpaper, reducedMotion,
-                pinned, dock, labels, tailscale, shizuku, claw);
+                pinned, dock, labels, chips);
+    }
+
+    private static List<StatusChip> parseStatus(JSONObject json, String name) {
+        List<StatusChip> chips = new ArrayList<>();
+        JSONArray array = json.optJSONArray("status");
+        if (array != null) {
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject item = array.optJSONObject(i);
+                if (item == null) {
+                    continue;
+                }
+                String pkg = item.optString("package", "").trim();
+                String kind = item.optString("kind", "").trim();
+                String label = item.optString("label", pkg).trim();
+                if (pkg.isEmpty() || kind.isEmpty()) {
+                    continue;
+                }
+                chips.add(new StatusChip(pkg, label.isEmpty() ? pkg : label, kind));
+            }
+            return chips;
+        }
+        JSONObject legacy = json.optJSONObject("status");
+        if (legacy != null) {
+            addLegacy(chips, legacy.optString("tailscale", ""), "Tailscale", "vpn");
+            addLegacy(chips, legacy.optString("shizuku", ""), "Shizuku", "shizuku");
+            addLegacy(chips, legacy.optString("kimi_claw", ""), "Claw", "accessibility");
+            return chips;
+        }
+        if ("kimi-appliance".equals(name)) {
+            return kimiStatus();
+        }
+        return chips;
+    }
+
+    private static void addLegacy(List<StatusChip> chips, String pkg, String label, String kind) {
+        if (pkg != null && !pkg.trim().isEmpty()) {
+            chips.add(new StatusChip(pkg.trim(), label, kind));
+        }
+    }
+
+    private static List<StatusChip> kimiStatus() {
+        List<StatusChip> chips = new ArrayList<>();
+        chips.add(new StatusChip("com.tailscale.ipn", "Tailscale", "vpn"));
+        chips.add(new StatusChip("moe.shizuku.privileged.api", "Shizuku", "shizuku"));
+        chips.add(new StatusChip("com.moonshot.kimiclaw", "Claw", "accessibility"));
+        return chips;
     }
 
     static JSONObject parseText(String text) throws JSONException {
@@ -228,20 +273,14 @@ final class LauncherConfig {
 
     private static List<String> defaultsPinned() {
         List<String> pinned = new ArrayList<>();
-        pinned.add("com.moonshot.kimiclaw");
-        pinned.add("com.moonshot.kimichat");
         pinned.add("com.android.chrome");
-        pinned.add("com.zui.camera");
         pinned.add("com.google.android.apps.nbu.files");
         pinned.add("com.android.settings");
         return pinned;
     }
 
     private static List<String> defaultsDock() {
-        List<String> dock = new ArrayList<>();
-        dock.add("com.tailscale.ipn");
-        dock.add("moe.shizuku.privileged.api");
-        return dock;
+        return new ArrayList<>();
     }
 
     private static List<String> stringList(JSONArray array) {

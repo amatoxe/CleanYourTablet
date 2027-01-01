@@ -1,7 +1,6 @@
 package com.cleanyourtablet.home;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -47,6 +46,33 @@ final class Status {
         onShizukuChanged = listener;
     }
 
+    static boolean chipUp(Context context, LauncherConfig.StatusChip chip) {
+        if (chip == null || !Apps.available(context, chip.packageName)) {
+            return false;
+        }
+        if ("vpn".equals(chip.kind)) {
+            return vpnUp(context);
+        }
+        if ("shizuku".equals(chip.kind)) {
+            return shizukuRunning(context, chip.packageName);
+        }
+        if ("accessibility".equals(chip.kind)) {
+            return accessibilityEnabled(context, chip.packageName);
+        }
+        return false;
+    }
+
+    static String chipText(LauncherConfig.StatusChip chip, boolean up) {
+        String label = chip.label == null || chip.label.isEmpty() ? chip.packageName : chip.label;
+        if ("vpn".equals(chip.kind)) {
+            return label + (up ? " up" : " down");
+        }
+        if ("accessibility".equals(chip.kind)) {
+            return label + (up ? " ready" : " off");
+        }
+        return label + (up ? " on" : " off");
+    }
+
     static boolean vpnUp(Context context) {
         try {
             ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -75,11 +101,7 @@ final class Status {
      * method never requests one.
      */
     static boolean shizukuRunning(Context context, String packageName) {
-        try {
-            context.getPackageManager().getPackageInfo(packageName, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        } catch (RuntimeException e) {
+        if (!Apps.available(context, packageName)) {
             return false;
         }
         try {
@@ -90,7 +112,10 @@ final class Status {
         }
     }
 
-    static boolean kimiClawEnabled(Context context, String packageName) {
+    static boolean accessibilityEnabled(Context context, String packageName) {
+        if (!Apps.available(context, packageName)) {
+            return false;
+        }
         try {
             String enabled = Settings.Secure.getString(
                     context.getContentResolver(),
