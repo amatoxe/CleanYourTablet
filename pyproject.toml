@@ -1,14 +1,14 @@
 [project]
 name = "cleanmytablet"
 version = "0.1.0"
-description = "Debloat Android tablets over Wi-Fi ADB. Disable where the skin allows it, with a restorable HyperOS fallback."
+description = "CleanYourTablet: debloat Android tablets over Wi-Fi ADB. Disable where the skin allows it, with a restorable HyperOS fallback."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [{ name = "cleanmytablet contributors" }]
 
 [project.scripts]
-cmt = "cleanmytablet.cli:main"
+cyt = "cleanmytablet.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]

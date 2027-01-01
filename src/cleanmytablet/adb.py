@@ -133,7 +133,7 @@ class Adb:
             if not match:
                 raise AdbError(
                     f"No authorised device named {self.serial}. "
-                    "Accept the debugging prompt on the tablet, then run `cmt devices`."
+                    "Accept the debugging prompt on the tablet, then run `cyt devices`."
                 )
             return self.serial
         if not devices:
@@ -144,8 +144,8 @@ class Adb:
                     "Accept 'Allow USB debugging?' on the tablet."
                 )
             raise AdbError(
-                "No tablet connected. Pair Wireless debugging with `cmt pair`, "
-                "or plug in USB debugging, then run `cmt devices`."
+                "No tablet connected. Pair Wireless debugging with `cyt pair`, "
+                "or plug in USB debugging, then run `cyt devices`."
             )
         if len(devices) > 1:
             names = ", ".join(serial for serial, _ in devices)

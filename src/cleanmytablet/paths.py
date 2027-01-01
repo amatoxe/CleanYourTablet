@@ -1,4 +1,4 @@
-"""Locate the repo data files whether cmt is run from a clone or installed."""
+"""Locate the repo data files whether cyt is run from a clone or installed."""
 
 from __future__ import annotations
 

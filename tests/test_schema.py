@@ -3,8 +3,15 @@ from pathlib import Path
 
 import pytest
 
+from cleanmytablet.cli import build_parser
 from cleanmytablet.paths import lists_dir, profiles_dir
 from cleanmytablet.schema import SchemaError, load_list, load_profile
+
+
+def test_cli_help_uses_cleanyourtablet_name():
+    parser = build_parser()
+    assert parser.prog == "cyt"
+    assert "CleanYourTablet" in parser.description
 
 
 def test_idea_tab_list_parses():

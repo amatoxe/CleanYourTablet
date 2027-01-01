@@ -13,13 +13,13 @@ FIRE_REASON = (
     "Fire OS is not supported. Fire OS 8 can pair Wireless debugging, but the "
     "debug port changes, several Amazon packages refuse disable, and the Fire "
     "launcher and update services are not safe to treat like a Google tablet. "
-    "cleanmytablet will not apply a plan on Fire OS."
+    "CleanYourTablet will not apply a plan on Fire OS."
 )
 
 HYPEROS4_REASON = (
     "HyperOS 4 / Android 17 blocks both `pm disable-user` and "
     "`pm uninstall --user 0` for system packages from a PC ADB shell. "
-    "cleanmytablet will not pretend those commands worked. Use Canta with "
+    "CleanYourTablet will not pretend those commands worked. Use Canta with "
     "Shizuku on the tablet, or stay on HyperOS 3 / Android 16 where the "
     "uninstall fallback still works."
 )
@@ -40,7 +40,7 @@ QUICK_START = {
     ),
     "fireos": (
         "Fire OS is refused. Do not follow the Google-tablet Wireless "
-        "debugging steps and expect cleanmytablet to apply a plan."
+        "debugging steps and expect CleanYourTablet to apply a plan."
     ),
     "aosp": (
         "Settings → About tablet → tap Build number seven times. Then "
@@ -214,7 +214,7 @@ def detect(info: DeviceInfo, catalog: list[dict] | None = None) -> DetectedDevic
             method="uninstall-fallback",
             reason=(
                 "HyperOS refuses `pm disable-user` for system packages. "
-                "cleanmytablet falls back to `pm uninstall -k --user 0` and "
+                "CleanYourTablet falls back to `pm uninstall -k --user 0` and "
                 "restores with `cmd package install-existing --user 0`."
             ),
             quick_start=QUICK_START["hyperos"],
