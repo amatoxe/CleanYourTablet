@@ -1,0 +1,217 @@
+{
+  "model": "xiaomi-redmi-pad-se-8-7",
+  "product": "Redmi Pad SE 8.7",
+  "brand": "xiaomi",
+  "skin": "hyperos",
+  "support": "supported",
+  "model_numbers": [
+    "24075RP89G"
+  ],
+  "soc": "MediaTek Helio G85",
+  "android": "Launched on Android 14 / HyperOS. Global firmware in November 2026 was HyperOS 3 / Android 16. Probe refuses apply if the tablet reports HyperOS 4 or SDK 37.",
+  "notes": "HyperOS blocks pm disable-user for system packages. Apply falls back to pm uninstall -k --user 0, and restore uses cmd package install-existing. Built without the tablet in hand.",
+  "sources": [
+    {
+      "name": "UAD-NG package list",
+      "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
+    },
+    {
+      "name": "HyperOS 3 debloat list, disable-user restricted",
+      "url": "https://xdaforums.com/t/hyperos-3-debloat-list-for-poco-pad-x1-xiaomi-pad-7-uke.4772974/"
+    },
+    {
+      "name": "HyperOS 3 and 4 ADB safe list",
+      "url": "https://xiaomifirmware.com/guides-and-tips/debloat-hyperos-adb-safe-list-no-root/"
+    },
+    {
+      "name": "HyperOS debloat keep list",
+      "url": "https://github.com/acicovic/hyperos-debloat"
+    },
+    {
+      "name": "Xiaomi Japan Redmi Pad SE 8.7 specs",
+      "url": "https://www.mi.com/jp/product/redmi-pad-se-8-7-inch/specs/"
+    },
+    {
+      "name": "Redmi Pad SE 8.7 firmware, model 24075RP89G",
+      "url": "https://mifirmware.com/redmi-pad-se-8-7-wifi/"
+    }
+  ],
+  "packages": [
+    {
+      "id": "com.miui.analytics",
+      "name": "Xiaomi Analytics",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.analytics removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Xiaomi analytics."
+    },
+    {
+      "id": "com.miui.msa.global",
+      "name": "MSA ads",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.msa.global removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "MIUI system ads."
+    },
+    {
+      "id": "com.xiaomi.mipicks",
+      "name": "GetApps",
+      "category": "store",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.xiaomi.mipicks removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Xiaomi GetApps store."
+    },
+    {
+      "id": "com.mi.globalbrowser",
+      "name": "Mi Browser",
+      "category": "browser",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.mi.globalbrowser removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Mi Browser."
+    },
+    {
+      "id": "com.miui.player",
+      "name": "Mi Music",
+      "category": "media",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.player removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Mi Music."
+    },
+    {
+      "id": "com.miui.videoplayer",
+      "name": "Mi Video",
+      "category": "media",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.videoplayer removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Mi Video."
+    },
+    {
+      "id": "com.miui.bugreport",
+      "name": "Mi Feedback",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.bugreport removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Xiaomi feedback reporter."
+    },
+    {
+      "id": "com.miui.daemon",
+      "name": "MIUI daemon",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.daemon removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "MIUI daemon telemetry."
+    },
+    {
+      "id": "com.miui.cleanmaster",
+      "name": "Mi Cleaner",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.cleanmaster removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Xiaomi cleaner."
+    },
+    {
+      "id": "com.miui.android.fashiongallery",
+      "name": "Wallpaper Carousel",
+      "category": "ads",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.android.fashiongallery removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Lock-screen wallpaper carousel."
+    },
+    {
+      "id": "com.miui.yellowpage",
+      "name": "Yellow Pages",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.yellowpage removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "MIUI Yellow Pages."
+    },
+    {
+      "id": "com.miui.notes",
+      "name": "Mi Notes",
+      "category": "productivity",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.notes removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Mi Notes. Kept in standard mode."
+    },
+    {
+      "id": "com.miui.weather2",
+      "name": "Mi Weather",
+      "category": "oem",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.weather2 removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Mi Weather. Kept in standard mode."
+    },
+    {
+      "id": "com.android.updater",
+      "name": "System updater",
+      "category": "updater",
+      "standard": false,
+      "safety": "expert",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.android.updater removal=Expert",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "Xiaomi updater. Floor package; never applied."
+    },
+    {
+      "id": "com.miui.securitycenter",
+      "name": "Security",
+      "category": "security",
+      "standard": false,
+      "safety": "expert",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.securitycenter removal=Expert",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "MIUI Security. Floor package; never applied."
+    },
+    {
+      "id": "com.miui.home",
+      "name": "System launcher",
+      "category": "launcher",
+      "standard": false,
+      "safety": "expert",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.miui.home removal=Expert",
+      "confidence": "medium",
+      "confidence_source": "Redmi Pad SE 8.7. HyperOS tablet lists overlap, but this exact model was not dumped here. Confirm with discover.",
+      "description": "HyperOS launcher. Floor package; never applied."
+    }
+  ]
+}

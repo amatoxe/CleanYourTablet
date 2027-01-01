@@ -1,0 +1,25 @@
+{
+  "serial": "mock-fire-hd-10",
+  "props": {
+    "ro.product.model": "KFTUWI",
+    "ro.product.name": "trona",
+    "ro.product.device": "trona",
+    "ro.product.brand": "Amazon",
+    "ro.product.manufacturer": "Amazon",
+    "ro.build.version.release": "11",
+    "ro.build.version.sdk": "30",
+    "ro.build.version.fireos": "8",
+    "ro.build.fingerprint": "Amazon/trona/mock:11"
+  },
+  "disabled": [],
+  "system": ["android", "com.android.settings", "com.amazon.firelauncher"],
+  "third": [],
+  "packages": [
+    "android",
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.shell",
+    "com.amazon.firelauncher",
+    "com.amazon.avod"
+  ]
+}

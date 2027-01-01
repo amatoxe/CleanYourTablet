@@ -31,6 +31,8 @@ class Plan:
     skip: list[PlanItem] = field(default_factory=list)
     missing_keep: list[str] = field(default_factory=list)
     floor: Floor | None = None
+    method: str = "disable"
+    oem: str = ""
 
     def disable_ids(self) -> list[str]:
         return [item.package for item in self.disable]
@@ -46,10 +48,19 @@ def plan_standard(
     installed: dict[str, str],
     model_list: ModelList,
     include_advanced: bool = False,
+    oem: str | None = None,
+    method: str = "disable",
 ) -> Plan:
-    floor = build_floor(installed=set(installed))
+    floor = build_floor(installed=set(installed), oem=oem)
     entries = _entry_map(model_list)
-    plan = Plan(mode="standard", model=model_list.model, profile=None, floor=floor)
+    plan = Plan(
+        mode="standard",
+        model=model_list.model,
+        profile=None,
+        floor=floor,
+        method=method,
+        oem=oem or "",
+    )
     allowed = set(STANDARD_SAFE)
     if include_advanced:
         allowed.add("advanced")
@@ -112,14 +123,18 @@ def plan_appliance(
     installed: dict[str, str],
     profile: Profile,
     model_list: ModelList | None = None,
+    oem: str | None = None,
+    method: str = "disable",
 ) -> Plan:
-    floor = build_floor(profile=profile, installed=set(installed))
+    floor = build_floor(profile=profile, installed=set(installed), oem=oem)
     entries = _entry_map(model_list)
     plan = Plan(
         mode="appliance",
         model=model_list.model if model_list else "",
         profile=profile.name,
         floor=floor,
+        method=method,
+        oem=oem or "",
     )
     for app in profile.keep:
         if app.package not in installed:
@@ -154,8 +169,10 @@ def format_plan(plan: Plan) -> str:
         f"Mode: {plan.mode}",
         f"Model list: {plan.model or '(none)'}",
         f"Profile: {plan.profile or '(none)'}",
+        f"OEM floor: {plan.oem or '(generic)'}",
+        f"Method: {plan.method}",
         "",
-        f"Would disable {len(plan.disable)} packages:",
+        f"Would change {len(plan.disable)} packages:",
     ]
     if not plan.disable:
         lines.append("  (none)")
@@ -180,5 +197,12 @@ def format_plan(plan: Plan) -> str:
             lines.append(f"  - {package}")
         lines.append("Install them before or after apply. The floor still stays.")
     lines.append("")
-    lines.append("Dry-run only unless you pass --yes. Nothing is uninstalled.")
+    if plan.method == "uninstall-fallback":
+        lines.append(
+            "Dry-run only unless you pass --yes. This skin refuses disable, so "
+            "apply uses `pm uninstall -k --user 0` and restore uses "
+            "`cmd package install-existing --user 0`."
+        )
+    else:
+        lines.append("Dry-run only unless you pass --yes. Packages are disabled, not uninstalled.")
     return "\n".join(lines)

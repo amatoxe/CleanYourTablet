@@ -65,6 +65,9 @@ class ModelList:
     sources: list[dict[str, str]]
     packages: list[PackageEntry]
     path: Path
+    brand: str = ""
+    skin: str = ""
+    support: str = "supported"
 
 
 @dataclass
@@ -147,6 +150,9 @@ def load_list(path: Path) -> ModelList:
         sources=list(data.get("sources", [])),
         packages=packages,
         path=path,
+        brand=str(data.get("brand", "")),
+        skin=str(data.get("skin", "")),
+        support=str(data.get("support", "supported")),
     )
 
 
@@ -201,7 +207,9 @@ def find_list(name: str) -> Path:
     for path in candidates:
         if path.is_file():
             return path
-    matches = sorted(directory.glob("*.json"))
+    matches = sorted(
+        path for path in directory.glob("*.json") if path.stem not in {"floor", "devices"}
+    )
     known = ", ".join(path.stem for path in matches) or "(none)"
     raise SchemaError(f"No list named {name}. Known lists: {known}")
 

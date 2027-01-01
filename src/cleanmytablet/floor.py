@@ -66,6 +66,7 @@ def build_floor(
     profile: Profile | None = None,
     installed: set[str] | None = None,
     floor_data: dict | None = None,
+    oem: str | None = None,
 ) -> Floor:
     data = floor_data or load_floor_file()
     groups: dict[str, list[dict]] = data["groups"]
@@ -83,6 +84,16 @@ def build_floor(
 
     for name in data.get("always", []):
         add_group(name)
+
+    oem_groups = data.get("oem", {})
+    if oem:
+        entries = oem_groups.get(oem)
+        if entries is None:
+            raise SchemaError(f"Safety floor has no OEM group named '{oem}'")
+        for entry in entries:
+            package = entry["id"]
+            packages.add(package)
+            reasons[package] = entry.get("reason", f"OEM safety floor for '{oem}'.")
 
     needs: set[str] = set()
     if profile is not None:
@@ -117,8 +128,10 @@ def build_floor(
                 reasons.setdefault(package, "Installed keyboard / input method.")
 
     prefixes = tuple(data.get("prefixes", ALWAYS_PREFIXES))
-    contains = tuple(data.get("contains", ALWAYS_CONTAINS))
-    return Floor(packages=packages, reasons=reasons, prefixes=prefixes, contains=contains)
+    contains = list(data.get("contains", ALWAYS_CONTAINS))
+    if oem == "samsung" and "knox" not in contains:
+        contains.append("knox")
+    return Floor(packages=packages, reasons=reasons, prefixes=prefixes, contains=tuple(contains))
 
 
 def assert_plan_respects_floor(disable: list[str], floor: Floor) -> None:

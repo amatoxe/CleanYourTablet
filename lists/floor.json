@@ -154,5 +154,51 @@
     "tts": [
       {"id": "com.google.android.tts", "reason": "Text-to-speech engine."}
     ]
+  },
+  "oem": {
+    "lenovo": [
+      {"id": "com.zui.launcher", "reason": "Lenovo ZUI Home. Without a launcher the tablet has nowhere to go."},
+      {"id": "com.lenovo.ota", "reason": "Lenovo system updater."},
+      {"id": "com.zui.ota", "reason": "ZUI updater on some Lenovo builds."},
+      {"id": "com.lenovo.lsf", "reason": "Lenovo ID. System updates may depend on it."},
+      {"id": "com.lenovo.lsf.device", "reason": "Lenovo Device Service."},
+      {"id": "com.lenovo.penservice", "reason": "Lenovo pen service."}
+    ],
+    "samsung": [
+      {"id": "com.sec.android.app.launcher", "reason": "One UI Home. UAD-NG rates this launcher Expert."},
+      {"id": "com.android.settings", "reason": "Samsung Settings is the AOSP Settings package on Galaxy tablets."},
+      {"id": "com.samsung.android.honeyboard", "reason": "Samsung Keyboard. UAD-NG rates it Expert and warns not to disable it without another keyboard."},
+      {"id": "com.osp.app.signin", "reason": "Samsung Account. Galaxy Tab keep lists leave the account stack alone."},
+      {"id": "com.samsung.android.mobileservice", "reason": "Samsung core service used by account and Galaxy features."},
+      {"id": "com.samsung.android.kgclient", "reason": "Samsung Knox Guard client. UAD-NG rates it Unsafe: removal can lock the tablet."},
+      {"id": "com.samsung.android.knox.attestation", "reason": "Knox attestation."},
+      {"id": "com.samsung.android.knox.containercore", "reason": "Knox container core used by Secure Folder and work profiles."},
+      {"id": "com.sec.android.soagent", "reason": "Samsung software-update agent. UAD-NG rates it Expert."},
+      {"id": "com.wssyncmldm", "reason": "Samsung OTA sync agent. UAD-NG rates it Expert."},
+      {"id": "com.samsung.android.app.updatecenter", "reason": "Samsung app update center."},
+      {"id": "com.samsung.android.lool", "reason": "Samsung Device Care. Galaxy Tab keep lists leave it enabled."},
+      {"id": "com.samsung.android.fmm", "reason": "Find My Mobile."},
+      {"id": "com.samsung.android.app.spen", "reason": "S Pen service on Galaxy Tab models that ship a pen."}
+    ],
+    "xiaomi": [
+      {"id": "com.miui.home", "reason": "HyperOS launcher. UAD-NG rates it Expert."},
+      {"id": "com.miui.securitycenter", "reason": "MIUI Security. Removing the security stack is a known bootloop risk."},
+      {"id": "com.miui.securitycore", "reason": "Core of MIUI Security, including Dual Apps and fingerprint features."},
+      {"id": "com.miui.securityadd", "reason": "MIUI security add-on. HyperOS keep lists leave it installed."},
+      {"id": "com.lbe.security.miui", "reason": "MIUI permission manager. UAD-NG rates it Unsafe."},
+      {"id": "com.xiaomi.finddevice", "reason": "Find device. UAD-NG rates it Expert."},
+      {"id": "com.miui.powerkeeper", "reason": "HyperOS power management. UAD-NG rates it Expert."},
+      {"id": "com.xiaomi.account", "reason": "Xiaomi Account. Unlink it before removals; the package itself stays."},
+      {"id": "com.xiaomi.xmsf", "reason": "Xiaomi Service Framework. UAD-NG rates it Expert."},
+      {"id": "com.miui.global.packageinstaller", "reason": "Xiaomi package installer."},
+      {"id": "com.android.updater", "reason": "Xiaomi updater. UAD-NG says removing it can bootloop the device."},
+      {"id": "com.google.android.inputmethod.latin", "reason": "Gboard is the usual keyboard on global Redmi tablets."}
+    ],
+    "amazon": [
+      {"id": "com.amazon.firelauncher", "reason": "Fire launcher. Fire OS is refused, and this package stays if a floor is ever built."},
+      {"id": "com.amazon.device.software.ota", "reason": "Fire OS updater."},
+      {"id": "com.amazon.kindle.kso", "reason": "Fire OS device services."}
+    ],
+    "aosp": []
   }
 }

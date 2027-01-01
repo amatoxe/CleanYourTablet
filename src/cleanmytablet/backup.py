@@ -37,21 +37,36 @@ def write_backup(
         "android": info.android,
         "sdk": info.sdk,
         "fingerprint": info.fingerprint,
+        "brand": info.brand,
+        "manufacturer": info.manufacturer,
         "mode": mode,
         "disabled_by_cmt": plan_disable,
         "already_disabled": disabled_now,
+        "actions": {package: "disable" for package in plan_disable},
     }
     (path / "record.json").write_text(json.dumps(props, indent=2) + "\n", encoding="utf-8")
-    restore_lines = [f"pm enable {package}" for package in plan_disable]
-    (path / "restore.sh").write_text(
-        "#!/bin/sh\n# Re-enable packages that cleanmytablet disabled.\n"
-        + "\n".join(f"adb shell {line}" for line in restore_lines)
-        + "\n",
-        encoding="utf-8",
-    )
+    write_restore_script(path, props["actions"])
     latest = backup_dir() / "latest"
     latest.write_text(str(path) + "\n", encoding="utf-8")
     return path
+
+
+def write_restore_script(path: Path, actions: dict[str, str]) -> None:
+    lines = ["#!/bin/sh", "# Restore packages that cleanmytablet changed."]
+    for package, action in actions.items():
+        if action == "uninstall":
+            lines.append(f"adb shell cmd package install-existing --user 0 {package}")
+        else:
+            lines.append(f"adb shell pm enable --user 0 {package}")
+    (path / "restore.sh").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def update_actions(path: Path, actions: dict[str, str]) -> None:
+    record = load_record(path)
+    record["actions"] = actions
+    record["disabled_by_cmt"] = list(actions)
+    (path / "record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    write_restore_script(path, actions)
 
 
 def latest_backup() -> Path:

@@ -1,0 +1,52 @@
+{
+  "serial": "mock-tab-a11-plus",
+  "props": {
+    "ro.product.model": "SM-X230",
+    "ro.product.name": "gta11pwifi",
+    "ro.product.device": "gta11pwifi",
+    "ro.product.brand": "samsung",
+    "ro.product.manufacturer": "samsung",
+    "ro.build.version.release": "16",
+    "ro.build.version.sdk": "36",
+    "ro.build.version.oneui": "80000",
+    "ro.build.fingerprint": "samsung/gta11pwifi/mock:16"
+  },
+  "disabled": [],
+  "system": [
+    "android",
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.shell",
+    "com.sec.android.app.launcher",
+    "com.samsung.android.honeyboard",
+    "com.osp.app.signin",
+    "com.samsung.android.kgclient",
+    "com.samsung.android.knox.attestation",
+    "com.wssyncmldm",
+    "com.sec.android.soagent",
+    "com.samsung.android.app.spage",
+    "com.samsung.android.bixby.agent",
+    "com.google.android.youtube"
+  ],
+  "third": [],
+  "packages": [
+    "android",
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.shell",
+    "com.android.wifi",
+    "com.google.android.inputmethod.latin",
+    "com.sec.android.app.launcher",
+    "com.samsung.android.honeyboard",
+    "com.osp.app.signin",
+    "com.samsung.android.kgclient",
+    "com.samsung.android.knox.attestation",
+    "com.wssyncmldm",
+    "com.sec.android.soagent",
+    "com.samsung.android.app.spage",
+    "com.samsung.android.bixby.agent",
+    "com.google.android.youtube",
+    "com.google.android.gms",
+    "com.android.vending"
+  ]
+}

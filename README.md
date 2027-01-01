@@ -2,10 +2,12 @@
 
 Debloat an Android tablet over Wi-Fi. A small Python client talks to the tablet
 through ADB, including paired Wireless debugging. It disables vetted packages
-with `pm disable-user --user 0`, takes a backup first, and puts everything back
-with one restore command.
+with `pm disable-user --user 0` where the skin allows that, takes a backup
+first, and puts everything back with one restore command. HyperOS refuses
+disable, so those tablets use `pm uninstall -k --user 0` and restore with
+`cmd package install-existing --user 0`.
 
-**No root, nothing uninstalled, dry-run by default, and a one-line undo.**
+**No root, dry-run by default, and a one-line undo.**
 
 Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv) ([cleanyour.tv](https://cleanyour.tv)):
 same idea, tablets instead of TVs. This repo does not copy CleanYourTV code.
@@ -21,10 +23,10 @@ Android platform-tools (`adb`).
 
 | Where | What to do |
 |---|---|
-| **1. On the tablet** | Settings → About tablet → tap **Build number** seven times. Back → System → Developer options → turn on **Wireless debugging**. Open it → **Pair device with pairing code**. Note the pairing IP:port, the six-digit code, and the separate IP:port on the Wireless debugging screen. |
+| **1. On the tablet** | On Samsung and Lenovo: Settings → About tablet → tap **Build number** seven times. On Xiaomi / Redmi HyperOS: tap **OS version** seven times; Developer options is under **Additional settings**, and Build number does nothing. Then turn on **Wireless debugging** → **Pair device with pairing code**. Note the pairing IP:port, the six-digit code, and the separate IP:port on the Wireless debugging screen. `./cmt probe` prints the path for the connected tablet. |
 | **2. Pair** | `adb pair 192.168.1.50:37123` then the code. Then `adb connect 192.168.1.50:41234` with the port from the main Wireless debugging screen. Accept the prompt on the tablet. |
-| **3. Look first** | `./cmt probe` and `./cmt discover --out discoveries/idea-tab.json`. The Idea Tab list was built without the tablet in hand. Discover is how the real package names get checked. |
-| **4. Plan, then apply** | `./cmt apply --mode standard` prints the plan and changes nothing. `./cmt apply --mode standard --yes` disables the packages. |
+| **3. Look first** | `./cmt probe` and `./cmt discover --out discoveries/<model>.json`. Probe names the skin, the matched list, and whether apply is supported. The lists were built without the tablets in hand. Discover is how the real package names get checked. |
+| **4. Plan, then apply** | `./cmt apply --mode standard` prints the plan and changes nothing. `./cmt apply --mode standard --yes` applies it. |
 
 USB debugging works too: plug in, accept the prompt, skip pairing.
 
@@ -43,11 +45,11 @@ camera, the pen, and the updater stay.
 ./cmt apply --mode standard --yes
 ```
 
-The first supported model is the **Lenovo Idea Tab** (`TB336FU` Wi-Fi,
-`TB336ZU` 5G). The list is [`lists/lenovo-idea-tab.json`](lists/lenovo-idea-tab.json).
+`probe` picks the list from the model number. Pass `--list` to override it.
 Each entry cites where its safety call comes from, usually
 [Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation),
-and how sure we are that the package is on this tablet.
+and how sure we are that the package is on this tablet. Confidence is
+**medium** or **low** until discover confirms the package on that tablet.
 
 Standard mode applies only `recommended` and `unlisted` entries marked for
 standard. `advanced`, `expert`, and `unsafe` stay. UAD-NG rates Lenovo User
@@ -86,8 +88,8 @@ Keep the backup folder `apply --yes` writes under `backup/`.
 ./cmt restore --yes
 ```
 
-Restore re-enables only the packages this tool disabled. Packages you had
-already turned off stay off.
+Restore re-enables packages this tool disabled, and reinstalls packages it
+removed with the HyperOS fallback. Packages you had already turned off stay off.
 
 ## After a firmware update
 
@@ -103,10 +105,10 @@ already turned off stay off.
 | Command | What it does |
 |---|---|
 | `./cmt pair IP:PORT CODE --connect IP:PORT` | Pair Wireless debugging, then connect. |
-| `./cmt probe` | Model, Android version, fingerprint. |
+| `./cmt probe` | Model, skin, matched list, and whether apply is supported. Fire OS and HyperOS 4 exit non-zero. |
 | `./cmt discover` | Dump the real package list. |
 | `./cmt plan` | Dry-run plan. |
-| `./cmt apply` | Plan, and disable only with `--yes`. |
+| `./cmt apply` | Plan, and change packages only with `--yes`. |
 | `./cmt restore` | Undo from the latest backup, only with `--yes`. |
 | `./cmt check` | Compare the tablet with the standard list. |
 
@@ -125,6 +127,67 @@ is the same dump as `cmt discover`.
 
 This list has not been applied to a real TB336FU in this repo. Run discover,
 read the plan, then apply.
+
+## Popular tablets, 2025 and 2026
+
+IDC, Omdia, and Canalys publish tablet shipments by vendor, not by model.
+The model list below uses the strongest named-model sources found for each
+year, then drops duplicates. iPads are left out. Close calls that did not
+make the ten: Lenovo Tab M8 4th Gen (Japan Android ranking, January 2025),
+Redmi Pad SE 11-inch (same ranking), and Galaxy Tab S10 FE+ (US sales rank,
+October 2026).
+
+Vendor context: [IDC 4Q25](https://www.idc.com/resource-center/blog/global-tablet-shipments-rise-1-9-in-4q25-as-seasonal-demand-offsets-cooling-replacement-cycle/)
+and [Omdia 2025](https://omdia.tech.informa.com/pr/2026/feb/global-tablet-shipments-grew-10percent-in-2025-as-market-nears-slowdown)
+rank Samsung, Lenovo, and Xiaomi among the Android vendors. Amazon is a
+retail leader even when its shipment rank is lower.
+
+| Year | Model | Why it is on the list |
+|---|---|---|
+| 2025 | Galaxy Tab A9 | [Counterpoint India 2025](https://counterpointresearch.com/en/reports/India-Tablet-Market-Grows-2-percent-YoY-in-2025); [SamMobile](https://www.sammobile.com/news/samsung-led-indias-tablet-market-in-2025/) names Tab A9 as a top performer. |
+| 2025 | Galaxy Tab A9+ | [ITmedia Japan Android ranking, January 2025](https://nlab.itmedia.co.jp/research/articles/3146121/) #1; [BCN Japan POS, May 2025](https://www.bcnretail.com/research/detail/20250602_521273.html) top Android tablet that week. |
+| 2025 | Fire HD 10 (2023) | [Amazon Japan tablet ranking, October 2025](https://ipodtouching.info/?p=23892) #1. |
+| 2025 | Fire HD 8 | Same Amazon Japan ranking #2. Also [ASInsight US Android tablets, July 2026](https://www.asinsight.com/report/US/android-tablet) #1. |
+| 2025 | Redmi Pad SE 8.7 | Same Amazon Japan ranking #3. |
+| 2025 | Redmi Pad 2 | Same Amazon Japan ranking lists “Redmi Pad SE 2” at #5, treated here as Redmi Pad 2. [Kakaku Japan, December 2026](https://kakaku.com/pc/pda/ranking_0030/) later ranks Redmi Pad 2 high among tablets. |
+| 2026 | Galaxy Tab A11+ | [Ranked by Sales, October 2026](https://rankedbysales.com/smart-speakers-streaming/tablets/) #1 tablet; ASInsight July 2026 #2 Android tablet. |
+| 2026 | Galaxy Tab A11 | Ranked by Sales October 2026 #4 and #5. |
+| 2026 | Lenovo Idea Tab | ASInsight July 2026 #3; Ranked by Sales October 2026 #10. |
+| 2026 | Galaxy Tab S10 Lite | ASInsight July 2026 #4; Ranked by Sales October 2026 #9. |
+
+Fire HD 8 is the duplicate across the two years, so the set is ten models.
+
+### What the tool does on each skin
+
+| Skin | Wireless debugging | Removal | Restore |
+|---|---|---|---|
+| One UI (Galaxy Tab) | Build number, then Wireless debugging. Pairing matches the quick start. `pm` commands use `--user 0` so a Knox user does not break the package list. | `pm disable-user --user 0`. Android 17 still allows disable on Samsung; this tool does not uninstall there. | `pm enable --user 0` |
+| ZUI (Lenovo Idea Tab) | Build number, then Wireless debugging. | `pm disable-user --user 0` | `pm enable --user 0` |
+| HyperOS 2 / 3 | Tap **OS version**, not Build number. Developer options is under Additional settings. | Disable is refused (`SecurityException: Cannot disable system packages`). Fallback: `pm uninstall -k --user 0`. | `cmd package install-existing --user 0` |
+| HyperOS 4 / Android 17 | Same HyperOS pairing path. | Probe reports partial support and apply refuses. PC ADB cannot disable or uninstall system packages on these builds. | Nothing is changed. |
+| Fire OS | Fire OS 8 has Wireless debugging, but the port changes and the session drops. Older Fire OS builds lack it. | **Unsupported.** Probe, discover, plan, and apply refuse. | Not applicable. |
+
+### Fire OS
+
+Fire HD 8 and Fire HD 10 are popular, and cleanmytablet does **not** support
+them. Fire OS is not a Google tablet: the launcher, lock-screen offers, and
+several Amazon services refuse disable or are unsafe to remove, Play Services
+is absent, and Wireless debugging on Fire OS 8 is unreliable. The lists
+[`lists/amazon-fire-hd-8.json`](lists/amazon-fire-hd-8.json) and
+[`lists/amazon-fire-hd-10.json`](lists/amazon-fire-hd-10.json) exist only so
+probe can name the model. `./cmt probe` exits with an error instead of
+printing a plan.
+
+### Safety floor additions
+
+[`lists/floor.json`](lists/floor.json) now has OEM groups:
+
+- Samsung: One UI Home, Samsung Keyboard, Samsung Account, Knox / Knox Guard, Find My Mobile, and the update agents.
+- Xiaomi: HyperOS launcher, Security Center and the permission manager, Xiaomi Account, Find device, power keeper, and the updater.
+- Lenovo: ZUI Home, the updater, Lenovo ID, and the pen service.
+- Amazon: Fire launcher and updater, used only if a floor is built. Apply never reaches that point.
+
+None of these lists has been applied to a real tablet in this repo.
 
 ## Later
 
