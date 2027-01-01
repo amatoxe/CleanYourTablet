@@ -33,6 +33,7 @@ class Plan:
     keep: list[PlanItem] = field(default_factory=list)
     skip: list[PlanItem] = field(default_factory=list)
     already_disabled: list[PlanItem] = field(default_factory=list)
+    user_disable: list[PlanItem] = field(default_factory=list)
     missing_keep: list[str] = field(default_factory=list)
     floor: Floor | None = None
     method: str = "disable"
@@ -165,6 +166,7 @@ def plan_appliance(
     roles: LiveRoles | None = None,
     extra_keep: list[str] | None = None,
     keep_groups: list[str] | None = None,
+    user_packages: set[str] | None = None,
 ) -> Plan:
     floor = build_floor(profile=profile, installed=set(installed), oem=oem)
     extra_kept = _appliance_keep_packages(profile, extra_keep, keep_groups)
@@ -235,7 +237,8 @@ def plan_appliance(
                 PlanItem(package, "keep", skip_reason, name=name, safety=entry.safety if entry else "", confidence=confidence)
             )
             continue
-        if safety not in allowed:
+        user_installed = package in (user_packages or set())
+        if safety not in allowed and not user_installed:
             label = "no safety rating" if entry is None else f"safety {safety}"
             plan.skip.append(
                 PlanItem(
@@ -248,22 +251,40 @@ def plan_appliance(
                 )
             )
             continue
-        plan.disable.append(
-            PlanItem(
-                package,
-                "disable",
-                "Not needed for the kept apps or the safety floor.",
-                name=name,
-                safety=entry.safety if entry else safety,
-                confidence=confidence,
-            )
+        item = PlanItem(
+            package,
+            "disable",
+            "User-installed app that is not in the profile or keep list."
+            if user_installed
+            else "Not needed for the kept apps or the safety floor.",
+            name=name,
+            safety=entry.safety if entry else safety,
+            confidence=confidence,
         )
+        plan.disable.append(item)
+        if user_installed:
+            plan.user_disable.append(item)
 
     assert_plan_respects_floor(plan.disable_ids(), floor)
     return plan
 
 
-def format_plan(plan: Plan) -> str:
+def _format_item(item: PlanItem) -> list[str]:
+    label = f"{item.package}"
+    if item.name:
+        label = f"{item.package}  ({item.name})"
+    extra = []
+    if item.safety:
+        extra.append(item.safety)
+    if item.confidence:
+        extra.append(f"confidence {item.confidence}")
+    suffix = f" [{', '.join(extra)}]" if extra else ""
+    return [f"  - {label}{suffix}", f"      {item.reason}"]
+
+
+def format_plan(plan: Plan, explain: bool = False) -> str:
+    user_ids = {item.package for item in plan.user_disable}
+    system_disable = [item for item in plan.disable if item.package not in user_ids]
     lines = [
         f"Mode: {plan.mode}",
         f"Model list: {plan.model or '(none)'}",
@@ -273,22 +294,26 @@ def format_plan(plan: Plan) -> str:
         "",
         f"Would disable {len(plan.disable)} packages:",
     ]
-    if not plan.disable:
+    if not system_disable:
         lines.append("  (none)")
-    for item in plan.disable:
-        label = f"{item.package}"
-        if item.name:
-            label = f"{item.package}  ({item.name})"
-        extra = []
-        if item.safety:
-            extra.append(item.safety)
-        if item.confidence:
-            extra.append(f"confidence {item.confidence}")
-        suffix = f" [{', '.join(extra)}]" if extra else ""
-        lines.append(f"  - {label}{suffix}")
-        lines.append(f"      {item.reason}")
+    for item in system_disable:
+        lines.extend(_format_item(item))
+    if plan.mode == "appliance":
+        lines.append("")
+        lines.append(f"User-installed apps {len(plan.user_disable)}:")
+        if not plan.user_disable:
+            lines.append("  (none)")
+        for item in plan.user_disable:
+            lines.extend(_format_item(item))
     lines.append("")
     lines.append(f"Keeping {len(plan.keep)} packages (safety floor, kept apps, live roles, or standard keep).")
+    if explain:
+        lines.append("Keep reasons:")
+        if not plan.keep:
+            lines.append("  (none)")
+        for item in plan.keep:
+            lines.append(f"  - {item.package}")
+            lines.append(f"      {item.reason}")
     lines.append(f"Already disabled {len(plan.already_disabled)} packages:")
     if not plan.already_disabled:
         lines.append("  (none)")
