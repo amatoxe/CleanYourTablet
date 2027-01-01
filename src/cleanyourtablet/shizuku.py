@@ -342,7 +342,7 @@ def print_status(adb: Adb) -> None:
         print("granted:     (none)")
     print(
         "note:        any app granted Shizuku gets ADB-level power. "
-        "Grant deliberately. Do not grant AI agent apps by default."
+        "Grant Shizuku only to apps you trust. Do not grant it to AI agent apps by default."
     )
 
 

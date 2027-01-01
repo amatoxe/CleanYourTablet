@@ -1,21 +1,19 @@
 # CleanYourTablet
 
-Debloat an Android tablet over Wi-Fi. A small Python client talks to the tablet
-through ADB, including paired Wireless debugging. It disables vetted packages
-with `pm disable-user --user 0` where the skin allows that, takes a backup
-first, and puts everything back with one restore command. HyperOS refuses
-disable, so those tablets use `pm uninstall -k --user 0` and restore with
-`cmd package install-existing --user 0`.
+Use CleanYourTablet to debloat an Android tablet over Wi-Fi. This Python client
+talks to the tablet through ADB, including paired Wireless debugging. It takes a
+backup first, then disables vetted packages with `pm disable-user --user 0` where the skin allows that.
+Run one restore command to put the packages back. HyperOS refuses disable, so
+those tablets use `pm uninstall -k --user 0` and restore with `cmd package install-existing --user 0`.
 
 **No root, dry-run by default, and a one-line undo.**
 
-Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv) ([cleanyour.tv](https://cleanyour.tv)):
-same idea, tablets instead of TVs. The home launcher borrows CleanYourTV's
-config-push and content-provider pattern under the MIT license, then redesigns
-the screen for touch. See [NOTICE](NOTICE).
+CleanYourTablet applies the debloating approach of [CleanYourTV](https://github.com/Gathin23/cleanyourtv) ([cleanyour.tv](https://cleanyour.tv)) to tablets. The
+home launcher borrows CleanYourTV's config-push and content-provider pattern
+under the MIT license, then redesigns the screen for touch. See [NOTICE](NOTICE).
 
-On-device alternative: [Canta](https://github.com/samolego/Canta) with Shizuku,
-which uses the Universal Debloat List on the tablet itself.
+To debloat directly on the tablet, use [Canta](https://github.com/samolego/Canta) with Shizuku. Canta uses the
+Universal Debloat List.
 
 ## Supported tablets
 
@@ -29,7 +27,8 @@ which uses the Universal Debloat List on the tablet itself.
 | Xiaomi Redmi Pad 2 / Redmi Pad SE 8.7 | see [`lists/devices.json`](lists/devices.json) | Supported on HyperOS 2 and 3, refused on HyperOS 4 |
 | Amazon Fire HD 8 / HD 10 | | Refused: Fire OS is not supported |
 
-Other Android tablets work with `./cyt discover` and `--list`. See [Popular tablets](#popular-tablets-2025-and-2026) for why these models.
+Other Android tablets work with `./cyt discover` and `--list`. See [Popular tablets](#popular-tablets-2025-and-2026) for the sources behind this
+selection.
 
 ## Quick start
 
@@ -40,10 +39,11 @@ Android platform-tools (`adb`).
 |---|---|
 | **1. On the tablet** | On Samsung and Lenovo: Settings → About tablet → tap **Build number** seven times. On Xiaomi / Redmi HyperOS: tap **OS version** seven times; Developer options is under **Additional settings**, and Build number does nothing. Then turn on **Wireless debugging** → **Pair device with pairing code**. Note the pairing IP:port, the six-digit code, and the separate IP:port on the Wireless debugging screen. `./cyt probe` prints the path for the connected tablet. |
 | **2. Pair** | `adb pair 192.168.1.50:37123` then the code. Then `adb connect 192.168.1.50:41234` with the port from the main Wireless debugging screen. Accept the prompt on the tablet. |
-| **3. Look first** | `./cyt probe` and `./cyt discover --out discoveries/<model>.json`. Probe names the skin, the matched list, and whether apply is supported. The lists were built without the tablets in hand. Discover is how the real package names get checked. |
+| **3. Look first** | `./cyt probe` and `./cyt discover --out discoveries/<model>.json`. Probe names the skin, the matched list, and whether apply is supported. These lists were built without the tablets in hand. Run discover to check the package names on your tablet. |
 | **4. Plan, then apply** | `./cyt apply --mode standard` prints the plan and changes nothing. `./cyt apply --mode standard --yes` applies it. |
 
-USB debugging works too: plug in, accept the prompt, skip pairing.
+For USB debugging, plug in the tablet and accept the prompt. You can then skip
+pairing.
 
 A coding assistant can do the same job from [`PROMPT.md`](PROMPT.md).
 
@@ -58,20 +58,20 @@ A coding assistant can do the same job from [`PROMPT.md`](PROMPT.md).
 
 ### Standard
 
-Removes OEM and Google bloat, trackers, ads, and promo apps, and leaves a
-normal usable tablet: Settings, the keyboard, Chrome, Gmail, Photos, the
-camera, the pen, and the updater stay.
+Run standard mode to remove OEM and Google bloat, trackers, ads, and promo apps.
+It keeps Settings, the keyboard, Chrome, Gmail, Photos, the camera, the pen, and
+the updater.
 
 ```bash
 ./cyt apply --mode standard
 ./cyt apply --mode standard --yes
 ```
 
-`probe` picks the list from the model number. TB336FU and TB336ZU use `lenovo-idea-tab`. TB373FU uses `lenovo-idea-tab-pro`, built from a real Idea Tab Pro package scan. Pass `--list` to override it.
-Each entry cites where its safety call comes from, usually
-[Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation),
-and how sure we are that the package is on this tablet. Confidence is
-**medium** or **low** until discover confirms the package on that tablet.
+`probe` picks the list from the model number. TB336FU and TB336ZU use `lenovo-idea-tab`. TB373FU
+uses `lenovo-idea-tab-pro`, built from a real Idea Tab Pro package scan. Pass `--list` to override it.
+Each entry cites where its safety call comes from, usually [Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation), and how sure we
+are that the package is on this tablet. Confidence is **medium** or **low**
+until you confirm the package on that tablet with `./cyt discover`.
 
 Standard mode applies only `recommended` and `unlisted` entries marked for
 standard. `advanced`, `expert`, and `unsafe` stay. UAD-NG rates Lenovo User
@@ -79,23 +79,23 @@ Experience (`com.lenovo.ue.device`) **Unsafe**, so standard mode leaves it.
 
 ### Appliance / keep-only
 
-The tablet exists for the apps you name. Appliance mode disables packages rated
-`recommended` or `unlisted` on the matched model list, except the safety floor
-and anything the live tablet is using: boot, ADB, Wi-Fi, the keyboard, Settings,
-the package installer, the lock screen, the launcher, the updater, and whatever
-a kept app needs (WebView, Play Services, Play Store, the file picker, VPN
+Use appliance mode when the tablet is for a specific set of apps. It disables
+packages rated `recommended` or `unlisted` on the matched model list, except the safety floor and
+anything the live tablet is using: boot, ADB, Wi-Fi, the keyboard, Settings, the
+package installer, the lock screen, the launcher, the updater, and whatever a
+kept app needs (WebView, Play Services, Play Store, the file picker, VPN
 dialogs). Unsafe packages are never disabled. Advanced, Expert, and unrated
-packages stay unless you pass `--include-advanced`. Persistent packages, system
-shared UIDs, APEX / Mainline modules, resource overlays, and packages that
-currently provide HOME, the default browser, assistant, dialer, SMS, IME, TTS,
-an enabled accessibility service, device admin, or VPN also stay. An enabled
-notification listener stays only when it is on the keep list or another keep
-role, or when it has no list entry or its list safety is not `recommended`.
-A recommended listener such as Smart Connect is disabled, and the plan notes
-that it was an active notification listener. Stock ZUI launchers stay so Home
-can be restored. User-installed third-party apps that are not kept are disabled
-and listed in their own plan section. `cyt plan --explain` prints every kept
-package with the reason it stayed, and the disable reasons.
+packages stay unless you pass `--include-advanced`. Persistent packages, system shared UIDs, APEX
+/ Mainline modules, resource overlays, and packages that currently provide HOME,
+the default browser, assistant, dialer, SMS, IME, TTS, an enabled accessibility
+service, device admin, or VPN also stay. An enabled notification listener stays
+only when it is on the keep list or another keep role, or when it has no list
+entry or its list safety is not `recommended`. Appliance mode disables recommended
+listeners such as Smart Connect. The plan notes that the package was an active
+notification listener. Stock ZUI launchers stay so you can restore Home. If you
+installed a third-party app yourself and did not keep it, appliance mode
+disables it and lists it in a separate section of the plan. Run `cyt plan --explain` to print
+every kept package and the reason for each keep or disable decision.
 
 `./cyt plan` defaults to standard mode. Passing `--profile` implies appliance
 mode.
@@ -106,7 +106,7 @@ mode.
 ./cyt apply --mode appliance --profile kimi-appliance --keep-group browser,files
 ```
 
-The example profile is a Kimi appliance: **Kimi**, **Kimi Claw**, and
+The example Kimi appliance profile keeps **Kimi**, **Kimi Claw**, and
 **Tailscale**. See [`profiles/kimi-appliance.json`](profiles/kimi-appliance.json).
 
 **Referral link:** new to Kimi? You can sign up with [my Kimi invite link](https://www.kimi.ai/activities/en/invite/share?scenario=subscribe&from=share_poster&invitation_code=W9ZDT8&sharetype=link). It's a referral link: if you subscribe through it, I may get Kimi membership credits. It costs you nothing extra, and the toolkit works the same without it.
@@ -119,12 +119,13 @@ The example profile is a Kimi appliance: **Kimi**, **Kimi Claw**, and
 | Kimi Claw | `com.moonshot.kimiclaw` | The same, plus Settings for Accessibility. Confirmed from Play-index listings; the Play page itself was removed in July 2026, so check with discover. |
 | Tailscale | `com.tailscale.ipn` | VPN dialogs and the network stack |
 
-A profile can never disable a floor package. The plan is printed before
-anything is touched.
+A profile can never disable a floor package. `cyt` prints the plan before it
+changes anything.
 
 ## Undo
 
-Keep the backup folder `apply --yes` writes under `backup/`.
+Run `./cyt restore` to see which packages would return, then add `--yes` to restore them. Keep
+the backup folder that `apply --yes` writes under `backup/`.
 
 ```bash
 ./cyt restore
@@ -136,16 +137,16 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 
 ## After a firmware update
 
+Run `./cyt check` to list standard packages that the update turned back on, then run `./cyt apply --mode standard --yes`
+to disable them again.
+
 ```bash
 ./cyt check
 ./cyt apply --mode standard --yes
 ```
 
-`check` lists standard packages the update turned back on.
-
-If Shizuku Next is installed and running, `./cyt shizuku push-reapply --yes` also
-writes an on-device script that can put the last applied plan back without a PC.
-See [Shizuku Next](#shizuku-next).
+If Shizuku Next is installed and running, you can reapply the last plan on the
+tablet without a PC. Run `./cyt shizuku push-reapply --yes` to write that script. See [Shizuku Next](#shizuku-next).
 
 ## Commands
 
@@ -167,8 +168,7 @@ See [Shizuku Next](#shizuku-next).
 | `./cyt launcher restore-home` | Set the previous home activity back with `--yes`. |
 | `./cyt launcher push-config` | Push `launcher/configs/kimi-appliance/config.json` to the launcher with `--yes`. |
 
-`python3 -m cleanyourtablet` works after `pip install -e .`. `tools/discover.py`
-is the same dump as `cyt discover`.
+`python3 -m cleanyourtablet` works after `pip install -e .`. `tools/discover.py` dumps the same package list as `./cyt discover`.
 
 ## The Idea Tab Pro
 
@@ -182,7 +182,8 @@ is the same dump as `cyt discover`.
 
 The Pro list was built from a read-only package scan of a real TB373FU. Entries
 confirmed on that tablet are marked high confidence. 17 of the 71 Idea Tab
-(TB336FU) list entries are not on this tablet.
+(TB336FU) list entries are not on this tablet. Run `./cyt probe` to confirm that `cyt`
+matches your tablet to this list.
 
 ## The Idea Tab
 
@@ -194,8 +195,8 @@ confirmed on that tablet are marked high confidence. 17 of the 71 Idea Tab
 | Android | Android 15 or later, Lenovo ZUI 17. Some later builds report Android 16. |
 | Sources | [Lenovo US page](https://www.lenovo.com/us/en/p/tablets/android-tablets/idea-tab-series/lenovo-idea-tab/len103l0028), [PSREF](https://psref.lenovo.com/Detail/Idea_Tab?M=ZAFR0912US) |
 
-This list has not been applied to a real TB336FU in this repo. Run discover,
-read the plan, then apply.
+This list has not been applied to a real TB336FU in this repo. Run `./cyt discover`, review
+the plan with `./cyt plan`, then run `./cyt apply --mode standard --yes`.
 
 ## Popular tablets, 2025 and 2026
 
@@ -206,10 +207,8 @@ make the ten: Lenovo Tab M8 4th Gen (Japan Android ranking, January 2025),
 Redmi Pad SE 11-inch (same ranking), and Galaxy Tab S10 FE+ (US sales rank,
 October 2026).
 
-Vendor context: [IDC 4Q25](https://www.idc.com/resource-center/blog/global-tablet-shipments-rise-1-9-in-4q25-as-seasonal-demand-offsets-cooling-replacement-cycle/)
-and [Omdia 2025](https://omdia.tech.informa.com/pr/2026/feb/global-tablet-shipments-grew-10percent-in-2025-as-market-nears-slowdown)
-rank Samsung, Lenovo, and Xiaomi among the Android vendors. Amazon is a
-retail leader even when its shipment rank is lower.
+[IDC 4Q25](https://www.idc.com/resource-center/blog/global-tablet-shipments-rise-1-9-in-4q25-as-seasonal-demand-offsets-cooling-replacement-cycle/) and [Omdia 2025](https://omdia.tech.informa.com/pr/2026/feb/global-tablet-shipments-grew-10percent-in-2025-as-market-nears-slowdown) rank Samsung, Lenovo, and Xiaomi among the Android vendors. Amazon
+is a retail leader even when its shipment rank is lower.
 
 | Year | Model | Why it is on the list |
 |---|---|---|
@@ -218,13 +217,14 @@ retail leader even when its shipment rank is lower.
 | 2025 | Fire HD 10 (2023) | [Amazon Japan tablet ranking, October 2025](https://ipodtouching.info/?p=23892) #1. |
 | 2025 | Fire HD 8 | Same Amazon Japan ranking #2. Also [ASInsight US Android tablets, July 2026](https://www.asinsight.com/report/US/android-tablet) #1. |
 | 2025 | Redmi Pad SE 8.7 | Same Amazon Japan ranking #3. |
-| 2025 | Redmi Pad 2 | Same Amazon Japan ranking lists “Redmi Pad SE 2” at #5, treated here as Redmi Pad 2. [Kakaku Japan, December 2026](https://kakaku.com/pc/pda/ranking_0030/) later ranks Redmi Pad 2 high among tablets. |
+| 2025 | Redmi Pad 2 | Same Amazon Japan ranking lists "Redmi Pad SE 2" at #5, treated here as Redmi Pad 2. [Kakaku Japan, December 2026](https://kakaku.com/pc/pda/ranking_0030/) later ranks Redmi Pad 2 high among tablets. |
 | 2026 | Galaxy Tab A11+ | [Ranked by Sales, October 2026](https://rankedbysales.com/smart-speakers-streaming/tablets/) #1 tablet; ASInsight July 2026 #2 Android tablet. |
 | 2026 | Galaxy Tab A11 | Ranked by Sales October 2026 #4 and #5. |
 | 2026 | Lenovo Idea Tab | ASInsight July 2026 #3; Ranked by Sales October 2026 #10. |
 | 2026 | Galaxy Tab S10 Lite | ASInsight July 2026 #4; Ranked by Sales October 2026 #9. |
 
-Fire HD 8 is the duplicate across the two years, so the set is ten models.
+Fire HD 8 is the duplicate across the two years, so the set is ten models. Check
+the [supported tablets table](#supported-tablets) for your model before you start the [quick start](#quick-start).
 
 ### What the tool does on each skin
 
@@ -238,41 +238,37 @@ Fire HD 8 is the duplicate across the two years, so the set is ten models.
 
 ### Fire OS
 
-Fire HD 8 and Fire HD 10 are popular, and CleanYourTablet does **not** support
-them. Fire OS is not a Google tablet: the launcher, lock-screen offers, and
-several Amazon services refuse disable or are unsafe to remove, Play Services
-is absent, and Wireless debugging on Fire OS 8 is unreliable. The lists
-[`lists/amazon-fire-hd-8.json`](lists/amazon-fire-hd-8.json) and
-[`lists/amazon-fire-hd-10.json`](lists/amazon-fire-hd-10.json) exist only so
-probe can name the model. `./cyt probe` exits with an error instead of
-printing a plan.
+CleanYourTablet does **not** support the Amazon Fire HD 8 and Fire HD 10. Their
+launcher, lock-screen offers, and several Amazon services refuse disable or are
+unsafe to remove. Fire OS has no Play Services, and Wireless debugging on Fire
+OS 8 is unreliable. The lists [`lists/amazon-fire-hd-8.json`](lists/amazon-fire-hd-8.json) and [`lists/amazon-fire-hd-10.json`](lists/amazon-fire-hd-10.json) exist only so probe can name the
+model. `./cyt probe` exits with an error instead of printing a plan.
 
 ### Safety floor additions
 
-[`lists/floor.json`](lists/floor.json) now has OEM groups:
+[`lists/floor.json`](lists/floor.json) has these OEM groups:
 
 - Samsung: One UI Home, Samsung Keyboard, Samsung Account, Knox / Knox Guard, Find My Mobile, and the update agents.
 - Xiaomi: HyperOS launcher, Security Center and the permission manager, Xiaomi Account, Find device, power keeper, and the updater.
 - Lenovo: ZUI Home, the updater, Lenovo ID, and the pen service.
 - Amazon: Fire launcher and updater, used only if a floor is built. Apply never reaches that point.
 
-None of these lists has been applied to a real tablet in this repo.
+None of these lists has been applied to a real tablet in this repo. Before
+applying one, run `./cyt discover` and review the output of `./cyt plan --explain`.
 
 ## Shizuku Next
 
-[Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) is the maintained
-Shizuku fork. It keeps the package name `moe.shizuku.privileged.api` and the
+[Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) is the maintained Shizuku fork. It keeps the package name `moe.shizuku.privileged.api` and the
 Shizuku API, and it can start on boot, run a watchdog, use TCP mode, and pair
-Wireless debugging on Android 11–16. CleanYourTablet uses it so a tablet can
-keep an ADB-level shell after sleep or a reboot: debloat can be re-applied on
-the device after an OEM update turns packages back on, and the PC can reconnect
-over TCP mode.
+Wireless debugging on Android 11 to 16. With Shizuku Next, the tablet can keep
+an ADB-level shell after sleep or a reboot. You can reapply the debloat plan on
+the tablet after an OEM update turns packages back on, and reconnect from your
+PC over TCP mode.
 
 Wireless debugging from a PC still drops after sleep or a reboot. Shizuku Next
-is the optional way to keep a privileged shell on the tablet itself. The
-tradeoff is power: any app granted Shizuku gets ADB-level access. Grant it
-deliberately. Do not grant it to AI agent apps by default. `cyt` never grants
-Shizuku to another app.
+is optional and keeps a privileged shell on the tablet itself. Any app granted
+Shizuku gets ADB-level access. Grant it deliberately. Do not grant it to AI
+agent apps by default. `cyt` never grants Shizuku to another app.
 
 Shizuku Next uses a different signing key from official RikkaApps Shizuku and
 from thedjchi's fork. Uninstall those builds before `cyt shizuku install`.
@@ -291,7 +287,7 @@ cannot disable it.
 
 ### On-device re-apply after an OTA
 
-After `./cyt apply --yes`, keep the backup folder. Then:
+After `./cyt apply --yes`, keep the backup folder and run these commands:
 
 ```bash
 ./cyt shizuku push-reapply
@@ -304,9 +300,8 @@ and `/sdcard/CleanYourTablet/reapply.sh`. The script runs
 again, logs to `/sdcard/CleanYourTablet/reapply.log`, and leaves every other
 package alone.
 
-Export `rish` and `rish_shizuku.dex` from Shizuku Next into a terminal app,
-set `RISH_APPLICATION_ID` to that terminal's package name, grant that terminal
-Shizuku, then:
+Export `rish` and `rish_shizuku.dex` from Shizuku Next into a terminal app, set `RISH_APPLICATION_ID` to that
+terminal's package name, and grant that terminal Shizuku. Then run:
 
 ```bash
 rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'
@@ -317,19 +312,18 @@ same `rish` command. Check `/sdcard/CleanYourTablet/reapply.log`.
 
 ## The launcher
 
-A clean home screen for a tablet that is already an appliance. Large clock and
-date, big rounded tiles, a dock, and an app drawer. Touch first: tap opens,
-long-press moves or removes, swipe up lists every app. Details are in
-[`docs/launcher.md`](docs/launcher.md).
+Install the CleanYourTablet launcher to give an appliance tablet a touch home
+screen. It has a large clock and date, big rounded tiles, a dock, and an app
+drawer. Tap a tile to open the app, long-press to move or remove it, and swipe
+up to list every app. Details are in [`docs/launcher.md`](docs/launcher.md).
 
 The APK starts with a neutral profile: Chrome, Files, and Settings, and no
-status chips. Push [`launcher/configs/kimi-appliance/config.json`](launcher/configs/kimi-appliance/config.json)
-for the kimi-appliance set for the Idea Tab Pro: Kimi Claw, Kimi, Chrome, Camera
-(`com.zui.camera` from the Lenovo lists), Files, and Settings, with Tailscale
-and Shizuku in the dock. Status chips are a list of `{package, label, kind}`.
-A chip shows only when that package is installed and enabled. If none do, the
-strip is hidden and the clock moves up. Missing packages are skipped on the
-grid and the dock too.
+status chips. Push [`launcher/configs/kimi-appliance/config.json`](launcher/configs/kimi-appliance/config.json) for the Idea Tab Pro kimi-appliance layout. It pins Kimi
+Claw, Kimi, Chrome, Camera (`com.zui.camera` from the Lenovo lists), Files, and Settings,
+with Tailscale and Shizuku in the dock. Status chips are a list of `{package, label, kind}`. A chip
+shows only when that package is installed and enabled. If none do, the strip is
+hidden and the clock moves up. Missing packages are skipped on the grid and the
+dock too.
 
 | All three chips | No chips |
 |---|---|
@@ -340,9 +334,8 @@ grid and the dock too.
 | ![Launcher home in portrait](docs/launcher-home-portrait.png) | ![Launcher home in landscape](docs/launcher-home-landscape.png) |
 
 These README images are layout previews. The build VM has no KVM. A software
-emulator did boot and install the launcher, but every framebuffer capture came
-back black, including Settings. On a tablet, `./cyt launcher install --yes` is
-the real check.
+emulator booted and installed the launcher, but every framebuffer capture came
+back black, including Settings. To check the launcher on your tablet, run `./cyt launcher install --yes`.
 
 ```bash
 ./cyt launcher build --yes
@@ -364,6 +357,8 @@ come from [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT).
 
 ## Tests
 
+Run the test suite from the root of the repo:
+
 ```bash
 python3 -m pytest
 ```
@@ -373,17 +368,20 @@ python3 -m pytest
 **How do I debloat an Android tablet without root?**
 Turn on Wireless debugging, pair your computer with `./cyt pair`, then run `./cyt apply --mode standard` to see the plan and add `--yes` to apply it. Everything is disabled for your user only, not deleted, and `./cyt restore` puts it back.
 
-**Is it safe?**
-It dry-runs by default, backs up before every change, and never touches a safety floor (boot, ADB, Wi-Fi, keyboard, Settings, launcher, updater). Safety ratings come from Universal Android Debloater Next Generation.
+**Is it safe?** Run `./cyt apply` to preview the plan, because `cyt` dry-runs by default. It
+backs up before every change and never touches a safety floor (boot, ADB, Wi-Fi,
+keyboard, Settings, launcher, updater). Safety ratings come from Universal
+Android Debloater Next Generation.
 
 **Will a system update undo it?**
 Sometimes. Run `./cyt apply` again after an update, or use the optional Shizuku Next re-apply script on the tablet.
 
-**Can I turn a tablet into a single-purpose device?**
-Yes. Appliance mode keeps only the apps you name plus what they need, and the optional launcher gives it a simple touch home screen.
+**Can I turn a tablet into a single-purpose device?** Yes. Use [appliance mode](#appliance--keep-only) to keep only
+the apps you name plus what they need. You can then install the optional touch
+launcher described in [docs/launcher.md](docs/launcher.md).
 
 ## License
 
-MIT. CleanYourTV is the inspiration. The launcher borrows its theme-push
-pattern under MIT, with credit in [NOTICE](NOTICE). UAD-NG ratings are
+CleanYourTablet is under the [MIT license](LICENSE). CleanYourTV is the inspiration. The launcher
+borrows its theme-push pattern under MIT, with credit in [NOTICE](NOTICE). UAD-NG ratings are
 cited, and the UAD-NG database is not redistributed here.

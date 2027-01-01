@@ -390,7 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="cyt",
         description=(
             "CleanYourTablet: debloat an Android tablet over ADB. Dry-run by default. "
-            "Disable where the skin allows it; HyperOS uses a restorable uninstall fallback."
+            "Disable where the skin allows it. HyperOS uses a restorable uninstall fallback."
         ),
     )
     parser.add_argument("--version", action="version", version=f"CleanYourTablet {__version__}")
@@ -469,12 +469,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Print the plan, and disable packages only with --yes. Defaults to standard mode unless --profile is passed.",
     )
     add_plan_flags(apply_cmd)
-    apply_cmd.add_argument("--yes", action="store_true", help="Actually disable packages")
+    apply_cmd.add_argument("--yes", action="store_true", help="Disable packages")
     apply_cmd.set_defaults(func=cmd_apply)
 
     restore = sub.add_parser("restore", help="Re-enable packages from a backup")
     restore.add_argument("--backup", help="Backup folder. Defaults to the latest backup.")
-    restore.add_argument("--yes", action="store_true", help="Actually re-enable packages")
+    restore.add_argument("--yes", action="store_true", help="Re-enable packages")
     restore.set_defaults(func=cmd_restore)
 
     check = sub.add_parser("check", help="See what a firmware update turned back on")
@@ -488,13 +488,13 @@ def build_parser() -> argparse.ArgumentParser:
         "install",
         help="Download the latest Shizuku Next APK and install it. Dry-run unless --yes.",
     )
-    shizuku_install_cmd.add_argument("--yes", action="store_true", help="Actually install the APK")
+    shizuku_install_cmd.add_argument("--yes", action="store_true", help="Install the APK")
     shizuku_install_cmd.set_defaults(func=cmd_shizuku)
     shizuku_start = shizuku_sub.add_parser(
         "start",
         help="Start the Shizuku server over ADB with libshizuku.so. Dry-run unless --yes.",
     )
-    shizuku_start.add_argument("--yes", action="store_true", help="Actually start the server")
+    shizuku_start.add_argument("--yes", action="store_true", help="Start the server")
     shizuku_start.set_defaults(func=cmd_shizuku)
     shizuku_sub.add_parser(
         "status",
@@ -505,7 +505,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Push the last applied package list and reapply.sh to the tablet. Dry-run unless --yes.",
     )
     shizuku_push.add_argument("--backup", help="Backup folder. Defaults to the latest backup.")
-    shizuku_push.add_argument("--yes", action="store_true", help="Actually push the files")
+    shizuku_push.add_argument("--yes", action="store_true", help="Push the files")
     shizuku_push.set_defaults(func=cmd_shizuku)
 
     launcher = sub.add_parser("launcher", help="Build, install, and configure the tablet home launcher")
@@ -514,19 +514,19 @@ def build_parser() -> argparse.ArgumentParser:
         "build",
         help="Build the launcher APK with Gradle. Dry-run unless --yes.",
     )
-    launcher_build.add_argument("--yes", action="store_true", help="Actually run the Gradle build")
+    launcher_build.add_argument("--yes", action="store_true", help="Run the Gradle build")
     launcher_build.set_defaults(func=cmd_launcher)
     launcher_install = launcher_sub.add_parser(
         "install",
         help="Install the launcher and set it as the default home. Dry-run unless --yes.",
     )
-    launcher_install.add_argument("--yes", action="store_true", help="Actually install and set the default home")
+    launcher_install.add_argument("--yes", action="store_true", help="Install and set the default home")
     launcher_install.set_defaults(func=cmd_launcher)
     launcher_restore = launcher_sub.add_parser(
         "restore-home",
         help="Set the previous home activity back. Dry-run unless --yes.",
     )
-    launcher_restore.add_argument("--yes", action="store_true", help="Actually restore the previous home")
+    launcher_restore.add_argument("--yes", action="store_true", help="Restore the previous home")
     launcher_restore.set_defaults(func=cmd_launcher)
     launcher_push = launcher_sub.add_parser(
         "push-config",
@@ -537,7 +537,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Path to config.json. Defaults to launcher/configs/kimi-appliance/config.json.",
     )
-    launcher_push.add_argument("--yes", action="store_true", help="Actually push the config")
+    launcher_push.add_argument("--yes", action="store_true", help="Push the config")
     launcher_push.set_defaults(func=cmd_launcher)
 
     return parser

@@ -7,4 +7,4 @@ This repo debloats Android tablets over ADB. If a user asks you to run it, follo
 - `cyt apply --yes` writes a backup under `backup/`. Never delete backups.
 - Never disable anything in `lists/floor.json`.
 - Stop if `./cyt probe` refuses the device (Fire OS, HyperOS 4).
-- Tests: `python3 -m pytest -q`.
+- Run `python3 -m pytest -q` to test your changes.

@@ -1,9 +1,10 @@
 # The launcher
 
-A small native home screen for a debloated Android tablet. Plain Java, no
-Compose, no ads, no analytics, and no network permission. The release APK
-includes the official Shizuku client libraries so the status chip can ping a
-running server without a grant. `minSdk` is 26 and `targetSdk` is 36.
+Install this small native home screen on a debloated Android tablet with the
+[build and install commands](#build-install-restore). It is written in plain Java without Compose and has no ads, no analytics,
+and no network permission. The release APK includes the official Shizuku client
+libraries so the status chip can ping a running server without a grant. `minSdk` is
+26 and `targetSdk` is 36.
 
 The idea comes from [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'s
 launcher: a clock, a short list of apps, a dock, and a `config.json` the CLI
@@ -19,7 +20,7 @@ The Idea Tab Pro (TB373FU, 12.7 inch, 2944×1840) is the reference layout. It wo
 
 ## Home
 
-Top to bottom:
+The home screen shows these elements from top to bottom:
 
 - An optional status strip. Each chip is a `{package, label, kind}` entry in
   `config.json`. A chip appears only when that package is installed and
@@ -37,25 +38,23 @@ Top to bottom:
 - A dock row.
 - An **Apps** button. Swipe up does the same thing.
 
-Tap opens the app. Long-press a tile for **Move**, **Remove from Home**, and
-**App info**. Long-press empty space for launcher settings.
+Tap a tile to open the app. Long-press a tile to see **Move**, **Remove from
+Home**, and **App info**. Long-press empty space to open launcher settings.
 
-Back closes the Apps drawer, or cancels a move. On Home it does nothing and
-does not leave the launcher. The Home button does the same, and also scrolls
-the grid back to the top. In the drawer, **Add to Home** is shown only for
-apps that are not already pinned. Pinned apps show **Remove from Home**.
+Press Back to close the Apps drawer or cancel a move. On Home, Back leaves you
+on the launcher. The Home button does the same and also scrolls the grid back to
+the top. In the drawer, unpinned apps show **Add to Home**. Pinned apps show
+**Remove from Home**.
 
 The drawer lists every launchable app. **Add to Home** pins it. Long-press a
 row to add it to the dock or open App info.
 
-Missing or disabled packages in `config.json` are skipped, including pinned
-tiles, dock apps, and status chips. The APK ships the neutral profile
-[`launcher/configs/default/config.json`](../launcher/configs/default/config.json):
-Chrome, Files, and Settings, with no status chips. An example Kimi appliance profile is
-[`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json):
-Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists),
-Files, and Settings on the grid; Tailscale and Shizuku in the dock; Tailscale,
-Shizuku, and Claw chips.
+The launcher skips missing or disabled packages in `config.json`, including pinned tiles,
+dock apps, and status chips. The APK ships the neutral profile [`launcher/configs/default/config.json`](../launcher/configs/default/config.json): Chrome,
+Files, and Settings, with no status chips. An example Kimi appliance profile is
+[`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json): Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists), Files, and
+Settings on the grid; Tailscale and Shizuku in the dock; Tailscale, Shizuku, and
+Claw chips.
 
 | All three chips | No chips |
 |---|---|
@@ -63,12 +62,13 @@ Shizuku, and Claw chips.
 
 ## Themes and wallpaper
 
-Three themes: **dark** (the default), **light**, and **accent**. The launcher
-also follows the tablet's dark or light setting when it paints system bars.
-No photos ship with the repo. Settings can pick a wallpaper from the tablet
-and turn it off again.
+Choose **dark** (the default), **light**, or **accent** in launcher settings.
+The system bars follow the tablet's dark or light setting. No photos ship with
+the repo. Open launcher settings to **Choose wallpaper** from the tablet or
+**Clear wallpaper**.
 
-Reduced motion follows the launcher setting and the system animator scale.
+Reduced motion follows the **Reduced motion** option in launcher settings and
+the tablet's animator scale.
 
 ## Settings
 
@@ -96,29 +96,29 @@ The stock launcher stays installed and enabled. `install` re-enables it if it
 was disabled, and refuses to continue if the fallback is missing. `cyt apply`
 will not disable the stock launcher while CleanYourTablet is the default home.
 
+`push-config` writes `config.json` through the launcher's content provider, the same pattern
+CleanYourTV uses for themes. The adb shell holds `WRITE_SECURE_SETTINGS`. Ordinary apps do not have
+this permission.
+
 ### Lenovo ZUI taskbar
 
-On ZUI 17 (seen on the Idea Tab Pro, Android 16), the Lenovo taskbar lives in
+On ZUI 17 (seen on the Idea Tab Pro, Android 16), the Lenovo taskbar is part of
 ZUI Home. When another app is the default home, long-pressing a taskbar icon
-crashes it with "System Launcher has stopped". It restarts on its own, but
-the bar is unreliable. Turn the taskbar off under Settings → General settings
-→ Taskbar, or over ADB:
+crashes ZUI Home with "System Launcher has stopped". ZUI Home restarts on its
+own, but the taskbar remains unreliable. Turn the taskbar off under Settings →
+General settings → Taskbar, or over ADB:
 
 ```bash
 adb shell settings put secure open_taskbar 0
 ```
 
-The CleanYourTablet dock replaces it, and the back, home, and recents buttons
-stay. `restore-home` does not turn the taskbar back on. Use the same setting
-with `1`, or the Settings switch.
-
-`push-config` writes `config.json` through the launcher's content provider,
-the same pattern CleanYourTV uses for themes. The adb shell holds
-`WRITE_SECURE_SETTINGS`; ordinary apps do not.
+The CleanYourTablet dock replaces the taskbar, and the back, home, and recents
+buttons stay. `restore-home` does not turn the taskbar back on. To turn it back on, use the
+Taskbar switch in Settings or run the same command with `1`.
 
 ## Build it yourself
 
-JDK 17 or newer and Android SDK platform 36 with build-tools 36.
+Install JDK 17 or newer, Android SDK platform 36, and build-tools 36.
 
 ```bash
 ./cyt launcher build --yes

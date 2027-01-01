@@ -19,7 +19,7 @@ FIRE_REASON = (
 HYPEROS4_REASON = (
     "HyperOS 4 / Android 17 blocks both `pm disable-user` and "
     "`pm uninstall --user 0` for system packages from a PC ADB shell. "
-    "CleanYourTablet will not pretend those commands worked. Use Canta with "
+    "CleanYourTablet refuses to apply a plan on these builds. Use Canta with "
     "Shizuku on the tablet, or stay on HyperOS 3 / Android 16 where the "
     "uninstall fallback still works."
 )
@@ -39,8 +39,7 @@ QUICK_START = {
         "nothing on HyperOS. Then turn on Wireless debugging."
     ),
     "fireos": (
-        "Fire OS is refused. Do not follow the Google-tablet Wireless "
-        "debugging steps and expect CleanYourTablet to apply a plan."
+        "CleanYourTablet does not support Fire OS and will not apply a plan."
     ),
     "aosp": (
         "Settings → About tablet → tap Build number seven times. Then "

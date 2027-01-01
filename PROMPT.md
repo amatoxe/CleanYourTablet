@@ -1,13 +1,14 @@
 # The prompt
 
-Paste this into a coding assistant with shell access on a computer that is on
-the same Wi-Fi as the tablet. If you cloned this repo, say so: the assistant
-should reuse `./cyt` instead of writing its own disable loop.
+Paste the prompt below into a coding assistant with shell access. Run the
+assistant on a computer that is on the same Wi-Fi as the tablet. If you cloned
+this repo, tell the assistant to reuse `./cyt` instead of writing its own disable
+loop.
 
-Before you start, on the tablet: keep it awake. On Samsung or Lenovo, Settings
-→ About tablet → tap Build number seven times. On Xiaomi or Redmi HyperOS, tap
-OS version seven times; Developer options is under Additional settings. Then
-turn Wireless debugging on. If `./cyt probe` says Fire OS or HyperOS 4, stop.
+Before you start, keep the tablet awake. On Samsung or Lenovo, go to Settings →
+About tablet → tap Build number seven times. On Xiaomi or Redmi HyperOS, tap OS
+version seven times; Developer options is under Additional settings. Then turn
+Wireless debugging on. If `./cyt probe` says Fire OS or HyperOS 4, stop.
 
 ---
 
@@ -38,8 +39,8 @@ Back up first
   anything. Do not skip that. Do not apply without showing me the plan.
 
 Mode
-- Ask me: standard (usable tablet, bloat off) or appliance (keep only the apps
-  I name).
+- Ask me which mode to use, standard (usable tablet, bloat off) or appliance
+  (keep only the apps I name).
 - Standard: `./cyt apply --mode standard`, show me the plan, wait for a yes,
   then `./cyt apply --mode standard --yes`.
 - Appliance: ask which apps the tablet exists for. If I say Kimi, Kimi Claw,
@@ -54,7 +55,7 @@ Mode
 
 Apply
 - Show the dry-run plan. Wait for my yes.
-- Apply with `--yes`. One `pm` change at a time is already what `cyt` does.
+- Apply with `--yes`. `cyt` already makes one `pm` change at a time.
 - Wait about 15 seconds before a reboot. Android writes package state after a
   short delay.
 - After reboot, run `./cyt probe` and confirm ADB still works, then ask me to
@@ -62,23 +63,21 @@ Apply
   app.
 
 Shizuku Next (optional)
-- Use [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next), the maintained
-  fork. If official RikkaApps Shizuku or thedjchi's fork is installed, tell me
-  to uninstall it first: Shizuku Next uses a different signing key.
-- `./cyt shizuku install` then `./cyt shizuku install --yes`.
-- `./cyt shizuku start --yes`. The start command is
-  `adb shell <nativeLibraryDir>/libshizuku.so`, from Shizuku Next `Starter.kt`.
+- Use [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next), the maintained fork. If official RikkaApps Shizuku or thedjchi's fork
+  is installed, tell me to uninstall it first. Shizuku Next uses a different
+  signing key.
+- Run `./cyt shizuku install`, then `./cyt shizuku install --yes`.
+- Run `./cyt shizuku start --yes`. The start command is `adb shell <nativeLibraryDir>/libshizuku.so`, from Shizuku Next `Starter.kt`.
 - Ask me to turn on Start on boot, Watchdog, and TCP mode in the Shizuku Next app.
-- `./cyt shizuku status`.
-- After apply, `./cyt shizuku push-reapply --yes`. Show me how to run
-  `rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'` and how to run it again after
-  an OTA.
+- Run `./cyt shizuku status`.
+- After apply, run `./cyt shizuku push-reapply --yes`. Show me how to run `rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'` and how to run it again after an
+  OTA.
 - Any app granted Shizuku gets ADB-level power. Ask before granting. Do not
   grant Shizuku to AI agent apps by default. Do not grant Shizuku to any app
   yourself.
 
 Undo
-- If anything is wrong: `./cyt restore --yes`.
+- If anything is wrong, run `./cyt restore --yes`.
 
 Home launcher (optional)
 - After the tablet is debloated, ask if I want the CleanYourTablet home screen.
@@ -91,7 +90,7 @@ Home launcher (optional)
 - `./cyt launcher push-config --yes` pushes the kimi-appliance pins: Kimi Claw,
   Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists), Files,
   Settings, with Tailscale and Shizuku in the dock.
-- If I want the old home back: `./cyt launcher restore-home --yes`.
+- If I want the old home back, run `./cyt launcher restore-home --yes`.
 
 When you finish, tell me the backup path, what was disabled, and what I should
 still verify on the tablet: pen, Wi-Fi, lock screen, Play Store, Kimi sign-in,
@@ -99,5 +98,5 @@ Kimi Claw accessibility, Tailscale VPN, and the home screen if we installed it.
 
 ---
 
-Expect one or two questions: standard or appliance, and which apps to keep.
-Everything is reversible.
+The assistant asks whether you want standard or appliance mode. For appliance
+mode, it also asks which apps to keep. Everything is reversible.
