@@ -11,7 +11,8 @@
     "launcher",
     "updater",
     "security",
-    "storage"
+    "storage",
+    "shizuku"
   ],
   "prefixes": [
     "com.android.internal.",
@@ -154,6 +155,9 @@
     ],
     "tts": [
       {"id": "com.google.android.tts", "reason": "Text-to-speech engine."}
+    ],
+    "shizuku": [
+      {"id": "moe.shizuku.privileged.api", "reason": "Shizuku Next. Once installed, keep the manager and its accessibility and notification components so on-device re-apply and TCP reconnect keep working."}
     ]
   },
   "oem": {

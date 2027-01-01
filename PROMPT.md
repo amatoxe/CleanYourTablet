@@ -61,6 +61,22 @@ Apply
   unlock the tablet, open Settings, type on the keyboard, and open each kept
   app.
 
+Shizuku Next (optional)
+- Use [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next), the maintained
+  fork. If official RikkaApps Shizuku or thedjchi's fork is installed, tell me
+  to uninstall it first: Shizuku Next uses a different signing key.
+- `./cyt shizuku install` then `./cyt shizuku install --yes`.
+- `./cyt shizuku start --yes`. The start command is
+  `adb shell <nativeLibraryDir>/libshizuku.so`, from Shizuku Next `Starter.kt`.
+- Ask me to turn on Start on boot, Watchdog, and TCP mode in the Shizuku Next app.
+- `./cyt shizuku status`.
+- After apply, `./cyt shizuku push-reapply --yes`. Show me how to run
+  `rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'` and how to run it again after
+  an OTA.
+- Any app granted Shizuku gets ADB-level power. Ask before granting. Do not
+  grant Shizuku to AI agent apps by default. Do not grant Shizuku to any app
+  yourself.
+
 Undo
 - If anything is wrong: `./cyt restore --yes`.
 
