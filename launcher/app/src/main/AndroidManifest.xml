@@ -43,7 +43,8 @@
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.TabletHome"
         android:allowBackup="false"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true">
 
         <activity
             android:name=".HomeActivity"

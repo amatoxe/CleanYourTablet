@@ -40,6 +40,11 @@ Top to bottom:
 Tap opens the app. Long-press a tile for **Move**, **Remove from Home**, and
 **App info**. Long-press empty space for launcher settings.
 
+Back closes the Apps drawer, or cancels a move. On Home it does nothing and
+does not leave the launcher. The Home button does the same, and also scrolls
+the grid back to the top. In the drawer, **Add to Home** is shown only for
+apps that are not already pinned. Pinned apps show **Remove from Home**.
+
 The drawer lists every launchable app. **Add to Home** pins it. Long-press a
 row to add it to the dock or open App info.
 

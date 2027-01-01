@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -57,6 +58,7 @@ public class HomeActivity extends Activity {
     private TextView date;
     private LinearLayout statusRow;
     private GridLayout grid;
+    private ScrollView homeScroller;
     private LinearLayout dock;
     private TextView hint;
     private FrameLayout drawer;
@@ -66,6 +68,7 @@ public class HomeActivity extends Activity {
     private int insetTop;
     private int insetBottom;
     private boolean packagesRegistered;
+    private Object backCallback;
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(android.content.Context context, Intent intent) {
@@ -78,6 +81,7 @@ public class HomeActivity extends Activity {
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         Window window = getWindow();
+        window.setBackgroundDrawableResource(R.color.home_bg);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
@@ -105,6 +109,7 @@ public class HomeActivity extends Activity {
         });
         buildShell();
         Status.setShizukuChangedListener(() -> handler.post(this::bindStatus));
+        registerBackHandler();
         reload();
     }
 
@@ -131,7 +136,17 @@ public class HomeActivity extends Activity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (isHomeIntent(intent)) {
+            returnToHomeSurface();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
+        unregisterBackHandler();
         unregisterPackageReceiver();
         Status.setShizukuChangedListener(null);
         super.onDestroy();
@@ -145,16 +160,59 @@ public class HomeActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        // Fallback for API 26-32. API 33+ uses OnBackInvokedDispatcher instead.
+        handleBack();
+    }
+
+    private void registerBackHandler() {
+        if (Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        backCallback = BackCompat.register(this, this::handleBack);
+    }
+
+    private void unregisterBackHandler() {
+        if (backCallback == null || Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        BackCompat.unregister(this, backCallback);
+        backCallback = null;
+    }
+
+    /** Close the drawer or move mode. Otherwise stay on Home and do not finish. */
+    private void handleBack() {
         if (drawerVisible()) {
             hideDrawer();
             return;
         }
         if (movingPackage != null) {
-            movingPackage = null;
-            bindHint();
-            return;
+            cancelMove();
         }
-        // Stay on Home.
+    }
+
+    private void returnToHomeSurface() {
+        if (drawerVisible()) {
+            hideDrawer();
+        }
+        if (movingPackage != null) {
+            cancelMove();
+        }
+        if (homeScroller != null) {
+            homeScroller.scrollTo(0, 0);
+        }
+    }
+
+    private void cancelMove() {
+        movingPackage = null;
+        bindHint();
+        bindGrid();
+        bindDock();
+    }
+
+    private static boolean isHomeIntent(Intent intent) {
+        return intent != null
+                && Intent.ACTION_MAIN.equals(intent.getAction())
+                && intent.hasCategory(Intent.CATEGORY_HOME);
     }
 
     @Override
@@ -199,8 +257,9 @@ public class HomeActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, wrapWidth());
 
-        ScrollView scroller = new ScrollView(this);
-        scroller.setFillViewport(true);
+        homeScroller = new ScrollView(this);
+        homeScroller.setFillViewport(true);
+        ScrollView scroller = homeScroller;
         grid = new GridLayout(this);
         grid.setUseDefaultMargins(false);
         scroller.addView(grid, new ScrollView.LayoutParams(
@@ -523,7 +582,7 @@ public class HomeActivity extends Activity {
             pinned.remove(packageName);
         }
         config.saveUserLayout(this, pinned, dockApps);
-        reload();
+        refreshAfterPinChange();
     }
 
     private void showDrawer() {
@@ -572,24 +631,36 @@ public class HomeActivity extends Activity {
         labelLp.leftMargin = dp(16);
         row.addView(label, labelLp);
 
-        TextView add = pill(getString(R.string.add_to_home));
-        add.setOnClickListener(v -> addToHome(entry.packageName, false));
-        row.addView(add);
+        boolean onHome = isOnHome(entry.packageName);
+        TextView action = pill(getString(onHome ? R.string.remove_from_home : R.string.add_to_home));
+        action.setOnClickListener(v -> {
+            if (onHome) {
+                removeFromHome(entry.packageName, config.dock.contains(entry.packageName));
+            } else {
+                addToHome(entry.packageName, false);
+            }
+        });
+        row.addView(action);
 
         row.setOnClickListener(v -> {
             hideDrawer();
             Apps.open(this, entry.packageName);
         });
         row.setOnLongClickListener(v -> {
+            String pinAction = getString(onHome ? R.string.remove_from_home : R.string.add_to_home);
             new AlertDialog.Builder(this)
                     .setTitle(entry.label)
                     .setItems(new String[] {
-                            getString(R.string.add_to_home),
+                            pinAction,
                             getString(R.string.add_to_dock),
                             getString(R.string.app_info)
                     }, (d, which) -> {
                         if (which == 0) {
-                            addToHome(entry.packageName, false);
+                            if (onHome) {
+                                removeFromHome(entry.packageName, config.dock.contains(entry.packageName));
+                            } else {
+                                addToHome(entry.packageName, false);
+                            }
                         } else if (which == 1) {
                             addToHome(entry.packageName, true);
                         } else {
@@ -617,8 +688,19 @@ public class HomeActivity extends Activity {
             dockApps.remove(packageName);
         }
         config.saveUserLayout(this, pinned, dockApps);
-        hideDrawer();
+        refreshAfterPinChange();
+    }
+
+    private boolean isOnHome(String packageName) {
+        return config.pinned.contains(packageName) || config.dock.contains(packageName);
+    }
+
+    private void refreshAfterPinChange() {
+        boolean drawerWasOpen = drawerVisible();
         reload();
+        if (drawerWasOpen) {
+            showDrawer();
+        }
     }
 
     private void hideDrawer() {
