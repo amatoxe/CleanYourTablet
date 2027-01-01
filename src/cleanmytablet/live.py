@@ -120,6 +120,19 @@ class LiveRoles:
         )
 
 
+PACKAGE_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
+COMPONENT_NAME = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)/(\.?[A-Za-z0-9._$]+):?$"
+)
+ADMIN_COMPONENT_LINE = re.compile(
+    r"^\s{2,}([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)/(\.?[A-Za-z0-9._$]+):?\s*$"
+)
+
+
+def _valid_package(name: str) -> bool:
+    return bool(PACKAGE_NAME.fullmatch(name or ""))
+
+
 def parse_component_packages(raw: str) -> set[str]:
     found: set[str] = set()
     text = (raw or "").strip()
@@ -129,8 +142,12 @@ def parse_component_packages(raw: str) -> set[str]:
         part = part.strip()
         if not part:
             continue
+        match = COMPONENT_NAME.fullmatch(part)
+        if match:
+            found.add(match.group(1))
+            continue
         package = part.split("/", 1)[0].strip()
-        if package:
+        if _valid_package(package):
             found.add(package)
     return found
 
@@ -146,17 +163,38 @@ def _settings_get(adb: Adb, namespace: str, key: str) -> str:
     return _safe_shell(adb, f"settings get {namespace} {key}").strip()
 
 
-def _role_holders(adb: Adb, role: str) -> set[str]:
-    output = _safe_shell(adb, f"cmd role get-role-holders {role}")
+def parse_role_holders(output: str) -> set[str]:
     holders: set[str] = set()
-    for line in output.splitlines():
-        line = line.strip()
-        if not line or line.lower().startswith("cmd:") or "unknown" in line.lower():
+    for raw_line in (output or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        lowered = line.lower()
+        if (
+            lowered.startswith("cmd:")
+            or "unknown" in lowered
+            or "no holder" in lowered
+            or "can't find" in lowered
+            or "exception" in lowered
+        ):
             continue
         holders.update(parse_component_packages(line.replace(" ", "")))
-        if re.fullmatch(r"[A-Za-z0-9._]+", line):
-            holders.add(line)
     return holders
+
+
+def parse_home_activity(output: str) -> set[str]:
+    holders: set[str] = set()
+    for raw_line in (output or "").splitlines():
+        line = raw_line.strip()
+        if line.startswith("packageName="):
+            package = line.split("=", 1)[1].split()[0].strip()
+            if _valid_package(package):
+                holders.add(package)
+    return holders
+
+
+def _role_holders(adb: Adb, role: str) -> set[str]:
+    return parse_role_holders(_safe_shell(adb, f"cmd role get-role-holders {role}"))
 
 
 def parse_dumpsys_packages(output: str) -> dict[str, PackageFacts]:
@@ -226,24 +264,81 @@ def parse_dumpsys_packages(output: str) -> dict[str, PackageFacts]:
     return facts
 
 
-def _parse_device_admins(output: str) -> set[str]:
+def parse_device_admins(output: str) -> set[str]:
     found: set[str] = set()
-    for line in output.splitlines():
-        found.update(parse_component_packages(line))
-        match = re.search(r"([A-Za-z0-9._]+)/[A-Za-z0-9._$]+", line)
+    in_block = False
+    block_indent = 0
+    for raw_line in (output or "").splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("Enabled Device Admins"):
+            in_block = True
+            block_indent = len(raw_line) - len(raw_line.lstrip(" "))
+            continue
+        if not in_block:
+            continue
+        if not stripped:
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if indent <= block_indent and stripped.endswith(":"):
+            break
+        if stripped.startswith("mPasswordOwner=") or stripped.startswith("Constants:"):
+            break
+        match = ADMIN_COMPONENT_LINE.match(raw_line)
         if match:
             found.add(match.group(1))
     return found
 
 
-def _parse_vpn(output: str) -> set[str]:
+def parse_enabled_admins_command(output: str) -> set[str]:
     found: set[str] = set()
-    for match in re.finditer(r"(?:VPN|vpn)[^\n]*?([A-Za-z0-9._]+\.[A-Za-z0-9._]+)", output):
-        found.add(match.group(1))
-    always_on = output.strip()
-    if re.fullmatch(r"[A-Za-z0-9._]+", always_on):
-        found.add(always_on)
+    for raw_line in (output or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        lowered = line.lower()
+        if any(
+            token in lowered
+            for token in ("no admin", "unknown", "can't find", "exception", "error", "mock adb")
+        ):
+            continue
+        found.update(parse_component_packages(line.replace(" ", "")))
     return found
+
+
+def parse_always_on_vpn(value: str) -> set[str]:
+    text = (value or "").strip()
+    if not text or text.lower() in {"null", "none"}:
+        return set()
+    if _valid_package(text):
+        return {text}
+    return parse_component_packages(text)
+
+
+def parse_connectivity_vpn_owner(output: str) -> set[str]:
+    found: set[str] = set()
+    in_vpn = False
+    for raw_line in (output or "").splitlines():
+        line = raw_line.strip()
+        lowered = line.lower()
+        if "type: vpn" in lowered or lowered.startswith("vpn:") or "active vpn" in lowered:
+            in_vpn = True
+        owner_match = re.search(
+            r"(?:mPackage|Active VPN package|VPN package|ownerPackage)\s*[:=]\s*([A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+)",
+            line,
+            flags=re.IGNORECASE,
+        )
+        if owner_match and (in_vpn or "vpn" in lowered):
+            found.add(owner_match.group(1))
+            continue
+        if in_vpn:
+            component = COMPONENT_NAME.fullmatch(line.rstrip(":"))
+            if component:
+                found.add(component.group(1))
+    return found
+
+
+def parse_vpn_packages(always_on: str = "", connectivity: str = "") -> set[str]:
+    return parse_always_on_vpn(always_on) | parse_connectivity_vpn_owner(connectivity)
 
 
 def collect_package_facts(adb: Adb) -> dict[str, PackageFacts]:
@@ -302,15 +397,21 @@ def collect_live_roles(adb: Adb) -> LiveRoles:
     roles.dialers = _role_holders(adb, "android.app.role.DIALER")
     roles.sms = _role_holders(adb, "android.app.role.SMS")
     if not roles.home:
-        home = _safe_shell(adb, "cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME")
-        roles.home |= parse_component_packages(home)
-        for line in home.splitlines():
-            if "packageName=" in line:
-                roles.home.add(line.split("packageName=", 1)[1].split()[0])
-    roles.device_admins = _parse_device_admins(_safe_shell(adb, "dumpsys device_policy"))
+        home = _safe_shell(
+            adb,
+            "cmd package resolve-activity -a android.intent.action.MAIN -c android.intent.category.HOME",
+        )
+        roles.home |= parse_home_activity(home)
+    roles.device_admins = parse_device_admins(_safe_shell(adb, "dumpsys device_policy"))
+    roles.device_admins |= parse_enabled_admins_command(_safe_shell(adb, "dpm list-owners"))
+    roles.device_admins |= parse_enabled_admins_command(
+        _safe_shell(adb, "cmd device_policy list-admins")
+    )
     always_on = _settings_get(adb, "secure", "always_on_vpn_app")
-    roles.vpn = parse_component_packages(always_on)
-    roles.vpn |= _parse_vpn(_safe_shell(adb, "dumpsys vpn"))
+    roles.vpn = parse_vpn_packages(
+        always_on=always_on,
+        connectivity=_safe_shell(adb, "dumpsys connectivity"),
+    )
     return roles
 
 
@@ -327,10 +428,10 @@ def appliance_skip_reason(
             return f"Shares {uid}. Appliance mode leaves system shared UIDs alone by default."
         if facts.is_apex():
             return "APEX / Mainline module package. Appliance mode leaves these alone by default."
-    if package.startswith("com.google.mainline."):
-        return "APEX / Mainline module package. Appliance mode leaves these alone by default."
         if facts.is_overlay():
             return "Resource overlay. Appliance mode leaves overlays alone by default."
+    if package.startswith("com.google.mainline."):
+        return "APEX / Mainline module package. Appliance mode leaves these alone by default."
     lowered = package.lower()
     if (
         "overlay" in lowered

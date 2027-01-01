@@ -67,7 +67,9 @@ packages stay unless you pass `--include-advanced`. Persistent packages, system
 shared UIDs, APEX / Mainline modules, resource overlays, and packages that
 currently provide HOME, the default browser, assistant, dialer, SMS, IME, TTS,
 an enabled accessibility service, notification listener, device admin, or VPN
-also stay.
+also stay. User-installed third-party apps that are not kept are disabled and
+listed in their own plan section. `cyt plan --explain` prints every kept
+package with the reason it stayed.
 
 `./cyt plan` defaults to standard mode. Passing `--profile` implies appliance
 mode.

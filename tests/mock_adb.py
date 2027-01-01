@@ -86,8 +86,32 @@ def shell(data: dict, command: str) -> str:
                 chunks.append(f"    apexPackageName={pkg}\n")
         return "".join(chunks)
     if command.startswith("dumpsys device_policy"):
+        if data.get("device_policy_dump"):
+            return data["device_policy_dump"]
         admins = data.get("device_admins") or []
-        return "".join(f"  admin: {item}\n" for item in admins)
+        lines = [
+            "Current Device Policy Manager state:\n",
+            "  Enabled Device Admins (User 0, provisioningState: 0):\n",
+        ]
+        for item in admins:
+            component = item if "/" in item else f"{item}/.AdminReceiver"
+            lines.append(f"    {component}:\n")
+            lines.append("      uid=10000\n")
+        lines.append("    mPasswordOwner=-1\n")
+        lines.append("  Constants:\n")
+        return "".join(lines)
+    if command.startswith("dpm list-owners") or command.startswith("cmd device_policy list-admins"):
+        admins = data.get("device_admins") or []
+        return "".join(f"{item}\n" for item in admins)
+    if command.startswith("dumpsys connectivity"):
+        vpns = data.get("vpn_packages") or []
+        if not vpns:
+            return "Active default network: 100\n  ni{[type: WIFI]}\n"
+        lines = ["Active default network: 101\n", "  ni{[type: VPN[] state: CONNECTED]}\n", "  Vpn:\n"]
+        for item in vpns:
+            lines.append(f"    mPackage={item}\n")
+            lines.append(f"    Active VPN package: {item}\n")
+        return "".join(lines)
     if command.startswith("dumpsys vpn"):
         vpns = data.get("vpn_packages") or []
         return "".join(f"VPN package {item}\n" for item in vpns)

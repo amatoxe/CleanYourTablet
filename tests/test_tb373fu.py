@@ -192,6 +192,8 @@ def test_appliance_skips_live_roles_persistent_system_uid_and_apex():
     )
     disabled = set(plan.disable_ids())
     assert "com.motorola.mobiledesktop" not in disabled
+    assert "com.zui.desktoplauncher" not in disabled
+    assert "com.zui.launcher" not in disabled
     assert "com.example.a11yhelper" not in disabled
     assert "com.android.chrome" not in disabled
     assert "com.google.android.googlequicksearchbox" not in disabled
@@ -272,8 +274,74 @@ def test_cli_profile_runs_appliance_and_reports_counts(tmp_path, monkeypatch, ca
     assert "Mode: appliance" in out
     assert "Would disable" in out
     assert "Already disabled" in out
-    assert "com.lenovo.ue.device" not in out.split("Would disable", 1)[1].split("Keeping", 1)[0]
+    disable_section = out.split("Would disable", 1)[1].split("User-installed apps", 1)[0]
+    assert "com.lenovo.ue.device" not in disable_section
     assert "com.android.nfc" in out.split("Already disabled", 1)[1]
+
+
+def _user_packages() -> set[str]:
+    return set(_fixture().get("third") or [])
+
+
+def test_appliance_disables_unkept_user_apps_and_lists_them_separately():
+    profile = load_profile(profiles_dir() / "kimi-appliance.json")
+    model = load_list(lists_dir() / "lenovo-idea-tab-pro.json")
+    plan = plan_appliance(
+        _installed(),
+        profile,
+        model,
+        oem="lenovo",
+        facts=_facts(),
+        roles=_roles(),
+        user_packages=_user_packages(),
+        keep_groups=["browser", "camera", "voice-typing", "files"],
+    )
+    disabled = set(plan.disable_ids())
+    user_disabled = {item.package for item in plan.user_disable}
+    assert "com.example.notes" in disabled
+    assert "com.example.game" in disabled
+    assert "com.example.browser" in disabled
+    assert "com.example.vpnclient" in disabled
+    assert "com.example.a11yhelper" not in disabled
+    assert user_disabled == {
+        "com.example.notes",
+        "com.example.game",
+        "com.example.browser",
+        "com.example.vpnclient",
+    }
+    for package in (
+        "com.google.android.youtube",
+        "com.google.android.gm",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.photos",
+    ):
+        assert package in disabled
+    assert "com.google.android.apps.nbu.files" not in disabled
+    assert "com.android.chrome" not in disabled
+    assert "com.google.android.googlequicksearchbox" not in disabled
+    assert "com.google.android.tts" not in disabled
+    assert "com.google.android.inputmethod.latin" not in disabled
+
+
+def test_cli_explain_prints_keep_reasons(tmp_path, monkeypatch, capsys):
+    _prepare(tmp_path, monkeypatch)
+    assert main(
+        [
+            "plan",
+            "--profile",
+            "kimi-appliance",
+            "--keep-group",
+            "browser,camera,voice-typing,files",
+            "--explain",
+        ]
+    ) == 0
+    out = capsys.readouterr().out
+    assert "Keep reasons:" in out
+    assert "com.android.chrome" in out.split("Keep reasons:", 1)[1]
+    assert "User-installed apps" in out
+    assert "com.example.notes" in out.split("User-installed apps", 1)[1].split("Keeping", 1)[0]
+    assert "com.google.android.youtube" in out.split("Would disable", 1)[1].split("User-installed apps", 1)[0]
+    assert "com.google.android.apps.nbu.files" not in out.split("Would disable", 1)[1].split("Keeping", 1)[0]
 
 
 def test_discover_flags_missing_profile_apps_and_confidence_hints(tmp_path, monkeypatch, capsys):
