@@ -1,0 +1,158 @@
+{
+  "notes": "Packages cleanmytablet will never disable. Groups listed in 'always' stay on in every mode. Other groups turn on when a kept app needs them.",
+  "always": [
+    "boot",
+    "adb",
+    "wifi",
+    "keyboard",
+    "settings",
+    "installer",
+    "lock_screen",
+    "launcher",
+    "updater",
+    "security",
+    "storage"
+  ],
+  "prefixes": [
+    "com.android.internal.",
+    "android."
+  ],
+  "contains": [
+    "overlay",
+    ".rro",
+    "inputmethod"
+  ],
+  "groups": {
+    "boot": [
+      {"id": "android", "reason": "The Android framework. Disabling it bootloops the tablet."},
+      {"id": "com.android.systemui", "reason": "System UI, including the lock screen, status bar, and navigation."},
+      {"id": "com.android.shell", "reason": "The ADB shell user. Disabling it breaks ADB."},
+      {"id": "com.android.phone", "reason": "Telephony and radio services. Some tablets bootloop without it."},
+      {"id": "com.android.server.telecom", "reason": "Telecom service used during boot on many builds."},
+      {"id": "com.android.providers.settings", "reason": "Settings storage. Disabling it bootloops the tablet."},
+      {"id": "com.android.providers.media", "reason": "Media storage provider."},
+      {"id": "com.google.android.providers.media.module", "reason": "Media provider Mainline module."},
+      {"id": "com.android.providers.downloads", "reason": "Download manager used by the system and Play Store."},
+      {"id": "com.android.providers.telephony", "reason": "Telephony provider."},
+      {"id": "com.android.location.fused", "reason": "Fused location provider."},
+      {"id": "com.android.bluetooth", "reason": "Bluetooth stack."},
+      {"id": "com.android.nfc", "reason": "NFC stack, if present."},
+      {"id": "com.android.keychain", "reason": "System keychain used by Wi-Fi and VPN credentials."},
+      {"id": "com.android.certinstaller", "reason": "Certificate installer."},
+      {"id": "com.google.android.ext.services", "reason": "Android ExtServices. CleanYourTV records bootloops when this class of package is disabled."},
+      {"id": "com.google.android.ext.shared", "reason": "Android ExtShared library."},
+      {"id": "android.ext.services", "reason": "Bare ExtServices package name on some builds."},
+      {"id": "android.ext.shared", "reason": "Bare ExtShared package name on some builds."},
+      {"id": "com.google.android.modulemetadata", "reason": "Mainline module metadata."},
+      {"id": "com.android.permissioncontroller", "reason": "Permission controller."},
+      {"id": "com.google.android.permissioncontroller", "reason": "Google permission controller."},
+      {"id": "com.android.dynsystem", "reason": "Dynamic System Updates."},
+      {"id": "com.android.localtransport", "reason": "Local backup transport."},
+      {"id": "com.android.inputdevices", "reason": "Input device support."},
+      {"id": "com.android.se", "reason": "Secure element service."}
+    ],
+    "adb": [
+      {"id": "com.android.shell", "reason": "ADB runs as the shell user."},
+      {"id": "com.android.settings", "reason": "Settings is how Wireless debugging is turned back on."},
+      {"id": "com.android.systemui", "reason": "The 'Allow USB debugging?' prompt is drawn by System UI."}
+    ],
+    "wifi": [
+      {"id": "com.android.wifi", "reason": "Wi-Fi service."},
+      {"id": "com.google.android.wifi.resources", "reason": "Wi-Fi Mainline resources."},
+      {"id": "com.android.networkstack", "reason": "Network stack."},
+      {"id": "com.google.android.networkstack", "reason": "Google network stack module."},
+      {"id": "com.android.networkstack.tethering", "reason": "Tethering module."},
+      {"id": "com.google.android.networkstack.tethering", "reason": "Google tethering module."},
+      {"id": "com.google.android.connectivity.resources", "reason": "Connectivity resources."},
+      {"id": "com.android.captiveportallogin", "reason": "Captive portal login, needed to join some Wi-Fi networks."},
+      {"id": "com.google.android.captiveportallogin", "reason": "Google captive portal login."},
+      {"id": "com.android.pacprocessor", "reason": "Proxy auto-config processor."},
+      {"id": "com.android.proxyhandler", "reason": "Proxy handler."}
+    ],
+    "keyboard": [
+      {"id": "com.google.android.inputmethod.latin", "reason": "Gboard, the keyboard on the Idea Tab."},
+      {"id": "com.android.inputmethod.latin", "reason": "AOSP LatinIME, if that is the installed keyboard."}
+    ],
+    "settings": [
+      {"id": "com.android.settings", "reason": "The Settings app."},
+      {"id": "com.android.settings.intelligence", "reason": "Settings search."}
+    ],
+    "installer": [
+      {"id": "com.android.packageinstaller", "reason": "Package installer."},
+      {"id": "com.google.android.packageinstaller", "reason": "Google package installer."},
+      {"id": "com.android.permissioncontroller", "reason": "Permission controller used during installs."},
+      {"id": "com.google.android.permissioncontroller", "reason": "Google permission controller used during installs."}
+    ],
+    "lock_screen": [
+      {"id": "com.android.systemui", "reason": "The lock screen lives in System UI."},
+      {"id": "com.android.keychain", "reason": "Credentials used at unlock."},
+      {"id": "com.tbsmart.levision", "reason": "Lenovo face unlock on recent ZUI tablets."},
+      {"id": "com.android.internal.systemui.navbar.gestural", "reason": "Gesture navigation overlay."},
+      {"id": "com.android.internal.systemui.navbar.threebutton", "reason": "Three-button navigation overlay."}
+    ],
+    "launcher": [
+      {"id": "com.zui.launcher", "reason": "Lenovo ZUI Home. Without a launcher the tablet has nowhere to go."},
+      {"id": "com.zui.resolver", "reason": "Lenovo intent resolver."},
+      {"id": "com.android.intentresolver", "reason": "AOSP intent resolver."}
+    ],
+    "updater": [
+      {"id": "com.lenovo.ota", "reason": "Lenovo system updater. The Idea Tab guide says to leave this alone."},
+      {"id": "com.zui.ota", "reason": "ZUI updater package on some Lenovo builds. UAD-NG rates it Expert."},
+      {"id": "com.google.android.configupdater", "reason": "Google config updater."}
+    ],
+    "security": [
+      {"id": "com.google.android.permissioncontroller", "reason": "Permission controller."},
+      {"id": "com.android.vpndialogs", "reason": "VPN consent dialogs. Tailscale cannot start without them."},
+      {"id": "com.lenovo.lsf", "reason": "Lenovo ID. Recent Lenovo tablet notes say system updates may depend on it."},
+      {"id": "com.lenovo.lsf.device", "reason": "Lenovo Device Service. Left alone with the updater."},
+      {"id": "com.lenovo.penservice", "reason": "Lenovo pen service. The Idea Tab guide says to keep it if a pen is used."},
+      {"id": "com.dolby.daxservice", "reason": "Dolby audio service. UAD-NG rates it Expert."},
+      {"id": "com.sar.main", "reason": "SAR radio-power limiter on recent Lenovo tablets."}
+    ],
+    "storage": [
+      {"id": "com.android.externalstorage", "reason": "External storage access."},
+      {"id": "com.android.providers.downloads.ui", "reason": "Downloads UI."},
+      {"id": "com.android.documentsui", "reason": "System file picker."},
+      {"id": "com.google.android.documentsui", "reason": "Google files picker."},
+      {"id": "com.android.mtp", "reason": "MTP USB file transfer."},
+      {"id": "com.android.storagemanager", "reason": "Storage manager."}
+    ],
+    "webview": [
+      {"id": "com.google.android.webview", "reason": "A kept app needs Android System WebView."},
+      {"id": "com.android.webview", "reason": "AOSP WebView package name on some builds."},
+      {"id": "com.google.android.trichromelibrary", "reason": "Trichrome library used by WebView and Chrome."}
+    ],
+    "play_services": [
+      {"id": "com.google.android.gms", "reason": "A kept app needs Google Play Services."},
+      {"id": "com.google.android.gsf", "reason": "Google Services Framework."},
+      {"id": "com.google.android.gsf.login", "reason": "Google login services, if present."},
+      {"id": "com.google.android.partnersetup", "reason": "Google partner setup used by Play Services."},
+      {"id": "com.android.credentialmanager", "reason": "Credential Manager, used by Google sign-in."}
+    ],
+    "play_store": [
+      {"id": "com.android.vending", "reason": "Play Store, needed to install or update a kept app."}
+    ],
+    "documents": [
+      {"id": "com.android.documentsui", "reason": "File picker a kept app uses to open documents."},
+      {"id": "com.google.android.documentsui", "reason": "Google file picker."},
+      {"id": "com.google.android.photopicker", "reason": "Photo picker."},
+      {"id": "com.android.providers.media", "reason": "Media provider behind the picker."}
+    ],
+    "vpn": [
+      {"id": "com.android.vpndialogs", "reason": "VPN consent dialogs required by Tailscale."},
+      {"id": "com.android.networkstack", "reason": "Network stack used by the VPN."},
+      {"id": "com.google.android.networkstack", "reason": "Google network stack used by the VPN."}
+    ],
+    "network": [
+      {"id": "com.android.wifi", "reason": "Wi-Fi, required for a network appliance."},
+      {"id": "com.google.android.networkstack", "reason": "Network stack."}
+    ],
+    "accessibility": [
+      {"id": "com.android.settings", "reason": "Accessibility services are granted in Settings."},
+      {"id": "com.android.systemui", "reason": "Accessibility overlays are drawn with System UI."}
+    ],
+    "tts": [
+      {"id": "com.google.android.tts", "reason": "Text-to-speech engine."}
+    ]
+  }
+}
