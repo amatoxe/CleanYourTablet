@@ -17,6 +17,20 @@ the screen for touch. See [NOTICE](NOTICE).
 On-device alternative: [Canta](https://github.com/samolego/Canta) with Shizuku,
 which uses the Universal Debloat List on the tablet itself.
 
+## Supported tablets
+
+| Tablet | Model numbers | Status |
+|---|---|---|
+| Samsung Galaxy Tab A9 / A9+ | SM-X110, SM-X115, SM-X210, SM-X216 | Supported |
+| Samsung Galaxy Tab A11 / A11+ | SM-X133, SM-X135, SM-X230, SM-X236 | Supported |
+| Samsung Galaxy Tab S10 Lite | SM-X400, SM-X406 | Supported |
+| Lenovo Idea Tab | TB336FU, TB336ZU | Supported |
+| Lenovo Idea Tab Pro | TB373FU | Supported, tested on a real device |
+| Xiaomi Redmi Pad 2 / Redmi Pad SE 8.7 | see [`lists/devices.json`](lists/devices.json) | Supported on HyperOS 2 and 3, refused on HyperOS 4 |
+| Amazon Fire HD 8 / HD 10 | | Refused: Fire OS is not supported |
+
+Other Android tablets work with `./cyt discover` and `--list`. See [Popular tablets](#popular-tablets-2025-and-2026) for why these models.
+
 ## Quick start
 
 You need a computer on the same Wi-Fi as the tablet, Python 3.10 or newer, and
@@ -353,6 +367,20 @@ come from [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT).
 ```bash
 python3 -m pytest
 ```
+
+## FAQ
+
+**How do I debloat an Android tablet without root?**
+Turn on Wireless debugging, pair your computer with `./cyt pair`, then run `./cyt apply --mode standard` to see the plan and add `--yes` to apply it. Everything is disabled for your user only, not deleted, and `./cyt restore` puts it back.
+
+**Is it safe?**
+It dry-runs by default, backs up before every change, and never touches a safety floor (boot, ADB, Wi-Fi, keyboard, Settings, launcher, updater). Safety ratings come from Universal Android Debloater Next Generation.
+
+**Will a system update undo it?**
+Sometimes. Run `./cyt apply` again after an update, or use the optional Shizuku Next re-apply script on the tablet.
+
+**Can I turn a tablet into a single-purpose device?**
+Yes. Appliance mode keeps only the apps you name plus what they need, and the optional launcher gives it a simple touch home screen.
 
 ## License
 
