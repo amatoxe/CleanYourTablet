@@ -160,6 +160,23 @@ class Adb:
     def shell(self, command: str, timeout: int = 60) -> str:
         return self.run(["shell", command], timeout=timeout)
 
+    def install(self, apk_path: str, replace: bool = True) -> str:
+        args = ["install"]
+        if replace:
+            args.append("-r")
+        args.append(apk_path)
+        output = self.run(args, timeout=120)
+        lowered = output.lower()
+        if "failure" in lowered or "error" in lowered:
+            raise AdbError(output.strip() or "adb install failed")
+        return output
+
+    def push(self, local: str, remote: str) -> str:
+        return self.run(["push", local, remote], timeout=60)
+
+    def pull(self, remote: str, local: str) -> str:
+        return self.run(["pull", remote, local], timeout=60)
+
     def getprop(self, name: str) -> str:
         return self.shell(f"getprop {name}").strip()
 
