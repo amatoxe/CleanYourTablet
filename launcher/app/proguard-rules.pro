@@ -1,2 +1,5 @@
 -dontobfuscate
 -keep class com.cleanyourtablet.home.ConfigProvider { *; }
+-keep class rikka.shizuku.** { *; }
+-keep class moe.shizuku.** { *; }
+-keep class rikka.sui.** { *; }

@@ -1,8 +1,9 @@
 # The launcher
 
 A small native home screen for a debloated Android tablet. Plain Java, no
-Compose, no AndroidX, no ads, no analytics, and no network permission. The
-release APK is about 27 KB. `minSdk` is 26 and `targetSdk` is 36.
+Compose, no ads, no analytics, and no network permission. The release APK
+includes the official Shizuku client libraries so the status chip can ping a
+running server without a grant. `minSdk` is 26 and `targetSdk` is 36.
 
 The idea comes from [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'s
 launcher: a clock, a short list of apps, a dock, and a `config.json` the CLI
@@ -24,8 +25,9 @@ Top to bottom:
 - An optional status strip: Tailscale VPN up or down, Shizuku Next running or
   not, and whether Kimi Claw's accessibility service is enabled. Each chip
   opens that app. The checks stay on the tablet: `ConnectivityManager` VPN
-  transport, a guarded Shizuku binder ping, and
-  `Settings.Secure.enabled_accessibility_services`.
+  transport, the official Shizuku `pingBinder()` check, and
+  `Settings.Secure.enabled_accessibility_services`. The Shizuku chip does not
+  need a grant. The launcher never calls `Shizuku.requestPermission()`.
 - A large clock and the date.
 - A grid of pinned apps. Column count follows width and orientation: 3 or 4
   on a phone, 4 or 5 on a small tablet, 4 portrait or 6 landscape on a large

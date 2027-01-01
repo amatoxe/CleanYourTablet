@@ -41,6 +41,7 @@ public class HomeActivity extends Activity {
         @Override
         public void run() {
             bindClock();
+            bindStatus();
             handler.postDelayed(this, 15_000);
         }
     };
@@ -94,6 +95,7 @@ public class HomeActivity extends Activity {
             }
         });
         buildShell();
+        Status.setShizukuChangedListener(() -> handler.post(this::bindStatus));
         reload();
     }
 
@@ -115,6 +117,12 @@ public class HomeActivity extends Activity {
     protected void onPause() {
         handler.removeCallbacks(tick);
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        Status.setShizukuChangedListener(null);
+        super.onDestroy();
     }
 
     @Override

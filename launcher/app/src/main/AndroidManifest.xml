@@ -6,6 +6,9 @@
 
     <!-- Local VPN transport check for the optional status strip. No INTERNET permission. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Declared so Shizuku Next will deliver its binder. The launcher never
+         calls Shizuku.requestPermission() and never asks the user to grant it. -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
     <queries>
         <intent>
@@ -32,7 +35,6 @@
         <package android:name="com.google.android.apps.nbu.files" />
         <package android:name="com.android.settings" />
         <package android:name="com.google.android.googlequicksearchbox" />
-        <provider android:authorities="moe.shizuku.privileged.api.shizuku" />
     </queries>
 
     <application
@@ -75,5 +77,15 @@
             android:authorities="${applicationId}.config"
             android:exported="true"
             android:permission="android.permission.WRITE_SECURE_SETTINGS" />
+
+        <!-- Official Shizuku client provider. The server delivers the binder here
+             without a user grant. INTERACT_ACROSS_USERS_FULL keeps ordinary apps out. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
 </manifest>

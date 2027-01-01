@@ -5,14 +5,47 @@ import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.IBinder;
 import android.provider.Settings;
+
+import rikka.shizuku.Shizuku;
 
 /** Local-only status. No network calls. */
 final class Status {
+    private static volatile boolean watching;
+    private static volatile Runnable onShizukuChanged;
+
+    private static final Shizuku.OnBinderReceivedListener RECEIVED = () -> {
+        Runnable callback = onShizukuChanged;
+        if (callback != null) {
+            callback.run();
+        }
+    };
+
+    private static final Shizuku.OnBinderDeadListener DEAD = () -> {
+        Runnable callback = onShizukuChanged;
+        if (callback != null) {
+            callback.run();
+        }
+    };
+
     private Status() {}
+
+    static void startShizukuWatch() {
+        if (watching) {
+            return;
+        }
+        watching = true;
+        try {
+            Shizuku.addBinderReceivedListenerSticky(RECEIVED);
+            Shizuku.addBinderDeadListener(DEAD);
+        } catch (Throwable ignored) {
+            watching = false;
+        }
+    }
+
+    static void setShizukuChangedListener(Runnable listener) {
+        onShizukuChanged = listener;
+    }
 
     static boolean vpnUp(Context context) {
         try {
@@ -35,6 +68,12 @@ final class Status {
         return false;
     }
 
+    /**
+     * True when Shizuku Next is installed and its server binder is alive.
+     * Uses the official {@link Shizuku#pingBinder()} check. That call needs the
+     * binder ShizukuProvider receives; it does not need a user grant, and this
+     * method never requests one.
+     */
     static boolean shizukuRunning(Context context, String packageName) {
         try {
             context.getPackageManager().getPackageInfo(packageName, 0);
@@ -44,28 +83,8 @@ final class Status {
             return false;
         }
         try {
-            Bundle reply = context.getContentResolver().call(
-                    Uri.parse("content://" + packageName + ".shizuku"),
-                    "getBinder",
-                    null,
-                    null);
-            if (reply == null) {
-                return false;
-            }
-            IBinder binder = reply.getBinder("binder");
-            if (binder == null) {
-                binder = reply.getBinder("moe.shizuku.privileged.api.intent.extra.BINDER");
-            }
-            if (binder == null) {
-                for (String key : reply.keySet()) {
-                    Object value = reply.get(key);
-                    if (value instanceof IBinder) {
-                        binder = (IBinder) value;
-                        break;
-                    }
-                }
-            }
-            return binder != null && binder.pingBinder();
+            startShizukuWatch();
+            return Shizuku.pingBinder();
         } catch (Throwable ignored) {
             return false;
         }

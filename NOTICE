@@ -18,3 +18,8 @@ GPL-3.0. The UAD-NG package database is not redistributed here.
 Optional on-device support uses Shizuku Next
 (https://github.com/rushiranpise/Shizuku-Next), Apache License 2.0. This
 repository does not copy Shizuku Next source.
+
+The launcher status chip uses the official Shizuku API
+(https://github.com/RikkaApps/Shizuku-API), MIT License, as a Maven
+dependency (`dev.rikka.shizuku:api` and `dev.rikka.shizuku:provider`).
+The launcher does not copy that source, and it never requests a Shizuku grant.
