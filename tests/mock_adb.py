@@ -69,8 +69,13 @@ def shell(data: dict, command: str) -> str:
         return "".join(f"{holder}\n" for holder in holders)
     if command.startswith("dumpsys package"):
         meta = data.get("package_meta") or {}
+        wanted = command.split()[-1] if command.strip() != "dumpsys package" else ""
         chunks = ["Packages:\n"]
+        shizuku = data.get("shizuku") or {}
         for pkg in data["packages"]:
+            if wanted and wanted not in {"packages", pkg} and not wanted.startswith("-"):
+                if pkg != wanted:
+                    continue
             rec = meta.get(pkg) or {}
             chunks.append(f"  Package [{pkg}] (mock):\n")
             chunks.append(f"    userId={rec.get('user_id', 10000)}\n")
@@ -84,7 +89,63 @@ def shell(data: dict, command: str) -> str:
                 chunks.append(f"    codePath={rec['code_path']}\n")
             if rec.get("partition") == "apex":
                 chunks.append(f"    apexPackageName={pkg}\n")
+            if pkg == "moe.shizuku.privileged.api":
+                version = shizuku.get("version") or rec.get("version") or "14.0.48-next"
+                native = shizuku.get("native_library_dir") or (
+                    "/data/app/mock/moe.shizuku.privileged.api/lib/arm64"
+                )
+                chunks.append(f"    versionName={version}\n")
+                chunks.append(f"    nativeLibraryDir={native}\n")
         return "".join(chunks)
+    if command.startswith("pm path "):
+        package = command.split()[-1]
+        if package not in data["packages"]:
+            return ""
+        shizuku = data.get("shizuku") or {}
+        path = shizuku.get("apk_path") or f"/data/app/mock/{package}/base.apk"
+        return f"package:{path}\n"
+    if command.startswith("ps"):
+        shizuku = data.get("shizuku") or {}
+        if shizuku.get("server_running"):
+            return "shell 4242 1 shizuku_server\n"
+        return "shell 1 0 init\n"
+    if command.startswith("pidof "):
+        name = command.split()[-1]
+        shizuku = data.get("shizuku") or {}
+        if name == "shizuku_server" and shizuku.get("server_running"):
+            return "4242\n"
+        return ""
+    if command.startswith("cat "):
+        path = command.split(" ", 1)[1].strip()
+        files = data.get("files") or {}
+        if path in files:
+            return files[path] if files[path].endswith("\n") else files[path] + "\n"
+        if path.endswith("shizuku.json"):
+            granted = (data.get("shizuku") or {}).get("granted") or []
+            packages = [
+                {"uid": 10100 + index, "flags": 2, "packages": [name]}
+                for index, name in enumerate(granted)
+            ]
+            return json.dumps({"version": 2, "packages": packages}) + "\n"
+        return f"cat: {path}: No such file or directory\n"
+    if command.startswith("ls "):
+        path = command.split(" ", 1)[1].strip()
+        shizuku = data.get("shizuku") or {}
+        starter = (shizuku.get("native_library_dir") or "/data/app/mock/moe.shizuku.privileged.api/lib/arm64") + "/libshizuku.so"
+        if path == starter or path.endswith("/libshizuku.so"):
+            if "moe.shizuku.privileged.api" in data["packages"]:
+                return path + "\n"
+            return f"ls: {path}: No such file or directory\n"
+        return path + "\n"
+    if command.startswith("mkdir "):
+        return ""
+    if command.startswith("chmod "):
+        return ""
+    if command.endswith("/libshizuku.so") or command.split()[0].endswith("/libshizuku.so"):
+        shizuku = data.setdefault("shizuku", {})
+        shizuku["server_running"] = True
+        save(data)
+        return "info: shizuku_starter exit with 0\n"
     if command.startswith("dumpsys device_policy"):
         if data.get("device_policy_dump"):
             return data["device_policy_dump"]
@@ -186,6 +247,31 @@ def main(argv: list[str]) -> int:
     if args[0] == "shell":
         command = " ".join(args[1:])
         sys.stdout.write(shell(data, command))
+        return 0
+    if args[0] == "install":
+        apk = args[-1]
+        data.setdefault("adb_log", []).append("install")
+        data.setdefault("packages", [])
+        if "moe.shizuku.privileged.api" not in data["packages"]:
+            data["packages"].append("moe.shizuku.privileged.api")
+        shizuku = data.setdefault("shizuku", {})
+        shizuku["installed"] = True
+        shizuku["apk"] = apk
+        save(data)
+        sys.stdout.write("Success\n")
+        return 0
+    if args[0] == "push":
+        local, remote = args[1], args[2]
+        files = data.setdefault("files", {})
+        files[remote] = Path(local).read_text(encoding="utf-8")
+        data.setdefault("adb_log", []).append(f"push {remote}")
+        save(data)
+        sys.stdout.write(f"{local}: 1 file pushed.\n")
+        return 0
+    if args[0] == "pull":
+        remote, local = args[1], args[2]
+        Path(local).write_bytes(b"mock-apk")
+        sys.stdout.write(f"{remote}: 1 file pulled.\n")
         return 0
     sys.stderr.write(f"mock adb: unknown command {args}\n")
     return 1

@@ -113,6 +113,10 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 
 `check` lists standard packages the update turned back on.
 
+If Shizuku Next is installed and running, `./cyt shizuku push-reapply --yes` also
+writes an on-device script that can put the last applied plan back without a PC.
+See [Shizuku Next](#shizuku-next).
+
 ## Commands
 
 | Command | What it does |
@@ -124,6 +128,10 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 | `./cyt apply` | Plan, and change packages only with `--yes`. |
 | `./cyt restore` | Undo from the latest backup, only with `--yes`. |
 | `./cyt check` | Compare the tablet with the standard list. |
+| `./cyt shizuku install` | Download the latest Shizuku Next APK and install it with `--yes`. |
+| `./cyt shizuku start` | Start the Shizuku server over ADB with `--yes`. |
+| `./cyt shizuku status` | Installed version, server state, and apps granted Shizuku. |
+| `./cyt shizuku push-reapply` | Push the last applied package list and `reapply.sh` with `--yes`. |
 
 `python3 -m cleanmytablet` works after `pip install -e .`. `tools/discover.py`
 is the same dump as `cyt discover`.
@@ -215,6 +223,63 @@ printing a plan.
 - Amazon: Fire launcher and updater, used only if a floor is built. Apply never reaches that point.
 
 None of these lists has been applied to a real tablet in this repo.
+
+## Shizuku Next
+
+[Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) is the maintained
+Shizuku fork. It keeps the package name `moe.shizuku.privileged.api` and the
+Shizuku API, and it can start on boot, run a watchdog, use TCP mode, and pair
+Wireless debugging on Android 11–16. CleanYourTablet uses it so a tablet can
+keep an ADB-level shell after sleep or a reboot: debloat can be re-applied on
+the device after an OEM update turns packages back on, and the PC can reconnect
+over TCP mode.
+
+Wireless debugging from a PC still drops after sleep or a reboot. Shizuku Next
+is the optional way to keep a privileged shell on the tablet itself. The
+tradeoff is power: any app granted Shizuku gets ADB-level access. Grant it
+deliberately. Do not grant it to AI agent apps by default. `cyt` never grants
+Shizuku to another app.
+
+Shizuku Next uses a different signing key from official RikkaApps Shizuku and
+from thedjchi's fork. Uninstall those builds before `cyt shizuku install`.
+
+### Setup
+
+1. Pair or plug in ADB as in the quick start.
+2. `./cyt shizuku install` prints the latest version. `./cyt shizuku install --yes` downloads the release APK from the GitHub releases API, checks the published SHA-256 when the release provides one, and runs `adb install -r`. If another Shizuku build with a different signer is installed, install refuses and asks you to uninstall that build first.
+3. `./cyt shizuku start --yes` starts the server with the command Shizuku Next documents in [`Starter.kt`](https://github.com/rushiranpise/Shizuku-Next/blob/master/manager/src/main/java/moe/shizuku/manager/starter/Starter.kt): `adb shell <nativeLibraryDir>/libshizuku.so`. Then it prints status.
+4. Open Shizuku Next and turn on **Start on boot**, **Watchdog**, and **TCP mode**.
+5. `./cyt shizuku status` shows whether the package is installed, its version, whether `shizuku_server` is running, and which apps are granted.
+
+The safety floor keeps `moe.shizuku.privileged.api` once it is on the keep list,
+including its accessibility and notification components, so appliance mode
+cannot disable it.
+
+### On-device re-apply after an OTA
+
+After `./cyt apply --yes`, keep the backup folder. Then:
+
+```bash
+./cyt shizuku push-reapply
+./cyt shizuku push-reapply --yes
+```
+
+That writes `/sdcard/CleanYourTablet/reapply.list` from the last applied plan
+and `/sdcard/CleanYourTablet/reapply.sh`. The script runs
+`pm disable-user --user 0` only for packages on that list that are enabled
+again, logs to `/sdcard/CleanYourTablet/reapply.log`, and leaves every other
+package alone.
+
+Export `rish` and `rish_shizuku.dex` from Shizuku Next into a terminal app,
+set `RISH_APPLICATION_ID` to that terminal's package name, grant that terminal
+Shizuku, then:
+
+```bash
+rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'
+```
+
+After an OTA: start Shizuku Next if the server is not running, then run the
+same `rish` command. Check `/sdcard/CleanYourTablet/reapply.log`.
 
 ## Later
 

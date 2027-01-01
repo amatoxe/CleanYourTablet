@@ -16,6 +16,14 @@ from cleanmytablet.live import collect_live_roles, collect_package_facts
 from cleanmytablet.paths import backup_dir, repo_root
 from cleanmytablet.plan import format_plan, plan_appliance, plan_standard
 from cleanmytablet.schema import SchemaError, find_list, find_profile, load_keep_groups, load_list, load_profile
+from cleanmytablet.shizuku import (
+    ShizukuError,
+    SignerMismatch,
+    cmd_push_reapply,
+    cmd_start,
+    cmd_status,
+)
+from cleanmytablet.shizuku import cmd_install as shizuku_install
 
 
 def _adb(args: argparse.Namespace) -> Adb:
@@ -331,6 +339,21 @@ def cmd_restore(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def cmd_shizuku(args: argparse.Namespace) -> int:
+    adb = _adb(args)
+    action = args.shizuku_command
+    if action == "install":
+        return shizuku_install(adb, yes=bool(args.yes))
+    if action == "start":
+        return cmd_start(adb, yes=bool(args.yes))
+    if action == "status":
+        return cmd_status(adb)
+    if action == "push-reapply":
+        backup = Path(args.backup) if getattr(args, "backup", None) else None
+        return cmd_push_reapply(adb, yes=bool(args.yes), backup=backup)
+    raise SchemaError(f"Unknown shizuku command: {action}")
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     adb = _adb(args)
     detected = detect(adb.probe())
@@ -457,6 +480,32 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--fix", action="store_true", help="Print the apply command if anything came back")
     check.set_defaults(func=cmd_check)
 
+    shizuku = sub.add_parser("shizuku", help="Optional Shizuku Next install, start, status, and on-device re-apply")
+    shizuku_sub = shizuku.add_subparsers(dest="shizuku_command", required=True)
+    shizuku_install_cmd = shizuku_sub.add_parser(
+        "install",
+        help="Download the latest Shizuku Next APK and install it. Dry-run unless --yes.",
+    )
+    shizuku_install_cmd.add_argument("--yes", action="store_true", help="Actually install the APK")
+    shizuku_install_cmd.set_defaults(func=cmd_shizuku)
+    shizuku_start = shizuku_sub.add_parser(
+        "start",
+        help="Start the Shizuku server over ADB with libshizuku.so. Dry-run unless --yes.",
+    )
+    shizuku_start.add_argument("--yes", action="store_true", help="Actually start the server")
+    shizuku_start.set_defaults(func=cmd_shizuku)
+    shizuku_sub.add_parser(
+        "status",
+        help="Show whether Shizuku Next is installed, its version, server state, and granted apps",
+    ).set_defaults(func=cmd_shizuku)
+    shizuku_push = shizuku_sub.add_parser(
+        "push-reapply",
+        help="Push the last applied package list and reapply.sh to the tablet. Dry-run unless --yes.",
+    )
+    shizuku_push.add_argument("--backup", help="Backup folder. Defaults to the latest backup.")
+    shizuku_push.add_argument("--yes", action="store_true", help="Actually push the files")
+    shizuku_push.set_defaults(func=cmd_shizuku)
+
     return parser
 
 
@@ -470,7 +519,7 @@ def main(argv: list[str] | None = None) -> int:
         args.mode = "appliance" if args.profile_passed else "standard"
     try:
         return args.func(args)
-    except (AdbError, SchemaError, FileNotFoundError) as exc:
+    except (AdbError, SchemaError, FileNotFoundError, ShizukuError, SignerMismatch) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
