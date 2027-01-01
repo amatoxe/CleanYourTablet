@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from cleanmytablet.floor import Floor, assert_plan_respects_floor, build_floor
-from cleanmytablet.live import LiveRoles, PackageFacts, appliance_skip_reason
+from cleanmytablet.live import LiveRoles, PackageFacts, appliance_skip_reason, listener_keep_reason
 from cleanmytablet.schema import ModelList, Profile, load_keep_groups, resolve_keep_groups
 
 
@@ -237,6 +237,20 @@ def plan_appliance(
                 PlanItem(package, "keep", skip_reason, name=name, safety=entry.safety if entry else "", confidence=confidence)
             )
             continue
+        if roles is not None and package in roles.notification_listeners:
+            keep_listener = listener_keep_reason(package, entry.safety if entry else None, entry is not None)
+            if keep_listener:
+                plan.keep.append(
+                    PlanItem(
+                        package,
+                        "keep",
+                        keep_listener,
+                        name=name,
+                        safety=entry.safety if entry else "",
+                        confidence=confidence,
+                    )
+                )
+                continue
         user_installed = package in (user_packages or set())
         if safety not in allowed and not user_installed:
             label = "no safety rating" if entry is None else f"safety {safety}"
@@ -251,12 +265,20 @@ def plan_appliance(
                 )
             )
             continue
+        reason = (
+            "User-installed app that is not in the profile or keep list."
+            if user_installed
+            else "Not needed for the kept apps or the safety floor."
+        )
+        if roles is not None and package in roles.notification_listeners:
+            reason += " Was an active notification listener."
+            companion = f"{package}.core"
+            if companion in installed and installed.get(companion) != "disabled":
+                reason += f" Companion engine {companion} is also in this plan."
         item = PlanItem(
             package,
             "disable",
-            "User-installed app that is not in the profile or keep list."
-            if user_installed
-            else "Not needed for the kept apps or the safety floor.",
+            reason,
             name=name,
             safety=entry.safety if entry else safety,
             confidence=confidence,
@@ -312,6 +334,12 @@ def format_plan(plan: Plan, explain: bool = False) -> str:
         if not plan.keep:
             lines.append("  (none)")
         for item in plan.keep:
+            lines.append(f"  - {item.package}")
+            lines.append(f"      {item.reason}")
+        lines.append("Disable reasons:")
+        if not plan.disable:
+            lines.append("  (none)")
+        for item in plan.disable:
             lines.append(f"  - {item.package}")
             lines.append(f"      {item.reason}")
     lines.append(f"Already disabled {len(plan.already_disabled)} packages:")

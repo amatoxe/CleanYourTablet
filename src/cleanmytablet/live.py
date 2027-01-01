@@ -114,10 +114,12 @@ class LiveRoles:
             | set(self.ime)
             | set(self.tts)
             | set(self.accessibility)
-            | set(self.notification_listeners)
             | set(self.device_admins)
             | set(self.vpn)
         )
+
+    def keep_role_reasons(self, package: str) -> list[str]:
+        return [reason for reason in self.reasons_for(package) if "notification listener" not in reason.lower()]
 
 
 PACKAGE_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
@@ -442,7 +444,21 @@ def appliance_skip_reason(
     ):
         return "Resource overlay. Appliance mode leaves overlays alone by default."
     if roles is not None:
-        reasons = roles.reasons_for(package)
+        reasons = roles.keep_role_reasons(package)
         if reasons:
             return reasons[0]
+    return None
+
+
+STOCK_ZUI_LAUNCHERS = (
+    "com.zui.launcher",
+    "com.zui.desktoplauncher",
+)
+
+
+def listener_keep_reason(package: str, safety: str | None, has_list_entry: bool) -> str | None:
+    if package in STOCK_ZUI_LAUNCHERS:
+        return "Stock ZUI launcher. Needed to restore Home."
+    if not has_list_entry or (safety or "") != "recommended":
+        return "Provides a currently enabled notification listener, and it is not rated recommended."
     return None

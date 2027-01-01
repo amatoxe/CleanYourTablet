@@ -94,6 +94,7 @@
     ],
     "launcher": [
       {"id": "com.zui.launcher", "reason": "Lenovo ZUI Home. Without a launcher the tablet has nowhere to go."},
+      {"id": "com.zui.desktoplauncher", "reason": "ZUI desktop launcher. Needed to restore Home after the optional CleanYourTablet launcher."},
       {"id": "com.zui.resolver", "reason": "Lenovo intent resolver."},
       {"id": "com.android.intentresolver", "reason": "AOSP intent resolver."}
     ],
@@ -163,6 +164,7 @@
   "oem": {
     "lenovo": [
       {"id": "com.zui.launcher", "reason": "Lenovo ZUI Home. Without a launcher the tablet has nowhere to go."},
+      {"id": "com.zui.desktoplauncher", "reason": "ZUI desktop launcher. Needed to restore Home."},
       {"id": "com.lenovo.ota", "reason": "Lenovo system updater."},
       {"id": "com.zui.ota", "reason": "ZUI updater on some Lenovo builds."},
       {"id": "com.lenovo.lsf", "reason": "Lenovo ID. System updates may depend on it."},
