@@ -45,7 +45,7 @@ camera, the pen, and the updater stay.
 ./cyt apply --mode standard --yes
 ```
 
-`probe` picks the list from the model number. Pass `--list` to override it.
+`probe` picks the list from the model number. TB336FU and TB336ZU use `lenovo-idea-tab`. TB373FU uses `lenovo-idea-tab-pro`, built from a real Idea Tab Pro package scan. Pass `--list` to override it.
 Each entry cites where its safety call comes from, usually
 [Universal Android Debloater Next Generation](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation),
 and how sure we are that the package is on this tablet. Confidence is
@@ -57,14 +57,25 @@ Experience (`com.lenovo.ue.device`) **Unsafe**, so standard mode leaves it.
 
 ### Appliance / keep-only
 
-The tablet exists for the apps you name. Everything else is disabled, except
-the safety floor: boot, ADB, Wi-Fi, the keyboard, Settings, the package
-installer, the lock screen, the launcher, the updater, and whatever a kept app
-needs (WebView, Play Services, Play Store, the file picker, VPN dialogs).
+The tablet exists for the apps you name. Appliance mode disables packages rated
+`recommended` or `unlisted` on the matched model list, except the safety floor
+and anything the live tablet is using: boot, ADB, Wi-Fi, the keyboard, Settings,
+the package installer, the lock screen, the launcher, the updater, and whatever
+a kept app needs (WebView, Play Services, Play Store, the file picker, VPN
+dialogs). Unsafe packages are never disabled. Advanced, Expert, and unrated
+packages stay unless you pass `--include-advanced`. Persistent packages, system
+shared UIDs, APEX / Mainline modules, resource overlays, and packages that
+currently provide HOME, the default browser, assistant, dialer, SMS, IME, TTS,
+an enabled accessibility service, notification listener, device admin, or VPN
+also stay.
+
+`./cyt plan` defaults to standard mode. Passing `--profile` implies appliance
+mode.
 
 ```bash
-./cyt apply --mode appliance --profile kimi-appliance
-./cyt apply --mode appliance --profile kimi-appliance --yes
+./cyt apply --profile kimi-appliance
+./cyt apply --profile kimi-appliance --yes
+./cyt apply --mode appliance --profile kimi-appliance --keep-group browser,files
 ```
 
 The example profile is the owner's tablet: **Kimi**, **Kimi Claw**, and
@@ -107,13 +118,27 @@ removed with the HyperOS fallback. Packages you had already turned off stay off.
 | `./cyt pair IP:PORT CODE --connect IP:PORT` | Pair Wireless debugging, then connect. |
 | `./cyt probe` | Model, skin, matched list, and whether apply is supported. Fire OS and HyperOS 4 exit non-zero. |
 | `./cyt discover` | Dump the real package list. |
-| `./cyt plan` | Dry-run plan. |
+| `./cyt plan` | Dry-run plan. Defaults to standard. `--profile` implies appliance. |
 | `./cyt apply` | Plan, and change packages only with `--yes`. |
 | `./cyt restore` | Undo from the latest backup, only with `--yes`. |
 | `./cyt check` | Compare the tablet with the standard list. |
 
 `python3 -m cleanmytablet` works after `pip install -e .`. `tools/discover.py`
 is the same dump as `cyt discover`.
+
+## The Idea Tab Pro
+
+| | |
+|---|---|
+| Product | Lenovo Idea Tab Pro, 12.7 inch |
+| Model | **TB373FU** |
+| SoC | MediaTek Dimensity 8300 (MT6897) |
+| Android | The scanned unit runs Android 16, ZUI 17.5 |
+| List | [`lists/lenovo-idea-tab-pro.json`](lists/lenovo-idea-tab-pro.json) |
+
+The Pro list was built from a read-only package scan of a real TB373FU. Entries
+confirmed on that tablet are marked high confidence. 17 of the 71 Idea Tab
+(TB336FU) list entries are not on this tablet.
 
 ## The Idea Tab
 

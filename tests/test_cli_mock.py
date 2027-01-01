@@ -44,7 +44,8 @@ def test_discover_probe_and_dry_run(tmp_path, monkeypatch, capsys):
     plan = capsys.readouterr().out
     assert "Dry-run" in plan
     assert "com.lenovo.rt" in plan
-    assert "com.android.systemui" not in plan.split("Would change", 1)[1].split("Keeping", 1)[0]
+    disable_section = plan.split("Would disable", 1)[1].split("Keeping", 1)[0]
+    assert "com.android.systemui" not in disable_section
 
 
 def test_standard_apply_and_restore(tmp_path, monkeypatch, capsys):

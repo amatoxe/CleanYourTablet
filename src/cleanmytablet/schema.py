@@ -84,6 +84,7 @@ class Profile:
     description: str
     keep: list[KeepApp]
     extra_keep: list[str] = field(default_factory=list)
+    also_keep: list[str] = field(default_factory=list)
     sources: list[dict[str, str]] = field(default_factory=list)
     path: Path | None = None
 
@@ -188,14 +189,42 @@ def load_profile(path: Path) -> Profile:
             )
         )
     extra = [str(item) for item in data.get("extra_keep", [])]
+    also_keep = [str(item) for item in data.get("also_keep", [])]
     return Profile(
         name=str(data["name"]),
         description=str(data["description"]),
         keep=keep,
         extra_keep=extra,
+        also_keep=also_keep,
         sources=list(data.get("sources", [])),
         path=path,
     )
+
+
+def load_keep_groups(path: Path | None = None) -> dict[str, list[str]]:
+    group_path = path or (lists_dir() / "keep-groups.json")
+    data = _read_json(group_path)
+    groups = data.get("groups") if isinstance(data, dict) else None
+    if not isinstance(groups, dict):
+        raise SchemaError(f"{group_path} must contain a 'groups' map")
+    parsed: dict[str, list[str]] = {}
+    for name, packages in groups.items():
+        if not isinstance(packages, list):
+            raise SchemaError(f"Keep group '{name}' must be a list of packages")
+        parsed[str(name)] = [str(item) for item in packages]
+    return parsed
+
+
+def resolve_keep_groups(names: list[str], groups: dict[str, list[str]] | None = None) -> list[str]:
+    catalog = groups if groups is not None else load_keep_groups()
+    packages: list[str] = []
+    unknown = [name for name in names if name not in catalog]
+    if unknown:
+        known = ", ".join(sorted(catalog)) or "(none)"
+        raise SchemaError(f"Unknown keep group(s): {', '.join(unknown)}. Known groups: {known}")
+    for name in names:
+        packages.extend(catalog[name])
+    return packages
 
 
 def find_list(name: str) -> Path:

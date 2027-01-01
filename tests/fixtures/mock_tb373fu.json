@@ -1,0 +1,2806 @@
+{
+  "serial": "mock-idea-tab-pro",
+  "props": {
+    "ro.product.model": "TB373FU",
+    "ro.product.name": "TB373FU",
+    "ro.product.device": "TB373FU",
+    "ro.product.brand": "Lenovo",
+    "ro.product.manufacturer": "LENOVO",
+    "ro.build.version.release": "16",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "Lenovo/TB373FU_ROW_OPEN_USER/TB373FU:16/TB373FU_ROW_OPEN_USER_M21.814_A16_ZUI_17.5.10.107_ST_260908/mock:user/release-keys",
+    "ro.com.zui.version": "17.5"
+  },
+  "disabled": [
+    "com.android.devicelockcontroller",
+    "com.android.nfc",
+    "com.android.virtualization.terminal",
+    "com.google.android.gms.supervision"
+  ],
+  "system": [
+    "android",
+    "android.auto_generated_characteristics_rro",
+    "android.auto_generated_rro_product__",
+    "android.autoinstalls.config.Lenovo.tablet",
+    "com.android.DeviceAsWebcam",
+    "com.android.avatarpicker",
+    "com.android.backupconfirm",
+    "com.android.bips",
+    "com.android.bluetooth",
+    "com.android.bluetoothmidiservice",
+    "com.android.bookmarkprovider",
+    "com.android.calllogbackup",
+    "com.android.cameraextensions",
+    "com.android.carrierconfig",
+    "com.android.carrierdefaultapp",
+    "com.android.cellbroadcastreceiver",
+    "com.android.certinstaller",
+    "com.android.chrome",
+    "com.android.companiondevicemanager",
+    "com.android.companiondevicemanager.auto_generated_characteristics_rro",
+    "com.android.compos.payload",
+    "com.android.credentialmanager",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim",
+    "com.android.devicediagnostics",
+    "com.android.devicelockcontroller",
+    "com.android.dreams.basic",
+    "com.android.dynsystem",
+    "com.android.emergency",
+    "com.android.euicc",
+    "com.android.externalstorage",
+    "com.android.htmlviewer",
+    "com.android.imsserviceentitlement",
+    "com.android.inputdevices",
+    "com.android.internal.display.cutout.emulation.corner",
+    "com.android.internal.display.cutout.emulation.double",
+    "com.android.internal.display.cutout.emulation.hole",
+    "com.android.internal.display.cutout.emulation.tall",
+    "com.android.internal.display.cutout.emulation.waterfall",
+    "com.android.internal.systemui.navbar.gestural",
+    "com.android.internal.systemui.navbar.threebutton",
+    "com.android.internal.systemui.navbar.transparent",
+    "com.android.keychain",
+    "com.android.localtransport",
+    "com.android.location.fused",
+    "com.android.managedprovisioning",
+    "com.android.microdroid.empty_payload",
+    "com.android.mms.service",
+    "com.android.mtp",
+    "com.android.musicfx",
+    "com.android.nfc",
+    "com.android.ons",
+    "com.android.pacprocessor",
+    "com.android.phone",
+    "com.android.phone.auto_generated_characteristics_rro",
+    "com.android.printspooler",
+    "com.android.providers.blockednumber",
+    "com.android.providers.calendar",
+    "com.android.providers.contactkeys",
+    "com.android.providers.contacts",
+    "com.android.providers.downloads",
+    "com.android.providers.downloads.ui",
+    "com.android.providers.media",
+    "com.android.providers.partnerbookmarks",
+    "com.android.providers.partnerbrowsercustomizations",
+    "com.android.providers.settings",
+    "com.android.providers.telephony",
+    "com.android.providers.telephony.auto_generated_characteristics_rro",
+    "com.android.providers.userdictionary",
+    "com.android.proxyhandler",
+    "com.android.role.notes.enabled",
+    "com.android.se",
+    "com.android.server.telecom",
+    "com.android.settings",
+    "com.android.settings.intelligence",
+    "com.android.settings.overlay",
+    "com.android.sharedstoragebackup",
+    "com.android.shell",
+    "com.android.soundpicker",
+    "com.android.storagemanager",
+    "com.android.systemui",
+    "com.android.systemui.accessibility.accessibilitymenu",
+    "com.android.theme.font.notoserifsource",
+    "com.android.traceur",
+    "com.android.vending",
+    "com.android.virtualization.terminal",
+    "com.android.virtualmachine.res",
+    "com.android.vpndialogs",
+    "com.android.wallpaper.livepicker",
+    "com.android.wallpaperbackup",
+    "com.android.wallpapercropper",
+    "com.android.wifi.mainline.resources.overlay",
+    "com.android.wifi.resources.overlay",
+    "com.aura.oobe.lenovo",
+    "com.debug.loggerui",
+    "com.dolby.daxservice",
+    "com.dolby.dolbyvisionservice",
+    "com.factory.mmigroup",
+    "com.google.ambient.streaming",
+    "com.google.android.accessibility.switchaccess",
+    "com.google.android.adservices.api",
+    "com.google.android.apps.carrier.carrierwifi",
+    "com.google.android.apps.docs",
+    "com.google.android.apps.kids.home",
+    "com.google.android.apps.maps",
+    "com.google.android.apps.mediahome.launcher",
+    "com.google.android.apps.messaging",
+    "com.google.android.apps.nbu.files",
+    "com.google.android.apps.photos",
+    "com.google.android.apps.restore",
+    "com.google.android.apps.safetyhub",
+    "com.google.android.apps.tachyon",
+    "com.google.android.apps.turbo",
+    "com.google.android.apps.wellbeing",
+    "com.google.android.apps.work.clouddpc",
+    "com.google.android.apps.youtube.music",
+    "com.google.android.apps.youtube.music.setupwizard",
+    "com.google.android.appsearch.apk",
+    "com.google.android.as",
+    "com.google.android.as.oss",
+    "com.google.android.calculator",
+    "com.google.android.calendar",
+    "com.google.android.captiveportallogin",
+    "com.google.android.cellbroadcastreceiver",
+    "com.google.android.cellbroadcastservice",
+    "com.google.android.configupdater",
+    "com.google.android.connectivity.resources",
+    "com.google.android.connectivity.resources.overlay",
+    "com.google.android.contacts",
+    "com.google.android.deskclock",
+    "com.google.android.documentsui",
+    "com.google.android.ext.services",
+    "com.google.android.ext.shared",
+    "com.google.android.federatedcompute",
+    "com.google.android.feedback",
+    "com.google.android.gm",
+    "com.google.android.gms",
+    "com.google.android.gms.location.history",
+    "com.google.android.gms.supervision",
+    "com.google.android.googlequicksearchbox",
+    "com.google.android.gsf",
+    "com.google.android.health.connect.backuprestore",
+    "com.google.android.healthconnect.controller",
+    "com.google.android.hotspot2.osulogin",
+    "com.google.android.inputmethod.latin",
+    "com.google.android.marvin.talkback",
+    "com.google.android.modulemetadata",
+    "com.google.android.networkstack",
+    "com.google.android.networkstack.overlay",
+    "com.google.android.networkstack.tethering",
+    "com.google.android.ondevicepersonalization.services",
+    "com.google.android.onetimeinitializer",
+    "com.google.android.overlay.gmsconfig.asi",
+    "com.google.android.overlay.gmsconfig.common",
+    "com.google.android.overlay.gmsconfig.comms.wifi",
+    "com.google.android.overlay.gmsconfig.geotz",
+    "com.google.android.overlay.gmsconfig.gsa",
+    "com.google.android.overlay.gmsconfig.personalsafety",
+    "com.google.android.overlay.gmsconfig.photos",
+    "com.google.android.overlay.gmsconfig.searchselector",
+    "com.google.android.overlay.modules.captiveportallogin.forframework",
+    "com.google.android.overlay.modules.documentsui",
+    "com.google.android.overlay.modules.ext.services",
+    "com.google.android.overlay.modules.healthfitness.forframework",
+    "com.google.android.overlay.modules.modulemetadata.forframework",
+    "com.google.android.overlay.modules.permissioncontroller",
+    "com.google.android.overlay.modules.permissioncontroller.forframework",
+    "com.google.android.packageinstaller",
+    "com.google.android.partnersetup",
+    "com.google.android.permissioncontroller",
+    "com.google.android.photopicker",
+    "com.google.android.printservice.recommendation",
+    "com.google.android.providers.media.module",
+    "com.google.android.rkpdapp",
+    "com.google.android.safetycenter.resources",
+    "com.google.android.sdksandbox",
+    "com.google.android.server.deviceconfig.resources",
+    "com.google.android.setupwizard",
+    "com.google.android.tag",
+    "com.google.android.tts",
+    "com.google.android.uwb.resources",
+    "com.google.android.verifier",
+    "com.google.android.verifier.overlay",
+    "com.google.android.videos",
+    "com.google.android.webview",
+    "com.google.android.wifi.dialog",
+    "com.google.android.wifi.resources",
+    "com.google.android.wifi.resources.overlay",
+    "com.google.android.youtube",
+    "com.google.mainline.adservices",
+    "com.google.mainline.telemetry",
+    "com.lenovo.EngineeringCode",
+    "com.lenovo.dsa",
+    "com.lenovo.idea_tab_pro",
+    "com.lenovo.lenovoprivacy",
+    "com.lenovo.lsf",
+    "com.lenovo.lsf.device",
+    "com.lenovo.ocpl",
+    "com.lenovo.ota",
+    "com.lenovo.penservice",
+    "com.lenovo.screensaver",
+    "com.lenovo.screensplit",
+    "com.lenovo.tbengine",
+    "com.lenovo.ue.device",
+    "com.lenovo.weathercenter",
+    "com.lgsi.android.overlay.common",
+    "com.lgsi.android.overlay.mssi",
+    "com.lgsi.android.overlay.special.framework",
+    "com.lgsi.android.overlay.special.systemui",
+    "com.lgsi.iconmask.overlay.arcrounded",
+    "com.lgsi.iconmask.overlay.circle",
+    "com.lgsi.iconmask.overlay.hexagon",
+    "com.lgsi.iconmask.overlay.pentagon",
+    "com.lgsi.iconmask.overlay.rhombus",
+    "com.lgsi.iconmask.overlay.roundedsquare",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.large",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.small",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.xsmall",
+    "com.lgsi.iconpack.overlayable",
+    "com.lgsi.providers.settings.overlay",
+    "com.lmsa.app.lmsapad",
+    "com.mediatek",
+    "com.mediatek.FrameworkResOverlayExt",
+    "com.mediatek.MtkSettingsResOverlay",
+    "com.mediatek.SettingsProviderResOverlay",
+    "com.mediatek.atmwifimeta",
+    "com.mediatek.batterywarning",
+    "com.mediatek.callrecorder",
+    "com.mediatek.cellbroadcastuiresoverlay",
+    "com.mediatek.datachannel.service",
+    "com.mediatek.frameworkresoverlay",
+    "com.mediatek.gbaservice",
+    "com.mediatek.ims",
+    "com.mediatek.lbs.em2.ui",
+    "com.mediatek.location.lppe.main",
+    "com.mediatek.location.mtkgeofence",
+    "com.mediatek.mdmconfig",
+    "com.mediatek.mdmlsample",
+    "com.mediatek.miravision.ui",
+    "com.mediatek.mt6897.gamedriver",
+    "com.mediatek.networkstack.gooverlay",
+    "com.mediatek.networkstack.nongooverlay",
+    "com.mediatek.networkstack.overlay",
+    "com.mediatek.networkstack.tethering.googleoverlay",
+    "com.mediatek.networkstack.tethering.overlay",
+    "com.mediatek.omacp",
+    "com.mediatek.simprocessor",
+    "com.mediatek.smartratswitch.service",
+    "com.mediatek.voicecommand",
+    "com.mediatek.voiceunlock",
+    "com.mediatek.wifi.system.mainline.resources.overlay",
+    "com.mediatek.wifi.system.resources.overlay",
+    "com.motorola.android.providers.settings",
+    "com.motorola.demo",
+    "com.motorola.mobiledesktop",
+    "com.motorola.mobiledesktop.core",
+    "com.tblenovo.center",
+    "com.tblenovo.lenovowhatsnew",
+    "com.tblenovo.setup",
+    "com.tblenovo.tabpushout",
+    "com.tblenovo.ue.config",
+    "com.tbsmart.levision",
+    "com.tencent.soter.soterserver",
+    "com.trustonic.teeservice",
+    "com.zui.SecretCode",
+    "com.zui.ai.aiservice",
+    "com.zui.ai.lens",
+    "com.zui.android.overlay.common",
+    "com.zui.android.overlay.product",
+    "com.zui.camera",
+    "com.zui.camera.assistant",
+    "com.zui.camera.qr",
+    "com.zui.desktoplauncher",
+    "com.zui.dynamic.color.overlay",
+    "com.zui.freeform.sidebar",
+    "com.zui.homesettings",
+    "com.zui.keyboardupdate",
+    "com.zui.keyboardupdate.olympia",
+    "com.zui.launcher",
+    "com.zui.pengen",
+    "com.zui.pp",
+    "com.zui.resolver",
+    "com.zui.theme.settings",
+    "com.zui.theme.settings.overlay.blue",
+    "com.zui.theme.settings.overlay.golden",
+    "com.zui.theme.settings.overlay.grace",
+    "com.zui.theme.settings.overlay.interstellartravel",
+    "com.zui.theme.settings.overlay.lime",
+    "com.zui.theme.settings.overlay.magiccolortimemirror",
+    "com.zui.theme.settings.overlay.mostbeautiful",
+    "com.zui.theme.settings.overlay.paintingr",
+    "com.zui.theme.settings.overlay.pink",
+    "com.zui.theme.settings.overlay.softlighttransparency",
+    "com.zui.theme.settings.overlay.tabui",
+    "com.zui.theme.settings.overlay.thin",
+    "com.zui.themes.provider",
+    "com.zui.udevice",
+    "com.zui.wallpapersetting",
+    "com.zui.wifip2p",
+    "com.zuisdk",
+    "org.ifaa.aidl.manager"
+  ],
+  "third": [
+    "com.example.notes",
+    "com.example.game",
+    "com.example.a11yhelper",
+    "com.example.browser",
+    "com.example.vpnclient"
+  ],
+  "packages": [
+    "android",
+    "android.auto_generated_characteristics_rro",
+    "android.auto_generated_rro_product__",
+    "android.autoinstalls.config.Lenovo.tablet",
+    "com.android.DeviceAsWebcam",
+    "com.android.avatarpicker",
+    "com.android.backupconfirm",
+    "com.android.bips",
+    "com.android.bluetooth",
+    "com.android.bluetoothmidiservice",
+    "com.android.bookmarkprovider",
+    "com.android.calllogbackup",
+    "com.android.cameraextensions",
+    "com.android.carrierconfig",
+    "com.android.carrierdefaultapp",
+    "com.android.cellbroadcastreceiver",
+    "com.android.certinstaller",
+    "com.android.chrome",
+    "com.android.companiondevicemanager",
+    "com.android.companiondevicemanager.auto_generated_characteristics_rro",
+    "com.android.compos.payload",
+    "com.android.credentialmanager",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim",
+    "com.android.devicediagnostics",
+    "com.android.devicelockcontroller",
+    "com.android.dreams.basic",
+    "com.android.dynsystem",
+    "com.android.emergency",
+    "com.android.euicc",
+    "com.android.externalstorage",
+    "com.android.htmlviewer",
+    "com.android.imsserviceentitlement",
+    "com.android.inputdevices",
+    "com.android.internal.display.cutout.emulation.corner",
+    "com.android.internal.display.cutout.emulation.double",
+    "com.android.internal.display.cutout.emulation.hole",
+    "com.android.internal.display.cutout.emulation.tall",
+    "com.android.internal.display.cutout.emulation.waterfall",
+    "com.android.internal.systemui.navbar.gestural",
+    "com.android.internal.systemui.navbar.threebutton",
+    "com.android.internal.systemui.navbar.transparent",
+    "com.android.keychain",
+    "com.android.localtransport",
+    "com.android.location.fused",
+    "com.android.managedprovisioning",
+    "com.android.microdroid.empty_payload",
+    "com.android.mms.service",
+    "com.android.mtp",
+    "com.android.musicfx",
+    "com.android.nfc",
+    "com.android.ons",
+    "com.android.pacprocessor",
+    "com.android.phone",
+    "com.android.phone.auto_generated_characteristics_rro",
+    "com.android.printspooler",
+    "com.android.providers.blockednumber",
+    "com.android.providers.calendar",
+    "com.android.providers.contactkeys",
+    "com.android.providers.contacts",
+    "com.android.providers.downloads",
+    "com.android.providers.downloads.ui",
+    "com.android.providers.media",
+    "com.android.providers.partnerbookmarks",
+    "com.android.providers.partnerbrowsercustomizations",
+    "com.android.providers.settings",
+    "com.android.providers.telephony",
+    "com.android.providers.telephony.auto_generated_characteristics_rro",
+    "com.android.providers.userdictionary",
+    "com.android.proxyhandler",
+    "com.android.role.notes.enabled",
+    "com.android.se",
+    "com.android.server.telecom",
+    "com.android.settings",
+    "com.android.settings.intelligence",
+    "com.android.settings.overlay",
+    "com.android.sharedstoragebackup",
+    "com.android.shell",
+    "com.android.soundpicker",
+    "com.android.storagemanager",
+    "com.android.systemui",
+    "com.android.systemui.accessibility.accessibilitymenu",
+    "com.android.theme.font.notoserifsource",
+    "com.android.traceur",
+    "com.android.vending",
+    "com.android.virtualization.terminal",
+    "com.android.virtualmachine.res",
+    "com.android.vpndialogs",
+    "com.android.wallpaper.livepicker",
+    "com.android.wallpaperbackup",
+    "com.android.wallpapercropper",
+    "com.android.wifi.mainline.resources.overlay",
+    "com.android.wifi.resources.overlay",
+    "com.aura.oobe.lenovo",
+    "com.debug.loggerui",
+    "com.dolby.daxservice",
+    "com.dolby.dolbyvisionservice",
+    "com.example.a11yhelper",
+    "com.example.browser",
+    "com.example.game",
+    "com.example.notes",
+    "com.example.vpnclient",
+    "com.factory.mmigroup",
+    "com.google.ambient.streaming",
+    "com.google.android.accessibility.switchaccess",
+    "com.google.android.adservices.api",
+    "com.google.android.apps.carrier.carrierwifi",
+    "com.google.android.apps.docs",
+    "com.google.android.apps.kids.home",
+    "com.google.android.apps.maps",
+    "com.google.android.apps.mediahome.launcher",
+    "com.google.android.apps.messaging",
+    "com.google.android.apps.nbu.files",
+    "com.google.android.apps.photos",
+    "com.google.android.apps.restore",
+    "com.google.android.apps.safetyhub",
+    "com.google.android.apps.tachyon",
+    "com.google.android.apps.turbo",
+    "com.google.android.apps.wellbeing",
+    "com.google.android.apps.work.clouddpc",
+    "com.google.android.apps.youtube.music",
+    "com.google.android.apps.youtube.music.setupwizard",
+    "com.google.android.appsearch.apk",
+    "com.google.android.as",
+    "com.google.android.as.oss",
+    "com.google.android.calculator",
+    "com.google.android.calendar",
+    "com.google.android.captiveportallogin",
+    "com.google.android.cellbroadcastreceiver",
+    "com.google.android.cellbroadcastservice",
+    "com.google.android.configupdater",
+    "com.google.android.connectivity.resources",
+    "com.google.android.connectivity.resources.overlay",
+    "com.google.android.contacts",
+    "com.google.android.deskclock",
+    "com.google.android.documentsui",
+    "com.google.android.ext.services",
+    "com.google.android.ext.shared",
+    "com.google.android.federatedcompute",
+    "com.google.android.feedback",
+    "com.google.android.gm",
+    "com.google.android.gms",
+    "com.google.android.gms.location.history",
+    "com.google.android.gms.supervision",
+    "com.google.android.googlequicksearchbox",
+    "com.google.android.gsf",
+    "com.google.android.health.connect.backuprestore",
+    "com.google.android.healthconnect.controller",
+    "com.google.android.hotspot2.osulogin",
+    "com.google.android.inputmethod.latin",
+    "com.google.android.marvin.talkback",
+    "com.google.android.modulemetadata",
+    "com.google.android.networkstack",
+    "com.google.android.networkstack.overlay",
+    "com.google.android.networkstack.tethering",
+    "com.google.android.ondevicepersonalization.services",
+    "com.google.android.onetimeinitializer",
+    "com.google.android.overlay.gmsconfig.asi",
+    "com.google.android.overlay.gmsconfig.common",
+    "com.google.android.overlay.gmsconfig.comms.wifi",
+    "com.google.android.overlay.gmsconfig.geotz",
+    "com.google.android.overlay.gmsconfig.gsa",
+    "com.google.android.overlay.gmsconfig.personalsafety",
+    "com.google.android.overlay.gmsconfig.photos",
+    "com.google.android.overlay.gmsconfig.searchselector",
+    "com.google.android.overlay.modules.captiveportallogin.forframework",
+    "com.google.android.overlay.modules.documentsui",
+    "com.google.android.overlay.modules.ext.services",
+    "com.google.android.overlay.modules.healthfitness.forframework",
+    "com.google.android.overlay.modules.modulemetadata.forframework",
+    "com.google.android.overlay.modules.permissioncontroller",
+    "com.google.android.overlay.modules.permissioncontroller.forframework",
+    "com.google.android.packageinstaller",
+    "com.google.android.partnersetup",
+    "com.google.android.permissioncontroller",
+    "com.google.android.photopicker",
+    "com.google.android.printservice.recommendation",
+    "com.google.android.providers.media.module",
+    "com.google.android.rkpdapp",
+    "com.google.android.safetycenter.resources",
+    "com.google.android.sdksandbox",
+    "com.google.android.server.deviceconfig.resources",
+    "com.google.android.setupwizard",
+    "com.google.android.tag",
+    "com.google.android.tts",
+    "com.google.android.uwb.resources",
+    "com.google.android.verifier",
+    "com.google.android.verifier.overlay",
+    "com.google.android.videos",
+    "com.google.android.webview",
+    "com.google.android.wifi.dialog",
+    "com.google.android.wifi.resources",
+    "com.google.android.wifi.resources.overlay",
+    "com.google.android.youtube",
+    "com.google.mainline.adservices",
+    "com.google.mainline.telemetry",
+    "com.lenovo.EngineeringCode",
+    "com.lenovo.dsa",
+    "com.lenovo.idea_tab_pro",
+    "com.lenovo.lenovoprivacy",
+    "com.lenovo.lsf",
+    "com.lenovo.lsf.device",
+    "com.lenovo.ocpl",
+    "com.lenovo.ota",
+    "com.lenovo.penservice",
+    "com.lenovo.screensaver",
+    "com.lenovo.screensplit",
+    "com.lenovo.tbengine",
+    "com.lenovo.ue.device",
+    "com.lenovo.weathercenter",
+    "com.lgsi.android.overlay.common",
+    "com.lgsi.android.overlay.mssi",
+    "com.lgsi.android.overlay.special.framework",
+    "com.lgsi.android.overlay.special.systemui",
+    "com.lgsi.iconmask.overlay.arcrounded",
+    "com.lgsi.iconmask.overlay.circle",
+    "com.lgsi.iconmask.overlay.hexagon",
+    "com.lgsi.iconmask.overlay.pentagon",
+    "com.lgsi.iconmask.overlay.rhombus",
+    "com.lgsi.iconmask.overlay.roundedsquare",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.large",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.small",
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.xsmall",
+    "com.lgsi.iconpack.overlayable",
+    "com.lgsi.providers.settings.overlay",
+    "com.lmsa.app.lmsapad",
+    "com.mediatek",
+    "com.mediatek.FrameworkResOverlayExt",
+    "com.mediatek.MtkSettingsResOverlay",
+    "com.mediatek.SettingsProviderResOverlay",
+    "com.mediatek.atmwifimeta",
+    "com.mediatek.batterywarning",
+    "com.mediatek.callrecorder",
+    "com.mediatek.cellbroadcastuiresoverlay",
+    "com.mediatek.datachannel.service",
+    "com.mediatek.frameworkresoverlay",
+    "com.mediatek.gbaservice",
+    "com.mediatek.ims",
+    "com.mediatek.lbs.em2.ui",
+    "com.mediatek.location.lppe.main",
+    "com.mediatek.location.mtkgeofence",
+    "com.mediatek.mdmconfig",
+    "com.mediatek.mdmlsample",
+    "com.mediatek.miravision.ui",
+    "com.mediatek.mt6897.gamedriver",
+    "com.mediatek.networkstack.gooverlay",
+    "com.mediatek.networkstack.nongooverlay",
+    "com.mediatek.networkstack.overlay",
+    "com.mediatek.networkstack.tethering.googleoverlay",
+    "com.mediatek.networkstack.tethering.overlay",
+    "com.mediatek.omacp",
+    "com.mediatek.simprocessor",
+    "com.mediatek.smartratswitch.service",
+    "com.mediatek.voicecommand",
+    "com.mediatek.voiceunlock",
+    "com.mediatek.wifi.system.mainline.resources.overlay",
+    "com.mediatek.wifi.system.resources.overlay",
+    "com.motorola.android.providers.settings",
+    "com.motorola.demo",
+    "com.motorola.mobiledesktop",
+    "com.motorola.mobiledesktop.core",
+    "com.tblenovo.center",
+    "com.tblenovo.lenovowhatsnew",
+    "com.tblenovo.setup",
+    "com.tblenovo.tabpushout",
+    "com.tblenovo.ue.config",
+    "com.tbsmart.levision",
+    "com.tencent.soter.soterserver",
+    "com.trustonic.teeservice",
+    "com.zui.SecretCode",
+    "com.zui.ai.aiservice",
+    "com.zui.ai.lens",
+    "com.zui.android.overlay.common",
+    "com.zui.android.overlay.product",
+    "com.zui.camera",
+    "com.zui.camera.assistant",
+    "com.zui.camera.qr",
+    "com.zui.desktoplauncher",
+    "com.zui.dynamic.color.overlay",
+    "com.zui.freeform.sidebar",
+    "com.zui.homesettings",
+    "com.zui.keyboardupdate",
+    "com.zui.keyboardupdate.olympia",
+    "com.zui.launcher",
+    "com.zui.pengen",
+    "com.zui.pp",
+    "com.zui.resolver",
+    "com.zui.theme.settings",
+    "com.zui.theme.settings.overlay.blue",
+    "com.zui.theme.settings.overlay.golden",
+    "com.zui.theme.settings.overlay.grace",
+    "com.zui.theme.settings.overlay.interstellartravel",
+    "com.zui.theme.settings.overlay.lime",
+    "com.zui.theme.settings.overlay.magiccolortimemirror",
+    "com.zui.theme.settings.overlay.mostbeautiful",
+    "com.zui.theme.settings.overlay.paintingr",
+    "com.zui.theme.settings.overlay.pink",
+    "com.zui.theme.settings.overlay.softlighttransparency",
+    "com.zui.theme.settings.overlay.tabui",
+    "com.zui.theme.settings.overlay.thin",
+    "com.zui.themes.provider",
+    "com.zui.udevice",
+    "com.zui.wallpapersetting",
+    "com.zui.wifip2p",
+    "com.zuisdk",
+    "org.ifaa.aidl.manager"
+  ],
+  "package_meta": {
+    "android.auto_generated_characteristics_rro": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/android.auto_generated_characteristics_rro"
+    },
+    "android.auto_generated_rro_product__": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/android.auto_generated_rro_product__"
+    },
+    "android.autoinstalls.config.Lenovo.tablet": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/android.autoinstalls.config.Lenovo.tablet"
+    },
+    "android": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 1000,
+      "code_path": "/system/app/android"
+    },
+    "com.android.DeviceAsWebcam": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.DeviceAsWebcam"
+    },
+    "com.android.avatarpicker": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.avatarpicker"
+    },
+    "com.android.backupconfirm": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.backupconfirm"
+    },
+    "com.android.bips": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.bips"
+    },
+    "com.android.bluetoothmidiservice": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.bluetoothmidiservice"
+    },
+    "com.android.bluetooth": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.bluetooth/app"
+    },
+    "com.android.bookmarkprovider": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.bookmarkprovider"
+    },
+    "com.android.calllogbackup": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.calllogbackup"
+    },
+    "com.android.cameraextensions": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.cameraextensions"
+    },
+    "com.android.carrierconfig": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.carrierconfig"
+    },
+    "com.android.carrierdefaultapp": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.carrierdefaultapp"
+    },
+    "com.android.cellbroadcastreceiver": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.cellbroadcastreceiver"
+    },
+    "com.android.certinstaller": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.certinstaller"
+    },
+    "com.android.chrome": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.android.chrome"
+    },
+    "com.android.companiondevicemanager.auto_generated_characteristics_rro": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.companiondevicemanager.auto_generated_characteristics_rro"
+    },
+    "com.android.companiondevicemanager": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.companiondevicemanager"
+    },
+    "com.android.compos.payload": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.compos.payload/app"
+    },
+    "com.android.credentialmanager": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.credentialmanager"
+    },
+    "com.android.cts.ctsshim": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.cts.ctsshim/app"
+    },
+    "com.android.cts.priv.ctsshim": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.cts.priv.ctsshim/app"
+    },
+    "com.android.devicediagnostics": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.devicediagnostics"
+    },
+    "com.android.devicelockcontroller": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.devicelockcontroller/app"
+    },
+    "com.android.dreams.basic": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.dreams.basic"
+    },
+    "com.android.dynsystem": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.dynsystem"
+    },
+    "com.android.emergency": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.emergency"
+    },
+    "com.android.euicc": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.euicc"
+    },
+    "com.android.externalstorage": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.externalstorage"
+    },
+    "com.android.htmlviewer": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.htmlviewer"
+    },
+    "com.android.imsserviceentitlement": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.imsserviceentitlement"
+    },
+    "com.android.inputdevices": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.inputdevices"
+    },
+    "com.android.internal.display.cutout.emulation.corner": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.display.cutout.emulation.corner"
+    },
+    "com.android.internal.display.cutout.emulation.double": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.display.cutout.emulation.double"
+    },
+    "com.android.internal.display.cutout.emulation.hole": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.display.cutout.emulation.hole"
+    },
+    "com.android.internal.display.cutout.emulation.tall": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.display.cutout.emulation.tall"
+    },
+    "com.android.internal.display.cutout.emulation.waterfall": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.display.cutout.emulation.waterfall"
+    },
+    "com.android.internal.systemui.navbar.gestural": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.systemui.navbar.gestural"
+    },
+    "com.android.internal.systemui.navbar.threebutton": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.systemui.navbar.threebutton"
+    },
+    "com.android.internal.systemui.navbar.transparent": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.internal.systemui.navbar.transparent"
+    },
+    "com.android.keychain": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.keychain"
+    },
+    "com.android.localtransport": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.localtransport"
+    },
+    "com.android.location.fused": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.location.fused"
+    },
+    "com.android.managedprovisioning": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.managedprovisioning"
+    },
+    "com.android.microdroid.empty_payload": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.microdroid.empty_payload/app"
+    },
+    "com.android.mms.service": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.mms.service"
+    },
+    "com.android.mtp": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.mtp"
+    },
+    "com.android.musicfx": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.musicfx"
+    },
+    "com.android.nfc": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.nfc/app"
+    },
+    "com.android.ons": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.ons"
+    },
+    "com.android.pacprocessor": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.pacprocessor"
+    },
+    "com.android.phone.auto_generated_characteristics_rro": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.phone.auto_generated_characteristics_rro"
+    },
+    "com.android.phone": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 1000,
+      "code_path": "/system/app/com.android.phone"
+    },
+    "com.android.printspooler": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.printspooler"
+    },
+    "com.android.providers.blockednumber": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.blockednumber"
+    },
+    "com.android.providers.calendar": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.calendar"
+    },
+    "com.android.providers.contactkeys": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.contactkeys"
+    },
+    "com.android.providers.contacts": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.contacts"
+    },
+    "com.android.providers.downloads.ui": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.downloads.ui"
+    },
+    "com.android.providers.downloads": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.downloads"
+    },
+    "com.android.providers.media": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.media"
+    },
+    "com.android.providers.partnerbookmarks": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.partnerbookmarks"
+    },
+    "com.android.providers.partnerbrowsercustomizations": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.partnerbrowsercustomizations"
+    },
+    "com.android.providers.settings": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.providers.settings"
+    },
+    "com.android.providers.telephony.auto_generated_characteristics_rro": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.providers.telephony.auto_generated_characteristics_rro"
+    },
+    "com.android.providers.telephony": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.telephony"
+    },
+    "com.android.providers.userdictionary": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.providers.userdictionary"
+    },
+    "com.android.proxyhandler": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.proxyhandler"
+    },
+    "com.android.role.notes.enabled": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.role.notes.enabled"
+    },
+    "com.android.server.telecom": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.server.telecom"
+    },
+    "com.android.settings.intelligence": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.settings.intelligence"
+    },
+    "com.android.settings.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.settings.overlay"
+    },
+    "com.android.settings": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 1000,
+      "code_path": "/system/app/com.android.settings"
+    },
+    "com.android.se": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.se"
+    },
+    "com.android.sharedstoragebackup": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.sharedstoragebackup"
+    },
+    "com.android.shell": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.shell"
+    },
+    "com.android.soundpicker": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.soundpicker"
+    },
+    "com.android.storagemanager": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.storagemanager"
+    },
+    "com.android.systemui.accessibility.accessibilitymenu": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.systemui.accessibility.accessibilitymenu"
+    },
+    "com.android.systemui": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 1000,
+      "code_path": "/system_ext/app/com.android.systemui"
+    },
+    "com.android.theme.font.notoserifsource": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.theme.font.notoserifsource"
+    },
+    "com.android.traceur": {
+      "partition": "system",
+      "persistent": true,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.traceur"
+    },
+    "com.android.vending": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.android.vending"
+    },
+    "com.android.virtualization.terminal": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.virtualization.terminal/app"
+    },
+    "com.android.virtualmachine.res": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.android.virtualmachine.res/app"
+    },
+    "com.android.vpndialogs": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.vpndialogs"
+    },
+    "com.android.wallpaper.livepicker": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.wallpaper.livepicker"
+    },
+    "com.android.wallpaperbackup": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.android.wallpaperbackup"
+    },
+    "com.android.wallpapercropper": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.android.wallpapercropper"
+    },
+    "com.android.wifi.mainline.resources.overlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.android.wifi.mainline.resources.overlay"
+    },
+    "com.android.wifi.resources.overlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.android.wifi.resources.overlay"
+    },
+    "com.aura.oobe.lenovo": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.aura.oobe.lenovo"
+    },
+    "com.debug.loggerui": {
+      "partition": "system_ext",
+      "persistent": true,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.debug.loggerui"
+    },
+    "com.dolby.daxservice": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.dolby.daxservice"
+    },
+    "com.dolby.dolbyvisionservice": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.dolby.dolbyvisionservice"
+    },
+    "com.factory.mmigroup": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "android.uid.system",
+      "user_id": 1000,
+      "code_path": "/system/app/com.factory.mmigroup"
+    },
+    "com.google.ambient.streaming": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.ambient.streaming"
+    },
+    "com.google.android.accessibility.switchaccess": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.accessibility.switchaccess"
+    },
+    "com.google.android.adservices.api": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.adservices.api/app"
+    },
+    "com.google.android.apps.carrier.carrierwifi": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.apps.carrier.carrierwifi"
+    },
+    "com.google.android.apps.docs": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.docs"
+    },
+    "com.google.android.apps.kids.home": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.kids.home"
+    },
+    "com.google.android.apps.maps": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.maps"
+    },
+    "com.google.android.apps.mediahome.launcher": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.mediahome.launcher"
+    },
+    "com.google.android.apps.messaging": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.messaging"
+    },
+    "com.google.android.apps.nbu.files": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.nbu.files"
+    },
+    "com.google.android.apps.photos": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.photos"
+    },
+    "com.google.android.apps.restore": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.restore"
+    },
+    "com.google.android.apps.safetyhub": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.apps.safetyhub"
+    },
+    "com.google.android.apps.tachyon": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.tachyon"
+    },
+    "com.google.android.apps.turbo": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.apps.turbo"
+    },
+    "com.google.android.apps.wellbeing": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.wellbeing"
+    },
+    "com.google.android.apps.work.clouddpc": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.apps.work.clouddpc"
+    },
+    "com.google.android.apps.youtube.music.setupwizard": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.apps.youtube.music.setupwizard"
+    },
+    "com.google.android.apps.youtube.music": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.apps.youtube.music"
+    },
+    "com.google.android.appsearch.apk": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.appsearch.apk/app"
+    },
+    "com.google.android.as.oss": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.as.oss"
+    },
+    "com.google.android.as": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.as"
+    },
+    "com.google.android.calculator": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.calculator"
+    },
+    "com.google.android.calendar": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.calendar"
+    },
+    "com.google.android.captiveportallogin": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.captiveportallogin"
+    },
+    "com.google.android.cellbroadcastreceiver": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.cellbroadcastreceiver/app"
+    },
+    "com.google.android.cellbroadcastservice": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.cellbroadcastservice/app"
+    },
+    "com.google.android.configupdater": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.configupdater"
+    },
+    "com.google.android.connectivity.resources.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.connectivity.resources.overlay"
+    },
+    "com.google.android.connectivity.resources": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.connectivity.resources/app"
+    },
+    "com.google.android.contacts": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.contacts"
+    },
+    "com.google.android.deskclock": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.deskclock"
+    },
+    "com.google.android.documentsui": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.documentsui"
+    },
+    "com.google.android.ext.services": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.ext.services/app"
+    },
+    "com.google.android.ext.shared": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.ext.shared"
+    },
+    "com.google.android.federatedcompute": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.federatedcompute/app"
+    },
+    "com.google.android.feedback": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.google.android.feedback"
+    },
+    "com.google.android.gms.location.history": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.gms.location.history"
+    },
+    "com.google.android.gms.supervision": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.gms.supervision"
+    },
+    "com.google.android.gms": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.gms"
+    },
+    "com.google.android.gm": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.gm"
+    },
+    "com.google.android.googlequicksearchbox": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.googlequicksearchbox"
+    },
+    "com.google.android.gsf": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.google.android.gsf"
+    },
+    "com.google.android.health.connect.backuprestore": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.health.connect.backuprestore/app"
+    },
+    "com.google.android.healthconnect.controller": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.healthconnect.controller/app"
+    },
+    "com.google.android.hotspot2.osulogin": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.hotspot2.osulogin/app"
+    },
+    "com.google.android.inputmethod.latin": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.inputmethod.latin"
+    },
+    "com.google.android.marvin.talkback": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.marvin.talkback"
+    },
+    "com.google.android.modulemetadata": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.modulemetadata"
+    },
+    "com.google.android.networkstack.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.networkstack.overlay"
+    },
+    "com.google.android.networkstack.tethering": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.networkstack.tethering/app"
+    },
+    "com.google.android.networkstack": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.networkstack"
+    },
+    "com.google.android.ondevicepersonalization.services": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.ondevicepersonalization.services/app"
+    },
+    "com.google.android.onetimeinitializer": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.onetimeinitializer"
+    },
+    "com.google.android.overlay.gmsconfig.asi": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.asi"
+    },
+    "com.google.android.overlay.gmsconfig.common": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.common"
+    },
+    "com.google.android.overlay.gmsconfig.comms.wifi": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.comms.wifi"
+    },
+    "com.google.android.overlay.gmsconfig.geotz": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.geotz"
+    },
+    "com.google.android.overlay.gmsconfig.gsa": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.gsa"
+    },
+    "com.google.android.overlay.gmsconfig.personalsafety": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.personalsafety"
+    },
+    "com.google.android.overlay.gmsconfig.photos": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.photos"
+    },
+    "com.google.android.overlay.gmsconfig.searchselector": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.gmsconfig.searchselector"
+    },
+    "com.google.android.overlay.modules.captiveportallogin.forframework": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.captiveportallogin.forframework"
+    },
+    "com.google.android.overlay.modules.documentsui": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.documentsui"
+    },
+    "com.google.android.overlay.modules.ext.services": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.ext.services"
+    },
+    "com.google.android.overlay.modules.healthfitness.forframework": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.healthfitness.forframework"
+    },
+    "com.google.android.overlay.modules.modulemetadata.forframework": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.modulemetadata.forframework"
+    },
+    "com.google.android.overlay.modules.permissioncontroller.forframework": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.permissioncontroller.forframework"
+    },
+    "com.google.android.overlay.modules.permissioncontroller": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.overlay.modules.permissioncontroller"
+    },
+    "com.google.android.packageinstaller": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.packageinstaller"
+    },
+    "com.google.android.partnersetup": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.partnersetup"
+    },
+    "com.google.android.permissioncontroller": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.permissioncontroller/app"
+    },
+    "com.google.android.photopicker": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.photopicker/app"
+    },
+    "com.google.android.printservice.recommendation": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.printservice.recommendation"
+    },
+    "com.google.android.providers.media.module": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.providers.media.module/app"
+    },
+    "com.google.android.rkpdapp": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.rkpdapp/app"
+    },
+    "com.google.android.safetycenter.resources": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.safetycenter.resources/app"
+    },
+    "com.google.android.sdksandbox": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.sdksandbox/app"
+    },
+    "com.google.android.server.deviceconfig.resources": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.server.deviceconfig.resources/app"
+    },
+    "com.google.android.setupwizard": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.google.android.setupwizard"
+    },
+    "com.google.android.tag": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.google.android.tag"
+    },
+    "com.google.android.tts": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.tts"
+    },
+    "com.google.android.uwb.resources": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.uwb.resources/app"
+    },
+    "com.google.android.verifier.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.verifier.overlay"
+    },
+    "com.google.android.verifier": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.verifier"
+    },
+    "com.google.android.videos": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.videos"
+    },
+    "com.google.android.webview": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.webview"
+    },
+    "com.google.android.wifi.dialog": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.wifi.dialog/app"
+    },
+    "com.google.android.wifi.resources.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.android.wifi.resources.overlay"
+    },
+    "com.google.android.wifi.resources": {
+      "partition": "apex",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10000,
+      "code_path": "/apex/com.google.android.wifi.resources/app"
+    },
+    "com.google.android.youtube": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.google.android.youtube"
+    },
+    "com.google.mainline.adservices": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.mainline.adservices"
+    },
+    "com.google.mainline.telemetry": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.google.mainline.telemetry"
+    },
+    "com.lenovo.EngineeringCode": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.EngineeringCode"
+    },
+    "com.lenovo.dsa": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.dsa"
+    },
+    "com.lenovo.idea_tab_pro": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.idea_tab_pro"
+    },
+    "com.lenovo.lenovoprivacy": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.lenovoprivacy"
+    },
+    "com.lenovo.lsf.device": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.lsf.device"
+    },
+    "com.lenovo.lsf": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.lsf"
+    },
+    "com.lenovo.ocpl": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.ocpl"
+    },
+    "com.lenovo.ota": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.ota"
+    },
+    "com.lenovo.penservice": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.penservice"
+    },
+    "com.lenovo.screensaver": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.screensaver"
+    },
+    "com.lenovo.screensplit": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.screensplit"
+    },
+    "com.lenovo.tbengine": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.tbengine"
+    },
+    "com.lenovo.ue.device": {
+      "partition": "system",
+      "persistent": true,
+      "shared_uid": "android.uid.system",
+      "user_id": 1000,
+      "code_path": "/system/app/com.lenovo.ue.device"
+    },
+    "com.lenovo.weathercenter": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lenovo.weathercenter"
+    },
+    "com.lgsi.android.overlay.common": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.android.overlay.common"
+    },
+    "com.lgsi.android.overlay.mssi": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.android.overlay.mssi"
+    },
+    "com.lgsi.android.overlay.special.framework": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.android.overlay.special.framework"
+    },
+    "com.lgsi.android.overlay.special.systemui": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.android.overlay.special.systemui"
+    },
+    "com.lgsi.iconmask.overlay.arcrounded": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.arcrounded"
+    },
+    "com.lgsi.iconmask.overlay.circle": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.circle"
+    },
+    "com.lgsi.iconmask.overlay.hexagon": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.hexagon"
+    },
+    "com.lgsi.iconmask.overlay.pentagon": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.pentagon"
+    },
+    "com.lgsi.iconmask.overlay.rhombus": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.rhombus"
+    },
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.large": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.roundedsquare.radius.large"
+    },
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.small": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.roundedsquare.radius.small"
+    },
+    "com.lgsi.iconmask.overlay.roundedsquare.radius.xsmall": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.roundedsquare.radius.xsmall"
+    },
+    "com.lgsi.iconmask.overlay.roundedsquare": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.iconmask.overlay.roundedsquare"
+    },
+    "com.lgsi.iconpack.overlayable": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.lgsi.iconpack.overlayable"
+    },
+    "com.lgsi.providers.settings.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lgsi.providers.settings.overlay"
+    },
+    "com.lmsa.app.lmsapad": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.lmsa.app.lmsapad"
+    },
+    "com.mediatek.FrameworkResOverlayExt": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.FrameworkResOverlayExt"
+    },
+    "com.mediatek.MtkSettingsResOverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.MtkSettingsResOverlay"
+    },
+    "com.mediatek.SettingsProviderResOverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.SettingsProviderResOverlay"
+    },
+    "com.mediatek.atmwifimeta": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.atmwifimeta"
+    },
+    "com.mediatek.batterywarning": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.batterywarning"
+    },
+    "com.mediatek.callrecorder": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.callrecorder"
+    },
+    "com.mediatek.cellbroadcastuiresoverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.cellbroadcastuiresoverlay"
+    },
+    "com.mediatek.datachannel.service": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.datachannel.service"
+    },
+    "com.mediatek.frameworkresoverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.frameworkresoverlay"
+    },
+    "com.mediatek.gbaservice": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.gbaservice"
+    },
+    "com.mediatek.ims": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.ims"
+    },
+    "com.mediatek.lbs.em2.ui": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.lbs.em2.ui"
+    },
+    "com.mediatek.location.lppe.main": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.location.lppe.main"
+    },
+    "com.mediatek.location.mtkgeofence": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.location.mtkgeofence"
+    },
+    "com.mediatek.mdmconfig": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.mdmconfig"
+    },
+    "com.mediatek.mdmlsample": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.mdmlsample"
+    },
+    "com.mediatek.miravision.ui": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.miravision.ui"
+    },
+    "com.mediatek.mt6897.gamedriver": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.mt6897.gamedriver"
+    },
+    "com.mediatek.networkstack.gooverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.networkstack.gooverlay"
+    },
+    "com.mediatek.networkstack.nongooverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.networkstack.nongooverlay"
+    },
+    "com.mediatek.networkstack.overlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.networkstack.overlay"
+    },
+    "com.mediatek.networkstack.tethering.googleoverlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.networkstack.tethering.googleoverlay"
+    },
+    "com.mediatek.networkstack.tethering.overlay": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.mediatek.networkstack.tethering.overlay"
+    },
+    "com.mediatek.omacp": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.omacp"
+    },
+    "com.mediatek.simprocessor": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.simprocessor"
+    },
+    "com.mediatek.smartratswitch.service": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.smartratswitch.service"
+    },
+    "com.mediatek.voicecommand": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.voicecommand"
+    },
+    "com.mediatek.voiceunlock": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek.voiceunlock"
+    },
+    "com.mediatek.wifi.system.mainline.resources.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.mediatek.wifi.system.mainline.resources.overlay"
+    },
+    "com.mediatek.wifi.system.resources.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.mediatek.wifi.system.resources.overlay"
+    },
+    "com.mediatek": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.mediatek"
+    },
+    "com.motorola.android.providers.settings": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.motorola.android.providers.settings"
+    },
+    "com.motorola.demo": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.motorola.demo"
+    },
+    "com.motorola.mobiledesktop.core": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.motorola.mobiledesktop.core"
+    },
+    "com.motorola.mobiledesktop": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.motorola.mobiledesktop"
+    },
+    "com.tblenovo.center": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tblenovo.center"
+    },
+    "com.tblenovo.lenovowhatsnew": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tblenovo.lenovowhatsnew"
+    },
+    "com.tblenovo.setup": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tblenovo.setup"
+    },
+    "com.tblenovo.tabpushout": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tblenovo.tabpushout"
+    },
+    "com.tblenovo.ue.config": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tblenovo.ue.config"
+    },
+    "com.tbsmart.levision": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.tbsmart.levision"
+    },
+    "com.tencent.soter.soterserver": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/com.tencent.soter.soterserver"
+    },
+    "com.trustonic.teeservice": {
+      "partition": "system_ext",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system_ext/app/com.trustonic.teeservice"
+    },
+    "com.zui.SecretCode": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.SecretCode"
+    },
+    "com.zui.ai.aiservice": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.zui.ai.aiservice"
+    },
+    "com.zui.ai.lens": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.ai.lens"
+    },
+    "com.zui.android.overlay.common": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.android.overlay.common"
+    },
+    "com.zui.android.overlay.product": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.android.overlay.product"
+    },
+    "com.zui.camera.assistant": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.camera.assistant"
+    },
+    "com.zui.camera.qr": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.camera.qr"
+    },
+    "com.zui.camera": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.camera"
+    },
+    "com.zui.desktoplauncher": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.desktoplauncher"
+    },
+    "com.zui.dynamic.color.overlay": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.dynamic.color.overlay"
+    },
+    "com.zui.freeform.sidebar": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.freeform.sidebar"
+    },
+    "com.zui.homesettings": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.homesettings"
+    },
+    "com.zui.keyboardupdate.olympia": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.keyboardupdate.olympia"
+    },
+    "com.zui.keyboardupdate": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.keyboardupdate"
+    },
+    "com.zui.launcher": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.launcher"
+    },
+    "com.zui.pengen": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10100,
+      "code_path": "/data/app/com.zui.pengen"
+    },
+    "com.zui.pp": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.pp"
+    },
+    "com.zui.resolver": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.resolver"
+    },
+    "com.zui.theme.settings.overlay.blue": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.blue"
+    },
+    "com.zui.theme.settings.overlay.golden": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.golden"
+    },
+    "com.zui.theme.settings.overlay.grace": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.grace"
+    },
+    "com.zui.theme.settings.overlay.interstellartravel": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.interstellartravel"
+    },
+    "com.zui.theme.settings.overlay.lime": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.lime"
+    },
+    "com.zui.theme.settings.overlay.magiccolortimemirror": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.magiccolortimemirror"
+    },
+    "com.zui.theme.settings.overlay.mostbeautiful": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.mostbeautiful"
+    },
+    "com.zui.theme.settings.overlay.paintingr": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.paintingr"
+    },
+    "com.zui.theme.settings.overlay.pink": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.pink"
+    },
+    "com.zui.theme.settings.overlay.softlighttransparency": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.softlighttransparency"
+    },
+    "com.zui.theme.settings.overlay.tabui": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.tabui"
+    },
+    "com.zui.theme.settings.overlay.thin": {
+      "partition": "product",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/product/app/com.zui.theme.settings.overlay.thin"
+    },
+    "com.zui.theme.settings": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.theme.settings"
+    },
+    "com.zui.themes.provider": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.themes.provider"
+    },
+    "com.zui.udevice": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.udevice"
+    },
+    "com.zui.wallpapersetting": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.wallpapersetting"
+    },
+    "com.zui.wifip2p": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zui.wifip2p"
+    },
+    "com.zuisdk": {
+      "partition": "system",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/system/app/com.zuisdk"
+    },
+    "org.ifaa.aidl.manager": {
+      "partition": "vendor",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10050,
+      "code_path": "/vendor/app/org.ifaa.aidl.manager"
+    },
+    "com.example.notes": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10200,
+      "code_path": "/data/app/com.example.notes"
+    },
+    "com.example.game": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10200,
+      "code_path": "/data/app/com.example.game"
+    },
+    "com.example.a11yhelper": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10200,
+      "code_path": "/data/app/com.example.a11yhelper"
+    },
+    "com.example.browser": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10200,
+      "code_path": "/data/app/com.example.browser"
+    },
+    "com.example.vpnclient": {
+      "partition": "data",
+      "persistent": false,
+      "shared_uid": "",
+      "user_id": 10200,
+      "code_path": "/data/app/com.example.vpnclient"
+    }
+  },
+  "settings": {
+    "secure.enabled_accessibility_services": "com.example.a11yhelper/com.example.a11yhelper.HelperService:com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService",
+    "secure.enabled_notification_listeners": "com.motorola.mobiledesktop/com.motorola.mobiledesktop.notification.NotificationListener",
+    "secure.default_input_method": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+    "secure.tts_default_synth": "com.google.android.tts",
+    "secure.voice_recognition_service": "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService"
+  },
+  "roles": {
+    "android.app.role.HOME": [
+      "com.zui.launcher"
+    ],
+    "android.app.role.BROWSER": [
+      "com.android.chrome"
+    ],
+    "android.app.role.ASSISTANT": [
+      "com.google.android.googlequicksearchbox"
+    ],
+    "android.app.role.DIALER": [],
+    "android.app.role.SMS": [
+      "com.google.android.apps.messaging"
+    ]
+  },
+  "device_admins": [],
+  "vpn_packages": []
+}
