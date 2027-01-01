@@ -1,0 +1,73 @@
+{
+  "model": "amazon-fire-hd-10",
+  "product": "Amazon Fire HD 10 (2023)",
+  "brand": "amazon",
+  "skin": "fireos",
+  "support": "unsupported",
+  "model_numbers": [
+    "KFTUWI"
+  ],
+  "soc": "MediaTek MT8186A",
+  "android": "Fire OS 8, Android 11 base, API 30.",
+  "notes": "Unsupported. Probe refuses Fire OS. This list exists so the model is named, not so a plan can be applied.",
+  "sources": [
+    {
+      "name": "Amazon Fire tablet device specifications",
+      "url": "https://developer.amazon.com/docs/fire-tablets/ft-device-specifications-firehd-models.html"
+    },
+    {
+      "name": "Fire OS protected packages and debugging notes",
+      "url": "https://kiosksatellite.com/docs/fire/"
+    },
+    {
+      "name": "Fire tablet debloat notes",
+      "url": "https://github.com/neurocosm/deBLOATazon_fire-tablet"
+    }
+  ],
+  "packages": [
+    {
+      "id": "com.amazon.firelauncher",
+      "name": "Fire launcher",
+      "category": "launcher",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not rated for this Fire OS package in the UAD-NG entries checked for this repo.",
+      "confidence": "low",
+      "confidence_source": "Fire HD 10 2023, model KFTUWI. Listed only so probe can name the model. Apply is refused.",
+      "description": "Fire home screen. Protected, and Fire OS is unsupported."
+    },
+    {
+      "id": "com.amazon.avod",
+      "name": "Prime Video",
+      "category": "media",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not rated for this Fire OS package in the UAD-NG entries checked for this repo.",
+      "confidence": "low",
+      "confidence_source": "Fire HD 10 2023, model KFTUWI. Listed only so probe can name the model. Apply is refused.",
+      "description": "Amazon video. Not applied because Fire OS is unsupported."
+    },
+    {
+      "id": "com.amazon.venezia",
+      "name": "Amazon Appstore",
+      "category": "store",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.amazon.venezia removal=Advanced",
+      "confidence": "low",
+      "confidence_source": "Fire HD 10 2023, model KFTUWI. Listed only so probe can name the model. Apply is refused.",
+      "description": "Amazon Appstore. UAD-NG rates the Fire TV copy Advanced. Fire OS is unsupported."
+    },
+    {
+      "id": "com.amazon.kindle.kso",
+      "name": "Fire device services",
+      "category": "oem",
+      "standard": false,
+      "safety": "unlisted",
+      "safety_source": "Not rated for this Fire OS package in the UAD-NG entries checked for this repo.",
+      "confidence": "low",
+      "confidence_source": "Fire HD 10 2023, model KFTUWI. Listed only so probe can name the model. Apply is refused.",
+      "description": "Fire OS services. Not applied because Fire OS is unsupported."
+    }
+  ]
+}

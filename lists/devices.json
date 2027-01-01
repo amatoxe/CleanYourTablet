@@ -1,0 +1,75 @@
+{
+  "notes": "Model numbers probe and discover match against. Popularity sources are in the README. Fire OS models are listed so probe can refuse them by name.",
+  "models": [
+    {
+      "list": "samsung-galaxy-tab-a9",
+      "product": "Samsung Galaxy Tab A9",
+      "oem": "samsung",
+      "support": "supported",
+      "model_numbers": ["SM-X110", "SM-X115", "SM-X115N", "SM-X117"]
+    },
+    {
+      "list": "samsung-galaxy-tab-a9-plus",
+      "product": "Samsung Galaxy Tab A9+",
+      "oem": "samsung",
+      "support": "supported",
+      "model_numbers": ["SM-X210", "SM-X216B", "SM-X216C", "SM-X216N", "SM-X218U"]
+    },
+    {
+      "list": "samsung-galaxy-tab-a11",
+      "product": "Samsung Galaxy Tab A11",
+      "oem": "samsung",
+      "support": "supported",
+      "model_numbers": ["SM-X133", "SM-X135", "SM-X135F"]
+    },
+    {
+      "list": "samsung-galaxy-tab-a11-plus",
+      "product": "Samsung Galaxy Tab A11+",
+      "oem": "samsung",
+      "support": "supported",
+      "model_numbers": ["SM-X230", "SM-X236B", "SM-X236N"]
+    },
+    {
+      "list": "samsung-galaxy-tab-s10-lite",
+      "product": "Samsung Galaxy Tab S10 Lite",
+      "oem": "samsung",
+      "support": "supported",
+      "model_numbers": ["SM-X400", "SM-X406B", "SM-X406N"]
+    },
+    {
+      "list": "lenovo-idea-tab",
+      "product": "Lenovo Idea Tab",
+      "oem": "lenovo",
+      "support": "supported",
+      "model_numbers": ["TB336FU", "TB336ZU"]
+    },
+    {
+      "list": "xiaomi-redmi-pad-se-8-7",
+      "product": "Redmi Pad SE 8.7",
+      "oem": "xiaomi",
+      "support": "supported",
+      "model_numbers": ["24075RP89G"]
+    },
+    {
+      "list": "xiaomi-redmi-pad-2",
+      "product": "Redmi Pad 2",
+      "oem": "xiaomi",
+      "support": "supported",
+      "model_numbers": ["25040RP0AG", "25040RP0AE", "25040RP0AI", "25040RP0AC", "25040RP0AL"]
+    },
+    {
+      "list": "amazon-fire-hd-10",
+      "product": "Amazon Fire HD 10 (2023)",
+      "oem": "amazon",
+      "support": "unsupported",
+      "model_numbers": ["KFTUWI"]
+    },
+    {
+      "list": "amazon-fire-hd-8",
+      "product": "Amazon Fire HD 8",
+      "oem": "amazon",
+      "support": "unsupported",
+      "model_numbers": ["KFRAWI", "KFRAPWI", "KFRASWI"]
+    }
+  ]
+}

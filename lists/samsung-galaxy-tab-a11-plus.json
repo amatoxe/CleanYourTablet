@@ -1,0 +1,254 @@
+{
+  "model": "samsung-galaxy-tab-a11-plus",
+  "product": "Samsung Galaxy Tab A11+",
+  "brand": "samsung",
+  "skin": "oneui",
+  "support": "supported",
+  "model_numbers": [
+    "SM-X230",
+    "SM-X236B"
+  ],
+  "soc": "MediaTek Dimensity 7300",
+  "android": "Launched on Android 16 / One UI 8. Some regions received One UI 9 / Android 17 in November 2026.",
+  "notes": "Galaxy Tab A11+. Built without the tablet in hand. Standard mode uses pm disable-user --user 0. One UI Home, Samsung Account, Knox, the keyboard, and the update agents stay on the safety floor. Run discover before the first apply.",
+  "sources": [
+    {
+      "name": "UAD-NG package list",
+      "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation"
+    },
+    {
+      "name": "Galaxy Tab S6 Lite One UI keep list",
+      "url": "https://github.com/megarohas/megarohas_galaxy_tab_tweaks"
+    },
+    {
+      "name": "Galaxy Tab A11 SM-X133 disable notes",
+      "url": "https://github.com/decadentcoffee/clean-decent-tablet/blob/main/docs/installation.md"
+    },
+    {
+      "name": "Galaxy Tab A11 software notes",
+      "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_Tab_A11"
+    }
+  ],
+  "packages": [
+    {
+      "id": "com.samsung.android.app.spage",
+      "name": "Samsung Free",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.spage removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Free / Bixby Home feed."
+    },
+    {
+      "id": "com.samsung.android.bixby.agent",
+      "name": "Bixby agent",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.bixby.agent removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Bixby voice agent."
+    },
+    {
+      "id": "com.samsung.android.app.tips",
+      "name": "Tips",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.tips removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Tips."
+    },
+    {
+      "id": "com.samsung.android.voc",
+      "name": "Samsung Members",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.voc removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Members support app."
+    },
+    {
+      "id": "com.samsung.android.game.gamehome",
+      "name": "Game Launcher",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.game.gamehome removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Game Launcher."
+    },
+    {
+      "id": "com.samsung.android.kidsinstaller",
+      "name": "Samsung Kids",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.kidsinstaller removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Kids installer."
+    },
+    {
+      "id": "com.samsung.android.app.camera.sticker.facearavatar.preload",
+      "name": "AR emoji stickers",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.camera.sticker.facearavatar.preload removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Camera AR stickers."
+    },
+    {
+      "id": "com.samsung.android.rubin.app",
+      "name": "Customization Service",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.rubin.app removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Customization Service telemetry."
+    },
+    {
+      "id": "com.samsung.android.dqagent",
+      "name": "Device Quality Agent",
+      "category": "telemetry",
+      "standard": true,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.dqagent removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung diagnostic agent. Standard mode leaves Advanced packages."
+    },
+    {
+      "id": "com.samsung.android.themestore",
+      "name": "Galaxy Themes",
+      "category": "oem",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.themestore removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Galaxy Themes. Kept in standard mode."
+    },
+    {
+      "id": "com.sec.android.app.sbrowser",
+      "name": "Samsung Internet",
+      "category": "browser",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.sec.android.app.sbrowser removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Internet. Kept so the tablet still has a browser if Chrome is absent."
+    },
+    {
+      "id": "com.samsung.android.app.notes",
+      "name": "Samsung Notes",
+      "category": "productivity",
+      "standard": false,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.notes removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Notes. Kept in standard mode."
+    },
+    {
+      "id": "com.samsung.android.calendar",
+      "name": "Samsung Calendar",
+      "category": "productivity",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.calendar removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung Calendar. Kept in standard mode."
+    },
+    {
+      "id": "com.sec.android.app.myfiles",
+      "name": "My Files",
+      "category": "files",
+      "standard": false,
+      "safety": "advanced",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.sec.android.app.myfiles removal=Advanced",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Samsung file manager. Kept in standard mode."
+    },
+    {
+      "id": "com.samsung.android.oneconnect",
+      "name": "SmartThings",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.oneconnect removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "SmartThings."
+    },
+    {
+      "id": "com.microsoft.skydrive",
+      "name": "OneDrive",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.microsoft.skydrive removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Preinstalled OneDrive, when present."
+    },
+    {
+      "id": "com.facebook.services",
+      "name": "Facebook services",
+      "category": "oem",
+      "standard": true,
+      "safety": "unlisted",
+      "safety_source": "Not in Universal Android Debloater Next Generation uad_lists.json. Facebook stub sometimes preinstalled by carriers. Unlisted in UAD-NG.",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Facebook stub sometimes preinstalled by carriers. Unlisted in UAD-NG."
+    },
+    {
+      "id": "com.samsung.android.app.watchmanager",
+      "name": "Galaxy Wearable",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.watchmanager removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Galaxy Wearable companion."
+    },
+    {
+      "id": "com.samsung.android.bixby.wakeup",
+      "name": "Bixby wakeup",
+      "category": "oem",
+      "standard": true,
+      "safety": "recommended",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.bixby.wakeup removal=Recommended",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Bixby wake-up service."
+    },
+    {
+      "id": "com.samsung.android.app.routines",
+      "name": "Modes and Routines",
+      "category": "oem",
+      "standard": false,
+      "safety": "expert",
+      "safety_source": "Universal Android Debloater Next Generation uad_lists.json: com.samsung.android.app.routines removal=Expert",
+      "confidence": "medium",
+      "confidence_source": "Galaxy Tab A11+. No package dump from this exact tablet is in the repo. Confirm with discover.",
+      "description": "Modes and Routines. UAD-NG rates it Expert, so standard mode leaves it."
+    }
+  ]
+}

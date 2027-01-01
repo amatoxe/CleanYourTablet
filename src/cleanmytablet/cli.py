@@ -9,7 +9,8 @@ from pathlib import Path
 
 from cleanmytablet import __version__
 from cleanmytablet.adb import Adb, AdbError
-from cleanmytablet.backup import latest_backup, load_record, write_backup
+from cleanmytablet.backup import latest_backup, load_record, update_actions, write_backup
+from cleanmytablet.device import DetectedDevice, detect, require_supported
 from cleanmytablet.floor import assert_plan_respects_floor, build_floor
 from cleanmytablet.paths import backup_dir, repo_root
 from cleanmytablet.plan import format_plan, plan_appliance, plan_standard
@@ -45,20 +46,39 @@ def cmd_connect(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_probe(args: argparse.Namespace) -> int:
-    info = _adb(args).probe()
+def _print_probe(detected: DetectedDevice) -> None:
+    info = detected.info
     print(f"serial:      {info.serial}")
     print(f"model:       {info.model}")
     print(f"product:     {info.product}")
     print(f"device:      {info.device}")
+    print(f"brand:       {info.brand or '(unknown)'}")
     print(f"android:     {info.android} (SDK {info.sdk})")
+    print(f"skin:        {detected.skin} {detected.skin_version}".rstrip())
+    print(f"oem:         {detected.oem}")
+    print(f"list:        {detected.list_name or '(none matched; pass --list)'}")
+    print(f"support:     {detected.support}")
+    print(f"method:      {detected.method}")
     print(f"fingerprint: {info.fingerprint}")
+    print(f"pairing:     {detected.quick_start}")
+    if detected.reason:
+        print(f"note:        {detected.reason}")
+
+
+def cmd_probe(args: argparse.Namespace) -> int:
+    detected = detect(_adb(args).probe())
+    _print_probe(detected)
+    if not detected.can_apply:
+        print(f"error: {detected.reason}", file=sys.stderr)
+        return 2
     return 0
 
 
 def cmd_discover(args: argparse.Namespace) -> int:
     adb = _adb(args)
-    info = adb.probe()
+    detected = detect(adb.probe())
+    require_supported(detected)
+    info = detected.info
     installed = adb.list_packages()
     disabled = set(adb.list_packages("-d"))
     system = set(adb.list_packages("-s"))
@@ -81,6 +101,12 @@ def cmd_discover(args: argparse.Namespace) -> int:
             "android": info.android,
             "sdk": info.sdk,
             "fingerprint": info.fingerprint,
+            "brand": info.brand,
+            "skin": detected.skin,
+            "oem": detected.oem,
+            "list": detected.list_name,
+            "support": detected.support,
+            "method": detected.method,
         },
         "packages": rows,
     }
@@ -105,51 +131,95 @@ def _load_state(adb: Adb) -> dict[str, str]:
     return {package: ("disabled" if package in disabled else "enabled") for package in installed}
 
 
-def _build_plan(args: argparse.Namespace, adb: Adb):
+def _resolve_list(args: argparse.Namespace, detected: DetectedDevice):
+    name = args.list or detected.list_name
+    if not name:
+        raise SchemaError(
+            f"No model list matched {detected.info.model}. Pass --list with a known list name."
+        )
+    return load_list(find_list(name))
+
+
+def _build_plan(args: argparse.Namespace, adb: Adb, detected: DetectedDevice):
     state = _load_state(adb)
-    model_list = load_list(find_list(args.list)) if args.list else None
+    model_list = _resolve_list(args, detected) if (args.list or detected.list_name or args.mode == "standard") else None
     if args.mode == "standard":
         if model_list is None:
-            model_list = load_list(find_list("lenovo-idea-tab"))
-        return plan_standard(state, model_list, include_advanced=args.include_advanced), model_list, None
+            model_list = _resolve_list(args, detected)
+        return (
+            plan_standard(
+                state,
+                model_list,
+                include_advanced=args.include_advanced,
+                oem=detected.oem,
+                method=detected.method,
+            ),
+            model_list,
+            None,
+        )
     profile = load_profile(find_profile(args.profile))
-    return plan_appliance(state, profile, model_list), model_list, profile
+    return (
+        plan_appliance(state, profile, model_list, oem=detected.oem, method=detected.method),
+        model_list,
+        profile,
+    )
+
+
+def _change_package(adb: Adb, package: str, method: str) -> tuple[str, str]:
+    if method == "disable":
+        return "disable", adb.disable_user(package).strip()
+    if method == "uninstall-fallback":
+        try:
+            return "disable", adb.disable_user(package).strip()
+        except AdbError as disable_error:
+            try:
+                return "uninstall", adb.uninstall_user(package).strip()
+            except AdbError as uninstall_error:
+                raise AdbError(f"{disable_error}; uninstall fallback failed: {uninstall_error}") from uninstall_error
+    raise SchemaError(f"No apply method for this tablet: {method}")
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
     adb = _adb(args)
-    adb.ensure_device()
-    plan, _, _ = _build_plan(args, adb)
+    detected = detect(adb.probe())
+    require_supported(detected)
+    plan, _, _ = _build_plan(args, adb, detected)
     print(format_plan(plan))
     return 0
 
 
 def cmd_apply(args: argparse.Namespace) -> int:
     adb = _adb(args)
-    info = adb.probe()
-    plan, _, _ = _build_plan(args, adb)
+    detected = detect(adb.probe())
+    require_supported(detected)
+    info = detected.info
+    plan, _, _ = _build_plan(args, adb, detected)
     print(format_plan(plan))
     if not args.yes:
-        print("\nDry-run. Re-run with --yes to disable the packages above.")
+        verb = "change" if detected.method == "uninstall-fallback" else "disable"
+        print(f"\nDry-run. Re-run with --yes to {verb} the packages above.")
         return 0
-    floor = plan.floor or build_floor()
+    floor = plan.floor or build_floor(oem=detected.oem)
     assert_plan_respects_floor(plan.disable_ids(), floor)
     disabled_now = adb.list_packages("-d")
     path = write_backup(adb, info, disabled_now, plan.disable_ids(), plan.mode)
     print(f"\nBackup written to {path}")
     failed: list[str] = []
+    actions: dict[str, str] = {}
     for item in plan.disable:
         if floor.is_protected(item.package):
             failed.append(item.package)
             print(f"refused  {item.package}  (safety floor)")
             continue
         try:
-            out = adb.disable_user(item.package).strip()
+            action, out = _change_package(adb, item.package, detected.method)
         except AdbError as exc:
             failed.append(item.package)
             print(f"failed   {item.package}  {exc}")
             continue
-        print(f"disabled {item.package}  {out}")
+        actions[item.package] = action
+        print(f"{action:<8} {item.package}  {out}")
+    update_actions(path, actions)
     print("\nWait about 15 seconds before a reboot so Android can write package state.")
     print(f"Undo with: cmt restore --backup {path} --yes")
     return 1 if failed else 0
@@ -159,10 +229,13 @@ def cmd_restore(args: argparse.Namespace) -> int:
     path = Path(args.backup) if args.backup else latest_backup()
     record = load_record(path)
     packages = list(record.get("disabled_by_cmt", []))
+    actions = record.get("actions") or {package: "disable" for package in packages}
     print(f"Restore from {path}")
-    print(f"Would re-enable {len(packages)} packages:")
+    print(f"Would restore {len(packages)} packages:")
     for package in packages:
-        print(f"  - {package}")
+        action = actions.get(package, "disable")
+        verb = "reinstall" if action == "uninstall" else "re-enable"
+        print(f"  - {package} ({verb})")
     if not args.yes:
         print("\nDry-run. Re-run with --yes to restore.")
         return 0
@@ -170,9 +243,14 @@ def cmd_restore(args: argparse.Namespace) -> int:
     adb.ensure_device()
     failed = 0
     for package in packages:
+        action = actions.get(package, "disable")
         try:
-            out = adb.enable(package).strip()
-            print(f"enabled  {package}  {out}")
+            if action == "uninstall":
+                out = adb.install_existing(package).strip()
+                print(f"reinstalled {package}  {out}")
+            else:
+                out = adb.enable(package).strip()
+                print(f"enabled  {package}  {out}")
         except AdbError as exc:
             failed += 1
             print(f"failed   {package}  {exc}")
@@ -181,8 +259,9 @@ def cmd_restore(args: argparse.Namespace) -> int:
 
 def cmd_check(args: argparse.Namespace) -> int:
     adb = _adb(args)
-    adb.ensure_device()
-    model_list = load_list(find_list(args.list))
+    detected = detect(adb.probe())
+    require_supported(detected)
+    model_list = _resolve_list(args, detected)
     state = _load_state(adb)
     wanted = [
         entry
@@ -210,7 +289,10 @@ def cmd_check(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="cmt",
-        description="Debloat an Android tablet over ADB. Dry-run by default. Disable, never uninstall.",
+        description=(
+            "Debloat an Android tablet over ADB. Dry-run by default. "
+            "Disable where the skin allows it; HyperOS uses a restorable uninstall fallback."
+        ),
     )
     parser.add_argument("--version", action="version", version=f"cleanmytablet {__version__}")
     parser.add_argument("--serial", help="ADB serial, if more than one device is connected")
@@ -228,7 +310,9 @@ def build_parser() -> argparse.ArgumentParser:
     connect.add_argument("endpoint", help="IP:port")
     connect.set_defaults(func=cmd_connect)
 
-    sub.add_parser("probe", help="Print model, Android version, and fingerprint").set_defaults(func=cmd_probe)
+    sub.add_parser("probe", help="Print model, skin, matched list, and whether apply is supported").set_defaults(
+        func=cmd_probe
+    )
 
     discover = sub.add_parser("discover", help="Dump the real package list from the tablet")
     discover.add_argument("--out", help="Write JSON to this file instead of stdout")
@@ -236,7 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     def add_plan_flags(target: argparse.ArgumentParser) -> None:
         target.add_argument("--mode", choices=("standard", "appliance"), default="standard")
-        target.add_argument("--list", default="lenovo-idea-tab", help="Model list name")
+        target.add_argument("--list", default=None, help="Model list name. Defaults to the list matched by probe.")
         target.add_argument("--profile", default="kimi-appliance", help="Appliance profile name")
         target.add_argument(
             "--include-advanced",
@@ -259,7 +343,7 @@ def build_parser() -> argparse.ArgumentParser:
     restore.set_defaults(func=cmd_restore)
 
     check = sub.add_parser("check", help="See what a firmware update turned back on")
-    check.add_argument("--list", default="lenovo-idea-tab")
+    check.add_argument("--list", default=None, help="Model list name. Defaults to the list matched by probe.")
     check.add_argument("--fix", action="store_true", help="Print the apply command if anything came back")
     check.set_defaults(func=cmd_check)
 

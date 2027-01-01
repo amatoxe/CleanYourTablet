@@ -1,0 +1,29 @@
+{
+  "serial": "mock-redmi-pad-2-hyperos4",
+  "disable_blocked": true,
+  "uninstall_blocked": true,
+  "uninstalled": [],
+  "props": {
+    "ro.product.model": "25040RP0AC",
+    "ro.product.name": "taiko",
+    "ro.product.device": "taiko",
+    "ro.product.brand": "Redmi",
+    "ro.product.manufacturer": "Xiaomi",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.mi.os.version.name": "OS4.0",
+    "ro.build.fingerprint": "Redmi/taiko/mock:17"
+  },
+  "disabled": [],
+  "system": ["android", "com.android.settings", "com.miui.home", "com.miui.analytics"],
+  "third": [],
+  "packages": [
+    "android",
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.shell",
+    "com.miui.home",
+    "com.miui.securitycenter",
+    "com.miui.analytics"
+  ]
+}

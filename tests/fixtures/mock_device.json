@@ -4,6 +4,8 @@
     "ro.product.model": "TB336FU",
     "ro.product.name": "TB336FU",
     "ro.product.device": "TB336FU",
+    "ro.product.brand": "Lenovo",
+    "ro.product.manufacturer": "LENOVO",
     "ro.build.version.release": "15",
     "ro.build.version.sdk": "35",
     "ro.build.fingerprint": "Lenovo/TB336FU/TB336FU:15/mock"

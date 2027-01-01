@@ -4,17 +4,19 @@ Paste this into a coding assistant with shell access on a computer that is on
 the same Wi-Fi as the tablet. If you cloned this repo, say so: the assistant
 should reuse `./cmt` instead of writing its own disable loop.
 
-Before you start, on the tablet: Settings → About tablet → tap Build number
-seven times → System → Developer options → Wireless debugging on. Keep the
-tablet awake.
+Before you start, on the tablet: keep it awake. On Samsung or Lenovo, Settings
+→ About tablet → tap Build number seven times. On Xiaomi or Redmi HyperOS, tap
+OS version seven times; Developer options is under Additional settings. Then
+turn Wireless debugging on. If `./cmt probe` says Fire OS or HyperOS 4, stop.
 
 ---
 
 I want to debloat my Android tablet with the cleanmytablet repo. My tablet
-model is: Lenovo Idea Tab (TB336FU unless the About screen says otherwise).
-Work on the real device, step by step. Ask me before anything that depends on
-my preferences. Use `./cmt` from this repo. Do not uninstall packages. Disable
-with `pm disable-user --user 0` only through `cmt apply --yes`. Dry-run first.
+model is the one on the About screen. Work on the real device, step by step.
+Ask me before anything that depends on my preferences. Use `./cmt` from this
+repo. Let `cmt apply --yes` choose the removal method: disable on One UI and
+ZUI, and the restorable uninstall fallback on HyperOS 2 or 3. Do not run raw
+`pm` commands. Dry-run first. If probe refuses Fire OS or HyperOS 4, stop.
 
 Connect
 - Ask me for the pairing IP:port and code from Developer options → Wireless
@@ -27,7 +29,7 @@ Connect
 
 Discover
 - Run `./cmt discover --out discoveries/<model>.json`.
-- Compare the dump with `lists/lenovo-idea-tab.json`. List packages on the
+- Compare the dump with the list `probe` matched. List packages on the
   tablet that the list does not mention, and list entries that are not on the
   tablet. Do not invent package names.
 
@@ -47,9 +49,8 @@ Mode
 - Never disable the safety floor: boot, ADB, Wi-Fi, keyboard, Settings,
   package installer, lock screen, launcher, updater. If a kept app needs
   WebView or Play Services, those stay too.
-- Never disable `com.android.systemui`, `com.android.settings`,
-  `com.android.shell`, `com.google.android.inputmethod.latin`,
-  `com.zui.launcher`, or `com.lenovo.ota`.
+- Never disable the OEM floor either: One UI Home, Samsung Account, Knox,
+  HyperOS launcher, MIUI Security, Xiaomi Account, ZUI Home, or the updater.
 
 Apply
 - Show the dry-run plan. Wait for my yes.

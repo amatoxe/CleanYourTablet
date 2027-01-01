@@ -2,8 +2,9 @@ cleanmytablet is inspired by CleanYourTV (https://github.com/Gathin23/cleanyourt
 site https://cleanyour.tv), MIT License, Copyright (c) 2026 Gathin.
 
 This repository does not copy CleanYourTV source. The approach is the same:
-talk to the device over ADB, disable packages with `pm disable-user --user 0`,
-take a backup first, and keep a one-line restore.
+talk to the device over ADB, disable packages with `pm disable-user --user 0`
+where the skin allows it, take a backup first, and keep a one-line restore.
+HyperOS uses a separate uninstall fallback that this repo implements itself.
 
 Safety ratings cited in the lists come from Universal Android Debloater Next
 Generation (https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation),

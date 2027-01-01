@@ -16,6 +16,39 @@ class AdbError(RuntimeError):
     pass
 
 
+def _looks_failed(output: str) -> bool:
+    """`adb shell` often exits 0 even when pm prints a SecurityException."""
+    lowered = output.lower()
+    markers = (
+        "failure",
+        "exception",
+        "error:",
+        "cannot disable",
+        "not allowed",
+        "unknown package",
+        "securityexception",
+    )
+    return any(marker in lowered for marker in markers)
+
+
+PROBE_PROPS = (
+    "ro.product.model",
+    "ro.product.name",
+    "ro.product.device",
+    "ro.product.brand",
+    "ro.product.manufacturer",
+    "ro.build.version.release",
+    "ro.build.version.sdk",
+    "ro.build.fingerprint",
+    "ro.build.version.oneui",
+    "ro.mi.os.version.name",
+    "ro.mi.os.version.code",
+    "ro.miui.ui.version.name",
+    "ro.build.version.fireos",
+    "ro.build.mktg.fireos",
+)
+
+
 @dataclass
 class DeviceInfo:
     serial: str
@@ -25,6 +58,12 @@ class DeviceInfo:
     android: str
     sdk: str
     fingerprint: str
+    brand: str = ""
+    manufacturer: str = ""
+    oneui: str = ""
+    hyperos: str = ""
+    miui: str = ""
+    fireos: str = ""
 
 
 class Adb:
@@ -122,32 +161,68 @@ class Adb:
 
     def probe(self) -> DeviceInfo:
         serial = self.ensure_device()
+        props = {name: self.getprop(name) for name in PROBE_PROPS}
+        hyperos = props["ro.mi.os.version.name"] or props["ro.mi.os.version.code"]
+        fireos = props["ro.build.version.fireos"] or props["ro.build.mktg.fireos"]
         return DeviceInfo(
             serial=serial,
-            model=self.getprop("ro.product.model"),
-            product=self.getprop("ro.product.name"),
-            device=self.getprop("ro.product.device"),
-            android=self.getprop("ro.build.version.release"),
-            sdk=self.getprop("ro.build.version.sdk"),
-            fingerprint=self.getprop("ro.build.fingerprint"),
+            model=props["ro.product.model"],
+            product=props["ro.product.name"],
+            device=props["ro.product.device"],
+            android=props["ro.build.version.release"],
+            sdk=props["ro.build.version.sdk"],
+            fingerprint=props["ro.build.fingerprint"],
+            brand=props["ro.product.brand"],
+            manufacturer=props["ro.product.manufacturer"],
+            oneui=props["ro.build.version.oneui"],
+            hyperos=hyperos,
+            miui=props["ro.miui.ui.version.name"],
+            fireos=fireos,
         )
 
     def list_packages(self, flag: str = "") -> list[str]:
-        cmd = "pm list packages"
+        # --user 0 avoids Knox and work-profile users, which can make an
+        # unscoped `pm list packages` fail on Samsung tablets.
+        cmd = "pm list packages --user 0"
         if flag:
-            cmd = f"{cmd} {flag}"
+            cmd = f"pm list packages {flag} --user 0"
         packages: list[str] = []
-        for line in self.shell(cmd).splitlines():
+        output = self.shell(cmd)
+        if _looks_failed(output) and "package:" not in output:
+            raise AdbError(output.strip() or f"{cmd} failed")
+        for line in output.splitlines():
             line = line.strip()
             if line.startswith("package:"):
                 packages.append(line.split("package:", 1)[1].strip())
         return sorted(set(packages))
 
     def disable_user(self, package: str) -> str:
-        return self.shell(f"pm disable-user --user 0 {package}")
+        return self._package_cmd(f"pm disable-user --user 0 {package}", ok=("disabled",))
 
     def enable(self, package: str) -> str:
-        return self.shell(f"pm enable {package}")
+        return self._package_cmd(f"pm enable --user 0 {package}", ok=("enabled",))
+
+    def uninstall_user(self, package: str) -> str:
+        return self._package_cmd(f"pm uninstall -k --user 0 {package}", ok=("success",))
+
+    def install_existing(self, package: str) -> str:
+        try:
+            return self._package_cmd(
+                f"cmd package install-existing --user 0 {package}",
+                ok=("installed", "success"),
+            )
+        except AdbError:
+            return self._package_cmd(
+                f"pm install-existing --user 0 {package}",
+                ok=("installed", "success"),
+            )
+
+    def _package_cmd(self, command: str, ok: tuple[str, ...]) -> str:
+        output = self.shell(command)
+        lowered = output.lower()
+        if _looks_failed(output) or not any(token in lowered for token in ok):
+            raise AdbError(output.strip() or f"{command} failed")
+        return output
 
     def package_state(self) -> dict[str, str]:
         installed = set(self.list_packages())
