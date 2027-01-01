@@ -7,6 +7,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowBackground">@color/home_bg</item>
+        <item name="android:colorBackground">@color/home_bg</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 </resources>
