@@ -293,9 +293,18 @@ date, big rounded tiles, a dock, and an app drawer. Touch first: tap opens,
 long-press moves or removes, swipe up lists every app. Details are in
 [`docs/launcher.md`](docs/launcher.md).
 
-The default pins are the owner's Idea Tab Pro set: Kimi Claw, Kimi, Chrome,
-Camera (`com.zui.camera` from the Lenovo lists), Files, and Settings. Tailscale
-and Shizuku sit in the dock. Missing packages are skipped.
+The APK starts with a neutral profile: Chrome, Files, and Settings, and no
+status chips. Push [`launcher/configs/kimi-appliance/config.json`](launcher/configs/kimi-appliance/config.json)
+for the owner's Idea Tab Pro set: Kimi Claw, Kimi, Chrome, Camera
+(`com.zui.camera` from the Lenovo lists), Files, and Settings, with Tailscale
+and Shizuku in the dock. Status chips are a list of `{package, label, kind}`.
+A chip shows only when that package is installed and enabled. If none do, the
+strip is hidden and the clock moves up. Missing packages are skipped on the
+grid and the dock too.
+
+| All three chips | No chips |
+|---|---|
+| ![Status strip with Tailscale, Shizuku, and Claw](docs/launcher-status-all.png) | ![Home with the status strip hidden](docs/launcher-status-none.png) |
 
 | Portrait | Landscape |
 |---|---|
@@ -311,6 +320,7 @@ the real check.
 ./cyt launcher install          # prints the current home, changes nothing
 ./cyt launcher install --yes    # install, keep the stock launcher, set Home
 ./cyt launcher push-config --yes
+./cyt launcher push-config --config launcher/configs/default/config.json --yes
 ./cyt launcher restore-home --yes
 ```
 

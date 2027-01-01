@@ -36,7 +36,7 @@ def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     return ImageFont.load_default()
 
 
-def render(path: Path, width: int, height: int, landscape: bool) -> None:
+def render(path: Path, width: int, height: int, landscape: bool, chips: bool = True) -> None:
     image = Image.new("RGB", (width, height), (16, 17, 20))
     draw = ImageDraw.Draw(image)
     title = font(28)
@@ -45,29 +45,37 @@ def render(path: Path, width: int, height: int, landscape: bool) -> None:
     label_font = font(22)
     chip_font = font(18)
 
-    chips = [("Tailscale down", (107, 42, 42)), ("Shizuku off", (107, 42, 42)), ("Claw off", (107, 42, 42))]
-    chip_w = 200
-    total = len(chips) * chip_w + (len(chips) - 1) * 16
-    x = (width - total) // 2
-    y = 48
-    for text, color in chips:
-        draw.rounded_rectangle((x, y, x + chip_w, y + 44), 20, fill=color)
-        draw.text((x + 18, y + 10), text, fill=(255, 255, 255), font=chip_font)
-        x += chip_w + 16
+    clock_top = 120
+    date_top = 230
+    grid_top = 300
+    if chips:
+        chip_rows = [("Tailscale down", (107, 42, 42)), ("Shizuku off", (107, 42, 42)), ("Claw off", (107, 42, 42))]
+        chip_w = 200
+        total = len(chip_rows) * chip_w + (len(chip_rows) - 1) * 16
+        x = (width - total) // 2
+        y = 48
+        for text, color in chip_rows:
+            draw.rounded_rectangle((x, y, x + chip_w, y + 44), 20, fill=color)
+            draw.text((x + 18, y + 10), text, fill=(255, 255, 255), font=chip_font)
+            x += chip_w + 16
+    else:
+        clock_top = 56
+        date_top = 166
+        grid_top = 236
 
     clock = "9:41"
     date = "Thursday, January 1"
     cw = draw.textlength(clock, font=clock_font)
     dw = draw.textlength(date, font=date_font)
-    draw.text(((width - cw) / 2, 120), clock, fill=(244, 241, 234), font=clock_font)
-    draw.text(((width - dw) / 2, 230), date, fill=(183, 177, 166), font=date_font)
+    draw.text(((width - cw) / 2, clock_top), clock, fill=(244, 241, 234), font=clock_font)
+    draw.text(((width - dw) / 2, date_top), date, fill=(183, 177, 166), font=date_font)
 
     cols = 6 if landscape else 4
     tile = 168 if landscape else 156
     gap = 24
     grid_w = cols * tile + (cols - 1) * gap
     left = (width - grid_w) // 2
-    top = 300
+    top = grid_top
     for index, (name, color) in enumerate(PINNED):
         col = index % cols
         row = index // cols
@@ -109,6 +117,8 @@ def main() -> int:
     out = Path(args.out_dir)
     render(out / "launcher-home-portrait.png", 1200, 1920, landscape=False)
     render(out / "launcher-home-landscape.png", 1920, 1200, landscape=True)
+    render(out / "launcher-status-all.png", 1200, 1920, landscape=False, chips=True)
+    render(out / "launcher-status-none.png", 1200, 1920, landscape=False, chips=False)
     return 0
 
 

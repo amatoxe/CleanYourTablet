@@ -22,12 +22,15 @@ was drawn for. It works in portrait and landscape.
 
 Top to bottom:
 
-- An optional status strip: Tailscale VPN up or down, Shizuku Next running or
-  not, and whether Kimi Claw's accessibility service is enabled. Each chip
-  opens that app. The checks stay on the tablet: `ConnectivityManager` VPN
-  transport, the official Shizuku `pingBinder()` check, and
-  `Settings.Secure.enabled_accessibility_services`. The Shizuku chip does not
-  need a grant. The launcher never calls `Shizuku.requestPermission()`.
+- An optional status strip. Each chip is a `{package, label, kind}` entry in
+  `config.json`. A chip appears only when that package is installed and
+  enabled. If none qualify, the strip is hidden and the clock moves up. Home
+  rechecks on resume and when a package is added, removed, or changed.
+  Kinds: `vpn` (Tailscale-style VPN transport), `shizuku` (official
+  `pingBinder()`), and `accessibility` (the package is in
+  `enabled_accessibility_services`). Swap the accessibility chip to another
+  agent app by changing its package and label. The Shizuku chip does not need
+  a grant. The launcher never calls `Shizuku.requestPermission()`.
 - A large clock and the date.
 - A grid of pinned apps. Column count follows width and orientation: 3 or 4
   on a phone, 4 or 5 on a small tablet, 4 portrait or 6 landscape on a large
@@ -41,10 +44,19 @@ Tap opens the app. Long-press a tile for **Move**, **Remove from Home**, and
 The drawer lists every launchable app. **Add to Home** pins it. Long-press a
 row to add it to the dock or open App info.
 
-Missing packages in `config.json` are skipped. The default file is
+Missing or disabled packages in `config.json` are skipped, including pinned
+tiles, dock apps, and status chips. The APK ships the neutral profile
+[`launcher/configs/default/config.json`](../launcher/configs/default/config.json):
+Chrome, Files, and Settings, with no status chips. The owner's appliance
+profile is
 [`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json):
 Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists),
-Files, and Settings on the grid; Tailscale and Shizuku in the dock.
+Files, and Settings on the grid; Tailscale and Shizuku in the dock; Tailscale,
+Shizuku, and Claw chips.
+
+| All three chips | No chips |
+|---|---|
+| ![Status strip with Tailscale, Shizuku, and Claw](launcher-status-all.png) | ![Home with the status strip hidden](launcher-status-none.png) |
 
 ## Themes and wallpaper
 

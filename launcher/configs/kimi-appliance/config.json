@@ -26,9 +26,9 @@
     "com.tailscale.ipn": "Tailscale",
     "moe.shizuku.privileged.api": "Shizuku"
   },
-  "status": {
-    "tailscale": "com.tailscale.ipn",
-    "shizuku": "moe.shizuku.privileged.api",
-    "kimi_claw": "com.moonshot.kimiclaw"
-  }
+  "status": [
+    {"package": "com.tailscale.ipn", "label": "Tailscale", "kind": "vpn"},
+    {"package": "moe.shizuku.privileged.api", "label": "Shizuku", "kind": "shizuku"},
+    {"package": "com.moonshot.kimiclaw", "label": "Claw", "kind": "accessibility"}
+  ]
 }
