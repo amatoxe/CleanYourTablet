@@ -1,10 +1,15 @@
 CleanYourTablet is inspired by CleanYourTV (https://github.com/Gathin23/cleanyourtv,
 site https://cleanyour.tv), MIT License, Copyright (c) 2026 Gathin.
 
-This repository does not copy CleanYourTV source. The approach is the same:
-talk to the device over ADB, disable packages with `pm disable-user --user 0`
-where the skin allows it, take a backup first, and keep a one-line restore.
-HyperOS uses a separate uninstall fallback that this repo implements itself.
+The tablet toolkit follows the same approach: talk to the device over ADB,
+disable packages with `pm disable-user --user 0` where the skin allows it,
+take a backup first, and keep a one-line restore. HyperOS uses a separate
+uninstall fallback that this repo implements itself.
+
+The home launcher borrows CleanYourTV's pushed config.json pattern and the
+WRITE_SECURE_SETTINGS content provider used by tools/theme.sh and
+ThemeProvider. The tablet UI is a touch redesign, not the TV D-pad launcher.
+CleanYourTV is MIT licensed, Copyright (c) 2026 Gathin.
 
 Safety ratings cited in the lists come from Universal Android Debloater Next
 Generation (https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation),

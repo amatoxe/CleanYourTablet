@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CleanYourTablet</string>
+    <string name="apps">Apps</string>
+    <string name="settings">Launcher settings</string>
+    <string name="move">Move</string>
+    <string name="remove_from_home">Remove from Home</string>
+    <string name="app_info">App info</string>
+    <string name="add_to_home">Add to Home</string>
+    <string name="add_to_dock">Add to dock</string>
+    <string name="cancel">Cancel</string>
+    <string name="theme">Theme</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_accent">Accent</string>
+    <string name="status_strip">Status strip</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="pick_wallpaper">Choose wallpaper</string>
+    <string name="clear_wallpaper">Clear wallpaper</string>
+    <string name="reduced_motion">Reduced motion</string>
+    <string name="choose_home">Choose default home</string>
+    <string name="open_system_settings">Tablet settings</string>
+    <string name="tailscale_up">Tailscale up</string>
+    <string name="tailscale_down">Tailscale down</string>
+    <string name="shizuku_up">Shizuku on</string>
+    <string name="shizuku_down">Shizuku off</string>
+    <string name="claw_up">Claw ready</string>
+    <string name="claw_down">Claw off</string>
+    <string name="move_hint">Tap a tile to swap places</string>
+    <string name="empty_home">Long-press here for settings. Swipe up for apps.</string>
+</resources>

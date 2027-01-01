@@ -1,0 +1,94 @@
+# The launcher
+
+A small native home screen for a debloated Android tablet. Plain Java, no
+Compose, no AndroidX, no ads, no analytics, and no network permission. The
+release APK is about 27 KB. `minSdk` is 26 and `targetSdk` is 36.
+
+The idea comes from [CleanYourTV](https://github.com/Gathin23/cleanyourtv)'s
+launcher: a clock, a short list of apps, a dock, and a `config.json` the CLI
+can push without a rebuild. This launcher is redesigned for touch. There is no
+D-pad focus ring. Tiles are at least 96 dp, long-press opens a menu, and a
+swipe up opens the app drawer.
+
+The owner's Idea Tab Pro (TB373FU, 12.7 inch, 2944×1840) is the layout this
+was drawn for. It works in portrait and landscape.
+
+| Portrait preview | Landscape preview |
+|---|---|
+| ![Portrait home](launcher-home-portrait.png) | ![Landscape home](launcher-home-landscape.png) |
+
+## Home
+
+Top to bottom:
+
+- An optional status strip: Tailscale VPN up or down, Shizuku Next running or
+  not, and whether Kimi Claw's accessibility service is enabled. Each chip
+  opens that app. The checks stay on the tablet: `ConnectivityManager` VPN
+  transport, a guarded Shizuku binder ping, and
+  `Settings.Secure.enabled_accessibility_services`.
+- A large clock and the date.
+- A grid of pinned apps. Column count follows width and orientation: 3 or 4
+  on a phone, 4 or 5 on a small tablet, 4 portrait or 6 landscape on a large
+  tablet.
+- A dock row.
+- An **Apps** button. Swipe up does the same thing.
+
+Tap opens the app. Long-press a tile for **Move**, **Remove from Home**, and
+**App info**. Long-press empty space for launcher settings.
+
+The drawer lists every launchable app. **Add to Home** pins it. Long-press a
+row to add it to the dock or open App info.
+
+Missing packages in `config.json` are skipped. The default file is
+[`launcher/configs/kimi-appliance/config.json`](../launcher/configs/kimi-appliance/config.json):
+Kimi Claw, Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists),
+Files, and Settings on the grid; Tailscale and Shizuku in the dock.
+
+## Themes and wallpaper
+
+Three themes: **dark** (the default), **light**, and **accent**. The launcher
+also follows the tablet's dark or light setting when it paints system bars.
+No photos ship with the repo. Settings can pick a wallpaper from the tablet
+and turn it off again.
+
+Reduced motion follows the launcher setting and the system animator scale.
+
+## Settings
+
+Long-press empty space on Home. The page has theme, status strip, wallpaper,
+reduced motion, the system home picker, and tablet Settings.
+
+## Build, install, restore
+
+Dry-run is the default. Pass `--yes` to change the tablet.
+
+```bash
+./cyt launcher build --yes
+./cyt launcher install
+./cyt launcher install --yes
+./cyt launcher push-config --yes
+./cyt launcher restore-home --yes
+```
+
+`install` prints the current home component first, for example
+`com.zui.launcher/.Launcher`, then installs the APK and runs
+`cmd package set-home-activity`. It saves that previous component under
+`backup/launcher-home.json`. `restore-home` sets that component back.
+
+The stock launcher stays installed and enabled. `install` re-enables it if it
+was disabled, and refuses to continue if the fallback is missing. `cyt apply`
+will not disable the stock launcher while CleanYourTablet is the default home.
+
+`push-config` writes `config.json` through the launcher's content provider,
+the same pattern CleanYourTV uses for themes. The adb shell holds
+`WRITE_SECURE_SETTINGS`; ordinary apps do not.
+
+## Build it yourself
+
+JDK 17 or newer and Android SDK platform 36 with build-tools 36.
+
+```bash
+./cyt launcher build --yes
+```
+
+The APK lands in `launcher/app/build/outputs/apk/release/app-release.apk`.

@@ -9,3 +9,11 @@ backup/*
 discoveries/
 *.swp
 .DS_Store
+launcher/.gradle/
+launcher/build/
+launcher/app/build/
+launcher/local.properties
+launcher/captures/
+*.apk
+*.ap_
+

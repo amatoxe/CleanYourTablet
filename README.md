@@ -10,8 +10,9 @@ disable, so those tablets use `pm uninstall -k --user 0` and restore with
 **No root, dry-run by default, and a one-line undo.**
 
 Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv) ([cleanyour.tv](https://cleanyour.tv)):
-same idea, tablets instead of TVs. This repo does not copy CleanYourTV code.
-See [NOTICE](NOTICE).
+same idea, tablets instead of TVs. The home launcher borrows CleanYourTV's
+config-push and content-provider pattern under the MIT license, then redesigns
+the screen for touch. See [NOTICE](NOTICE).
 
 On-device alternative: [Canta](https://github.com/samolego/Canta) with Shizuku,
 which uses the Universal Debloat List on the tablet itself.
@@ -132,6 +133,10 @@ See [Shizuku Next](#shizuku-next).
 | `./cyt shizuku start` | Start the Shizuku server over ADB with `--yes`. |
 | `./cyt shizuku status` | Installed version, server state, and apps granted Shizuku. |
 | `./cyt shizuku push-reapply` | Push the last applied package list and `reapply.sh` with `--yes`. |
+| `./cyt launcher build` | Build the home launcher APK with Gradle. Dry-run unless `--yes`. |
+| `./cyt launcher install` | Print the current home, then install the launcher and set it as Home with `--yes`. |
+| `./cyt launcher restore-home` | Set the previous home activity back with `--yes`. |
+| `./cyt launcher push-config` | Push `launcher/configs/kimi-appliance/config.json` to the launcher with `--yes`. |
 
 `python3 -m cleanmytablet` works after `pip install -e .`. `tools/discover.py`
 is the same dump as `cyt discover`.
@@ -281,9 +286,40 @@ rish -c 'sh /sdcard/CleanYourTablet/reapply.sh'
 After an OTA: start Shizuku Next if the server is not running, then run the
 same `rish` command. Check `/sdcard/CleanYourTablet/reapply.log`.
 
-## Later
+## The launcher
 
-A small launcher is a possible add-on. It is not in this repo.
+A clean home screen for a tablet that is already an appliance. Large clock and
+date, big rounded tiles, a dock, and an app drawer. Touch first: tap opens,
+long-press moves or removes, swipe up lists every app. Details are in
+[`docs/launcher.md`](docs/launcher.md).
+
+The default pins are the owner's Idea Tab Pro set: Kimi Claw, Kimi, Chrome,
+Camera (`com.zui.camera` from the Lenovo lists), Files, and Settings. Tailscale
+and Shizuku sit in the dock. Missing packages are skipped.
+
+| Portrait | Landscape |
+|---|---|
+| ![Launcher home in portrait](docs/launcher-home-portrait.png) | ![Launcher home in landscape](docs/launcher-home-landscape.png) |
+
+These README images are layout previews. The build VM has no KVM. A software
+emulator did boot and install the launcher, but every framebuffer capture came
+back black, including Settings. On a tablet, `./cyt launcher install --yes` is
+the real check.
+
+```bash
+./cyt launcher build --yes
+./cyt launcher install          # prints the current home, changes nothing
+./cyt launcher install --yes    # install, keep the stock launcher, set Home
+./cyt launcher push-config --yes
+./cyt launcher restore-home --yes
+```
+
+`install` prints the current home component first so it can be restored, for
+example `com.zui.launcher/.Launcher`. It never disables ZUI Home or the other
+stock launchers. `restore-home` puts that saved component back.
+
+Credit: the launcher idea, the small Java APK, and the pushed `config.json`
+come from [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT).
 
 ## Tests
 
@@ -293,5 +329,6 @@ python3 -m pytest
 
 ## License
 
-MIT. CleanYourTV is the inspiration, not a code dependency. UAD-NG ratings are
+MIT. CleanYourTV is the inspiration. The launcher borrows its theme-push
+pattern under MIT, with credit in [NOTICE](NOTICE). UAD-NG ratings are
 cited, and the UAD-NG database is not redistributed here.

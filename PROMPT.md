@@ -80,9 +80,22 @@ Shizuku Next (optional)
 Undo
 - If anything is wrong: `./cyt restore --yes`.
 
+Home launcher (optional)
+- After the tablet is debloated, ask if I want the CleanYourTablet home screen.
+- `./cyt launcher build --yes` needs JDK 17+ and Android SDK platform 36.
+- `./cyt launcher install` prints the current home component. Show it to me.
+- Wait for a yes, then `./cyt launcher install --yes`. That installs the APK
+  and runs `cmd package set-home-activity`. The stock launcher stays installed
+  and enabled. Never disable `com.zui.launcher` or the other stock launchers
+  while this home is the default.
+- `./cyt launcher push-config --yes` pushes the kimi-appliance pins: Kimi Claw,
+  Kimi, Chrome, Camera (`com.zui.camera` on the Idea Tab Pro lists), Files,
+  Settings, with Tailscale and Shizuku in the dock.
+- If I want the old home back: `./cyt launcher restore-home --yes`.
+
 When you finish, tell me the backup path, what was disabled, and what I should
 still verify on the tablet: pen, Wi-Fi, lock screen, Play Store, Kimi sign-in,
-Kimi Claw accessibility, Tailscale VPN.
+Kimi Claw accessibility, Tailscale VPN, and the home screen if we installed it.
 
 ---
 
