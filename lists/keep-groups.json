@@ -1,0 +1,39 @@
+{
+  "notes": "Opt-in keep groups for appliance mode. Pass --keep-group with one or more of these names.",
+  "groups": {
+    "browser": [
+      "com.android.chrome",
+      "com.android.browser",
+      "com.sec.android.app.sbrowser",
+      "com.microsoft.emmx"
+    ],
+    "camera": [
+      "com.zui.camera",
+      "com.zui.camera.assistant",
+      "com.zui.camera.qr",
+      "com.android.camera",
+      "com.android.camera2",
+      "com.sec.android.app.camera",
+      "com.mediatek.camera"
+    ],
+    "voice-typing": [
+      "com.google.android.tts",
+      "com.google.android.inputmethod.latin",
+      "com.android.inputmethod.latin",
+      "com.google.android.googlequicksearchbox"
+    ],
+    "files": [
+      "com.google.android.apps.nbu.files",
+      "com.android.documentsui",
+      "com.google.android.documentsui",
+      "com.zui.filemanager",
+      "com.sec.android.app.myfiles"
+    ],
+    "accessibility": [
+      "com.google.android.marvin.talkback",
+      "com.google.android.accessibility.switchaccess",
+      "com.android.systemui.accessibility.accessibilitymenu",
+      "com.android.settings"
+    ]
+  }
+}

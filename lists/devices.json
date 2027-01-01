@@ -44,6 +44,13 @@
       "model_numbers": ["TB336FU", "TB336ZU"]
     },
     {
+      "list": "lenovo-idea-tab-pro",
+      "product": "Lenovo Idea Tab Pro",
+      "oem": "lenovo",
+      "support": "supported",
+      "model_numbers": ["TB373FU"]
+    },
+    {
       "list": "xiaomi-redmi-pad-se-8-7",
       "product": "Redmi Pad SE 8.7",
       "oem": "xiaomi",

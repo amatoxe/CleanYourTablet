@@ -31,7 +31,9 @@ def shell(data: dict, command: str) -> str:
         key = command.split(" ", 1)[1]
         return data["props"].get(key, "") + "\n"
     if command.startswith("pm list packages"):
-        flag = _strip_user(command.replace("pm list packages", "")).strip()
+        rest = _strip_user(command.replace("pm list packages", "")).strip()
+        show_path = "-f" in rest.split()
+        flag = " ".join(part for part in rest.split() if part != "-f")
         packages = data["packages"]
         disabled = set(data["disabled"])
         system = set(data.get("system", []))
@@ -45,7 +47,55 @@ def shell(data: dict, command: str) -> str:
             selected = [pkg for pkg in packages if pkg in system]
         elif flag == "-3":
             selected = [pkg for pkg in packages if pkg in third]
-        return "".join(f"package:{pkg}\n" for pkg in selected)
+        meta = data.get("package_meta") or {}
+        lines = []
+        for pkg in selected:
+            if show_path:
+                path = (meta.get(pkg) or {}).get("code_path") or f"/system/app/{pkg}"
+                lines.append(f"package:{path}={pkg}\n")
+            else:
+                lines.append(f"package:{pkg}\n")
+        return "".join(lines)
+    if command.startswith("settings get "):
+        parts = command.split()
+        if len(parts) >= 4:
+            key = f"{parts[2]}.{parts[3]}"
+            settings = data.get("settings") or {}
+            return (settings.get(key) or "null") + "\n"
+        return "null\n"
+    if command.startswith("cmd role get-role-holders "):
+        role = command.split()[-1]
+        holders = (data.get("roles") or {}).get(role) or []
+        return "".join(f"{holder}\n" for holder in holders)
+    if command.startswith("dumpsys package"):
+        meta = data.get("package_meta") or {}
+        chunks = ["Packages:\n"]
+        for pkg in data["packages"]:
+            rec = meta.get(pkg) or {}
+            chunks.append(f"  Package [{pkg}] (mock):\n")
+            chunks.append(f"    userId={rec.get('user_id', 10000)}\n")
+            if rec.get("shared_uid"):
+                chunks.append(f"    sharedUser=SharedUserSetting{{mock {rec['shared_uid']}/{rec.get('user_id', 1000)}}}\n")
+            flags = ["SYSTEM"] if pkg in set(data.get("system", [])) else []
+            if rec.get("persistent"):
+                flags.append("PERSISTENT")
+            chunks.append(f"    pkgFlags=[ {' '.join(flags)} ]\n")
+            if rec.get("code_path"):
+                chunks.append(f"    codePath={rec['code_path']}\n")
+            if rec.get("partition") == "apex":
+                chunks.append(f"    apexPackageName={pkg}\n")
+        return "".join(chunks)
+    if command.startswith("dumpsys device_policy"):
+        admins = data.get("device_admins") or []
+        return "".join(f"  admin: {item}\n" for item in admins)
+    if command.startswith("dumpsys vpn"):
+        vpns = data.get("vpn_packages") or []
+        return "".join(f"VPN package {item}\n" for item in vpns)
+    if command.startswith("cmd package resolve-activity"):
+        holders = (data.get("roles") or {}).get("android.app.role.HOME") or []
+        if holders:
+            return f"packageName={holders[0]}\n"
+        return ""
     if command.startswith("pm disable-user"):
         package = command.split()[-1]
         if data.get("disable_blocked"):

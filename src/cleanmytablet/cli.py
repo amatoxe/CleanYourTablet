@@ -12,9 +12,10 @@ from cleanmytablet.adb import Adb, AdbError
 from cleanmytablet.backup import latest_backup, load_record, update_actions, write_backup
 from cleanmytablet.device import DetectedDevice, detect, require_supported
 from cleanmytablet.floor import assert_plan_respects_floor, build_floor
+from cleanmytablet.live import collect_live_roles, collect_package_facts
 from cleanmytablet.paths import backup_dir, repo_root
 from cleanmytablet.plan import format_plan, plan_appliance, plan_standard
-from cleanmytablet.schema import SchemaError, find_list, find_profile, load_list, load_profile
+from cleanmytablet.schema import SchemaError, find_list, find_profile, load_keep_groups, load_list, load_profile
 
 
 def _adb(args: argparse.Namespace) -> Adb:
@@ -74,6 +75,29 @@ def cmd_probe(args: argparse.Namespace) -> int:
     return 0
 
 
+def _split_csv(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+def _confidence_hints(model_list, installed: set[str]) -> list[dict[str, str]]:
+    hints = []
+    if model_list is None:
+        return hints
+    for entry in model_list.packages:
+        if entry.id in installed:
+            hints.append(
+                {
+                    "package": entry.id,
+                    "current": entry.confidence,
+                    "suggested": "high",
+                    "reason": "Confirmed present on this tablet.",
+                }
+            )
+    return hints
+
+
 def cmd_discover(args: argparse.Namespace) -> int:
     adb = _adb(args)
     detected = detect(adb.probe())
@@ -92,6 +116,14 @@ def cmd_discover(args: argparse.Namespace) -> int:
                 "kind": "system" if package in system else "user" if package in third else "unknown",
             }
         )
+    profile_name = args.profile or "kimi-appliance"
+    profile = load_profile(find_profile(profile_name))
+    missing_profile = [app.package for app in profile.keep if app.package not in set(installed)]
+    model_list = None
+    list_name = detected.list_name
+    if list_name:
+        model_list = load_list(find_list(list_name))
+    hints = _confidence_hints(model_list, set(installed))
     payload = {
         "device": {
             "serial": info.serial,
@@ -103,12 +135,16 @@ def cmd_discover(args: argparse.Namespace) -> int:
             "fingerprint": info.fingerprint,
             "brand": info.brand,
             "skin": detected.skin,
+            "skin_version": detected.skin_version,
             "oem": detected.oem,
             "list": detected.list_name,
             "support": detected.support,
             "method": detected.method,
         },
         "packages": rows,
+        "profile": profile.name,
+        "missing_profile_apps": missing_profile,
+        "list_confidence_hints": hints,
     }
     text = json.dumps(payload, indent=2) + "\n"
     if args.out:
@@ -122,6 +158,17 @@ def cmd_discover(args: argparse.Namespace) -> int:
         f"{info.model} Android {info.android}: {len(rows)} packages, {len(disabled)} already disabled.",
         file=sys.stderr,
     )
+    if missing_profile:
+        print(f"Profile '{profile.name}' apps that are not installed:", file=sys.stderr)
+        for package in missing_profile:
+            print(f"  - {package}", file=sys.stderr)
+    if hints:
+        print("List confidence hints for packages confirmed present:", file=sys.stderr)
+        for hint in hints:
+            print(
+                f"  - {hint['package']}: {hint['current']} -> {hint['suggested']} ({hint['reason']})",
+                file=sys.stderr,
+            )
     return 0
 
 
@@ -140,10 +187,19 @@ def _resolve_list(args: argparse.Namespace, detected: DetectedDevice):
     return load_list(find_list(name))
 
 
+def _resolve_mode(args: argparse.Namespace) -> str:
+    mode = args.mode
+    profile_passed = bool(getattr(args, "profile_passed", False))
+    if profile_passed and mode in {None, "standard"} and not getattr(args, "mode_passed", False):
+        return "appliance"
+    return mode or "standard"
+
+
 def _build_plan(args: argparse.Namespace, adb: Adb, detected: DetectedDevice):
     state = _load_state(adb)
-    model_list = _resolve_list(args, detected) if (args.list or detected.list_name or args.mode == "standard") else None
-    if args.mode == "standard":
+    mode = _resolve_mode(args)
+    model_list = _resolve_list(args, detected) if (args.list or detected.list_name or mode == "standard") else None
+    if mode == "standard":
         if model_list is None:
             model_list = _resolve_list(args, detected)
         return (
@@ -157,9 +213,25 @@ def _build_plan(args: argparse.Namespace, adb: Adb, detected: DetectedDevice):
             model_list,
             None,
         )
-    profile = load_profile(find_profile(args.profile))
+    profile_name = args.profile or "kimi-appliance"
+    profile = load_profile(find_profile(profile_name))
+    facts = collect_package_facts(adb)
+    roles = collect_live_roles(adb)
+    extra_keep = _split_csv(getattr(args, "keep", None))
+    keep_groups = _split_csv(getattr(args, "keep_group", None))
     return (
-        plan_appliance(state, profile, model_list, oem=detected.oem, method=detected.method),
+        plan_appliance(
+            state,
+            profile,
+            model_list,
+            oem=detected.oem,
+            method=detected.method,
+            include_advanced=args.include_advanced,
+            facts=facts,
+            roles=roles,
+            extra_keep=extra_keep,
+            keep_groups=keep_groups,
+        ),
         model_list,
         profile,
     )
@@ -316,23 +388,54 @@ def build_parser() -> argparse.ArgumentParser:
 
     discover = sub.add_parser("discover", help="Dump the real package list from the tablet")
     discover.add_argument("--out", help="Write JSON to this file instead of stdout")
+    discover.add_argument(
+        "--profile",
+        default="kimi-appliance",
+        help="Appliance profile whose keep apps should be checked. Defaults to kimi-appliance.",
+    )
     discover.set_defaults(func=cmd_discover)
 
     def add_plan_flags(target: argparse.ArgumentParser) -> None:
-        target.add_argument("--mode", choices=("standard", "appliance"), default="standard")
+        target.add_argument(
+            "--mode",
+            choices=("standard", "appliance"),
+            default=None,
+            help="Plan mode. Defaults to standard. Passing --profile implies appliance.",
+        )
         target.add_argument("--list", default=None, help="Model list name. Defaults to the list matched by probe.")
-        target.add_argument("--profile", default="kimi-appliance", help="Appliance profile name")
+        target.add_argument(
+            "--profile",
+            default=None,
+            help="Appliance profile name. Passing --profile implies --mode appliance. Appliance defaults to kimi-appliance.",
+        )
         target.add_argument(
             "--include-advanced",
             action="store_true",
-            help="In standard mode, also disable packages rated Advanced",
+            help="Also consider packages rated Advanced or Expert, and unrated packages. Unsafe packages are never disabled.",
+        )
+        target.add_argument(
+            "--keep",
+            default=None,
+            help="Comma-separated packages to keep in appliance mode, in addition to the profile.",
+        )
+        groups = ", ".join(sorted(load_keep_groups()))
+        target.add_argument(
+            "--keep-group",
+            default=None,
+            help=f"Comma-separated opt-in keep groups for appliance mode. Known groups: {groups}.",
         )
 
-    plan = sub.add_parser("plan", help="Print the dry-run plan")
+    plan = sub.add_parser(
+        "plan",
+        help="Print the dry-run plan. Defaults to standard mode unless --profile is passed.",
+    )
     add_plan_flags(plan)
     plan.set_defaults(func=cmd_plan)
 
-    apply_cmd = sub.add_parser("apply", help="Print the plan, and disable packages only with --yes")
+    apply_cmd = sub.add_parser(
+        "apply",
+        help="Print the plan, and disable packages only with --yes. Defaults to standard mode unless --profile is passed.",
+    )
     add_plan_flags(apply_cmd)
     apply_cmd.add_argument("--yes", action="store_true", help="Actually disable packages")
     apply_cmd.set_defaults(func=cmd_apply)
@@ -353,6 +456,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    raw = argv if argv is not None else sys.argv[1:]
+    args.profile_passed = "--profile" in raw
+    args.mode_passed = "--mode" in raw
+    if getattr(args, "mode", None) is None and args.command in {"plan", "apply"}:
+        args.mode = "appliance" if args.profile_passed else "standard"
     try:
         return args.func(args)
     except (AdbError, SchemaError, FileNotFoundError) as exc:

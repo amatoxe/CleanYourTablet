@@ -22,6 +22,7 @@ ALWAYS_PREFIXES = (
 ALWAYS_CONTAINS = (
     "overlay",
     ".rro",
+    "_rro",
     "inputmethod",
 )
 
@@ -39,12 +40,20 @@ class Floor:
         if package.startswith(self.prefixes):
             return True
         lowered = package.lower()
-        return any(token in lowered for token in self.contains)
+        if any(token in lowered for token in self.contains):
+            return True
+        return lowered.endswith("_rro") or "_rro_" in lowered or lowered.endswith("_rro__")
 
     def reason(self, package: str) -> str:
         if package in self.reasons:
             return self.reasons[package]
-        if package.startswith(self.prefixes) or any(token in package.lower() for token in self.contains):
+        lowered = package.lower()
+        if (
+            package.startswith(self.prefixes)
+            or any(token in lowered for token in self.contains)
+            or lowered.endswith("_rro")
+            or "_rro_" in lowered
+        ):
             return "Matches a protected package pattern (overlay, resource overlay, or keyboard)."
         return "Protected by the safety floor."
 
@@ -104,6 +113,9 @@ def build_floor(
         for package in profile.extra_keep:
             packages.add(package)
             reasons[package] = f"Extra keep in profile '{profile.name}'."
+        for package in profile.also_keep:
+            packages.add(package)
+            reasons[package] = f"also_keep in profile '{profile.name}'."
 
     need_groups = {
         "webview": "webview",

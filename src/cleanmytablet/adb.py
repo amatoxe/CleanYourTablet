@@ -41,9 +41,12 @@ PROBE_PROPS = (
     "ro.build.version.sdk",
     "ro.build.fingerprint",
     "ro.build.version.oneui",
+    "ro.build.version.oneui_version",
     "ro.mi.os.version.name",
     "ro.mi.os.version.code",
     "ro.miui.ui.version.name",
+    "ro.com.zui.version",
+    "ro.build.version.zui",
     "ro.build.version.fireos",
     "ro.build.mktg.fireos",
 )
@@ -64,6 +67,7 @@ class DeviceInfo:
     hyperos: str = ""
     miui: str = ""
     fireos: str = ""
+    zui: str = ""
 
 
 class Adb:
@@ -164,6 +168,8 @@ class Adb:
         props = {name: self.getprop(name) for name in PROBE_PROPS}
         hyperos = props["ro.mi.os.version.name"] or props["ro.mi.os.version.code"]
         fireos = props["ro.build.version.fireos"] or props["ro.build.mktg.fireos"]
+        oneui = props["ro.build.version.oneui"] or props.get("ro.build.version.oneui_version", "")
+        zui = props.get("ro.com.zui.version", "") or props.get("ro.build.version.zui", "")
         return DeviceInfo(
             serial=serial,
             model=props["ro.product.model"],
@@ -174,10 +180,11 @@ class Adb:
             fingerprint=props["ro.build.fingerprint"],
             brand=props["ro.product.brand"],
             manufacturer=props["ro.product.manufacturer"],
-            oneui=props["ro.build.version.oneui"],
+            oneui=oneui,
             hyperos=hyperos,
             miui=props["ro.miui.ui.version.name"],
             fireos=fireos,
+            zui=zui,
         )
 
     def list_packages(self, flag: str = "") -> list[str]:
